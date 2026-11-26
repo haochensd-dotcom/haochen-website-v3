@@ -52,6 +52,7 @@ body{overflow-x:hidden}
 .team-dialog .td-close:hover{background:#f2f7f8;color:#122729}
 @media (prefers-reduced-motion: reduce){.team-card img{transition:none}}
 </style>
+<style>/* 首屏 F 版：沒有暗色疊色，文字靠陰影維持可讀性 */#top h1,#top p{text-shadow:0 2px 14px rgba(0,0,0,.5),0 0 2px rgba(0,0,0,.35)}</style>
 </head>
 <body>
 <div id="site">
@@ -76,11 +77,11 @@ body{overflow-x:hidden}
 
 <!-- 服務關鍵字 -->
 <section id="top" class="on-night" style="position: relative; z-index: 1; margin-top: -64px; height: var(--hero-h, 810px); width: var(--hero-w, 1440px); margin-left: calc((1440px - var(--hero-w, 1440px)) / 2); overflow: hidden; background: #0f1719">
-<video id="hero-video" muted autoplay playsinline poster="assets/hero-city-poster.jpg" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<video id="hero-video" muted autoplay playsinline poster="assets/hero-city-poster.jpg" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(1.12) saturate(1.06)">
 <source src="assets/hero-city.mp4" type="video/mp4">
 </video>
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 7, 7, 0.62) 0%, rgba(15, 23, 25, 0.42) 35%, rgba(15, 23, 25, 0.1) 60%, rgba(15, 23, 25, 0) 100%)"></div>
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 7, 7, 0.55) 0px, rgba(7, 7, 7, 0.25) 96px, rgba(7, 7, 7, 0) 200px, rgba(18, 39, 41, 0) 65%, rgba(18, 39, 41, 0.8) 100%)"></div>
+<!-- 首屏 F 版：只在最上方留一點暗化，讓白色導覽列看得清楚 -->
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 7, 7, 0.3) 0px, rgba(7, 7, 7, 0) 120px)"></div>
 <svg width="1440" height="675" viewBox="0 0 1440 675" aria-hidden="true" style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: block; overflow: visible">
 <g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.85">
 <circle cx="720" cy="2885" r="2240"></circle>
@@ -1884,12 +1885,12 @@ body{overflow-x:hidden}
   window.addEventListener("hashchange", route);
   route();
 
-  // 首屏影片（Pexels 8302323 城市空拍，左右鏡射壓縮版，12 秒）：靜音、正常速度、只播一次（播完停在最後一格）；系統設定減少動態時不播放
+  // 首屏影片（Pexels 8302323 城市空拍，左右鏡射壓縮版，12 秒）：靜音、0.75 倍速（約 16.5 秒）、只播一次（播完停在最後一格）；系統設定減少動態時不播放
   var v = document.getElementById("hero-video");
   if (v) {
     v.muted = true; v.loop = false;
-    v.defaultPlaybackRate = 1; v.playbackRate = 1;
-    var slow = function () { v.playbackRate = 1; };
+    v.defaultPlaybackRate = 0.75; v.playbackRate = 0.75;
+    var slow = function () { v.playbackRate = 0.75; }; // 0.75 倍速（原片每秒 25 格，放慢後約 19 格）
     v.addEventListener("loadedmetadata", slow);
     v.addEventListener("play", slow);
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
