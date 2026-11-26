@@ -3,243 +3,437 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>昊辰官網｜全站總覽</title>
+<title>昊辰官網｜畫布總覽</title>
 <style>
-  /* 總覽頁（畫布）：把網站 7 個頁面縮小並排。每一格都是網站本體，不是截圖。 */
-  :root{
-    --bg:#ececec; --ink:#1f1f1f; --muted:#6b6b6b; --line:#d4d4d4; --accent:#224c50;
-  }
+  /* 畫布總覽：所有頁面、提案、截圖放在同一張可拖曳、可縮放的大畫布上 */
+  :root{ --bg:#ececec; --ink:#1f1f1f; --muted:#6b6b6b; --line:#d4d4d4; --accent:#224c50; }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
     font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{position:sticky;top:0;z-index:10;background:var(--bg);
-    display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:20px 40px 16px;border-bottom:1px solid var(--line)}
-  h1{margin:0;font-size:18px;font-weight:600;letter-spacing:.02em}
-  .tools{display:flex;align-items:center;gap:16px;margin-left:auto;font-size:13px;color:var(--muted)}
-  .tools label{display:flex;align-items:center;gap:8px}
-  .tools input[type=range]{width:140px;accent-color:var(--accent)}
-  .btn{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);
-    border-radius:4px;padding:6px 12px;cursor:pointer;text-decoration:none}
+
+  /* 上方工具列 */
+  header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;
+    padding:10px 16px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);font-size:13px}
+  h1{margin:0 8px 0 0;font-size:15px;font-weight:600;white-space:nowrap}
+  .group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .btn{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;
+    padding:5px 10px;cursor:pointer;white-space:nowrap;text-decoration:none}
   .btn:hover{border-color:#999}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  #status{min-width:150px}
-  #status.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
-    background:#2f9e6b;margin-right:6px;vertical-align:1px}
-  main{display:flex;align-items:flex-start;gap:40px;padding:28px 40px 60px;overflow-x:auto}
-  .col{flex:none}
-  .col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;
-    font-size:13px;color:var(--muted);margin-bottom:8px}
-  .col-head a{color:var(--muted);text-decoration:none;font-size:12px}
-  .col-head a:hover{color:var(--ink)}
-  .frame{position:relative;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-  .frame iframe{position:absolute;top:0;left:0;width:1440px;border:0;transform-origin:0 0;background:#fff}
-  /* 透明遮罩：在總覽上點一下＝開啟該頁的完整網站，避免誤點到縮小的選單 */
-  .frame .open{position:absolute;inset:0;z-index:2;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .15s}
-  .frame .open:hover{outline-color:var(--accent)}
-  /* 放大預覽：在總覽上直接開啟單頁，關掉就回到總覽 */
+  .btn.active{border-color:var(--accent);color:var(--accent);font-weight:600}
+  #zoomText{min-width:44px;text-align:center;color:var(--muted)}
+  #status{color:var(--muted);white-space:nowrap}
+  #status.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2f9e6b;margin-right:6px;vertical-align:1px}
+  .spacer{flex:1}
+  .hint{color:var(--muted);font-size:12px;white-space:nowrap}
+
+  /* 畫布 */
+  #viewport{position:fixed;left:0;right:0;bottom:0;overflow:hidden;cursor:grab;touch-action:none}
+  #viewport.dragging{cursor:grabbing}
+  #world{position:absolute;left:0;top:0;transform-origin:0 0;--inv:1}
+  /* 分區大標題：跟著畫布一起縮放（和 Artifact 畫布的標題一樣） */
+  .section-title{position:absolute;white-space:nowrap;font-weight:700;color:#2b2b2b;font-size:240px;line-height:1.25}
+  .section-title small{display:block;font-weight:400;color:var(--muted);font-size:120px}
+  .item{position:absolute;width:1440px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  /* 每一格的名稱：固定螢幕大小，不隨縮放變形；縮得太小時自動隱藏 */
+  #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  #labels .label{position:absolute;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    color:var(--ink);font-size:12px;line-height:16px;font-weight:600}
+  #labels.hidden{display:none}
+  .item iframe,.item img{display:block;width:1440px;border:0;background:#fff}
+  .item iframe{position:absolute;left:0;top:0}
+  .item img{height:100%;user-select:none;-webkit-user-drag:none}
+  /* 透明遮罩：讓拖曳畫布不會被網頁吃掉；點一下（沒拖動）＝放大預覽 */
+  .item .cover{position:absolute;inset:0;z-index:2;outline:calc(3px * var(--inv)) solid transparent;transition:outline-color .15s}
+  .item:hover .cover{outline-color:var(--accent)}
+
+  /* 放大預覽 */
   #viewer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:rgba(20,20,20,.55)}
   #viewer[hidden]{display:none}
-  #viewer .bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);font-size:14px}
+  #viewer .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);font-size:14px}
   #viewer .bar strong{font-weight:600}
-  #viewer .bar .hint{color:var(--muted);font-size:12px}
-  #viewer .bar .btn:first-of-type{margin-left:auto}
-  #viewer iframe{flex:1;width:100%;border:0;background:#fff}
-  body.viewing{overflow:hidden}
+  #viewer .bar .spacer{flex:1}
+  #viewerBody{flex:1;position:relative;background:#fff;overflow:auto}
+  #viewerBody iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  #viewerBody img{display:block;width:100%;max-width:1440px;margin:0 auto}
 </style>
 </head>
 <body>
-<header>
-  <h1>昊辰官網｜全站總覽</h1>
-  <div class="tools">
-    <label>縮放 <input id="zoom" type="range" min="0.12" max="0.5" step="0.01" value="0.22"> <span id="zoomText">22%</span></label>
-    <span id="status">載入中…</span>
-    <button class="btn" id="reload" type="button">重新整理</button>
-    <a class="btn primary" id="openSite" href="#">開啟模擬上線網站</a>
+<header id="toolbar">
+  <h1>昊辰官網｜畫布總覽</h1>
+  <div class="group" id="sectionButtons"><button class="btn" type="button" data-section="all">全部</button></div>
+  <div class="group">
+    <button class="btn" id="zoomOut" type="button" aria-label="縮小">－</button>
+    <span id="zoomText">100%</span>
+    <button class="btn" id="zoomIn" type="button" aria-label="放大">＋</button>
   </div>
+  <span class="hint">拖曳＝移動　滾輪＝縮放　點一下＝放大預覽</span>
+  <span class="spacer"></span>
+  <span id="status">載入中…</span>
+  <button class="btn" id="reload" type="button">重新整理</button>
 </header>
-<main id="board"></main>
+
+<div id="viewport"><div id="world"></div><div id="labels"></div></div>
 
 <div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
   <div class="bar">
     <strong id="viewerTitle"></strong>
-    <span class="hint">可直接操作：點選單、看動畫特效</span>
-    <button class="btn" id="prevPage" type="button">← 上一頁</button>
-    <button class="btn" id="nextPage" type="button">下一頁 →</button>
-    <button class="btn primary" id="closeViewer" type="button">✕ 回到總覽（Esc）</button>
+    <span class="hint" id="viewerHint"></span>
+    <span class="spacer"></span>
+    <button class="btn" id="prevItem" type="button">← 上一個</button>
+    <button class="btn" id="nextItem" type="button">下一個 →</button>
+    <button class="btn primary" id="closeViewer" type="button">✕ 回到畫布（Esc）</button>
   </div>
-  <iframe id="viewerFrame" title="單頁放大預覽"></iframe>
+  <div id="viewerBody"></div>
 </div>
 
 <script>
 (function () {
-  // 網站本體的檔名（之後若改名為 index.html，只要改這一行）
-  var SITE_FILE = "圖片修正版.html";
+  // ===== 內容設定 =====
+  var SITE_FILE = "圖片修正版.html";                 // 網站本體（之後若改名，只改這一行）
+  var REF = "../畫布下載_2026-11-26/";               // 同事畫布下載下來的參考資料
 
-  // 頁面清單：id 對應網站裡的 #page-xxx；fallbackHeight 是無法自動量高度時（直接雙擊開檔）的預設高度
-  var PAGES = [
-    { id: "home",          name: "首頁",         fallbackHeight: 6571 },
-    { id: "about",         name: "關於我們",     fallbackHeight: 3393 },
-    { id: "simulation",    name: "建築環境模擬", fallbackHeight: 7475 },
-    { id: "carbon",        name: "碳足跡與減碳", fallbackHeight: 5693 },
-    { id: "certification", name: "標章認證",     fallbackHeight: 4759 },
-    { id: "works",         name: "顧問實績",     fallbackHeight: 7225 },
-    { id: "contact",       name: "聯絡我們",     fallbackHeight: 1766 }
+  // 各區內容。kind：site＝網站本體的某一頁（即時）、page＝獨立網頁、image＝截圖
+  // h＝預設高度（量不到實際高度時使用）
+  var SECTIONS = [
+    { id: "live", title: "目前網站（即時預覽）", note: "網站v3／圖片修正版.html：檔案一修改，約 1 秒後自動更新", items: [
+      { kind: "site", page: "home",          name: "首頁",         h: 6571 },
+      { kind: "site", page: "about",         name: "關於我們",     h: 3393 },
+      { kind: "site", page: "simulation",    name: "建築環境模擬", h: 7475 },
+      { kind: "site", page: "carbon",        name: "碳足跡與減碳", h: 5693 },
+      { kind: "site", page: "certification", name: "標章認證",     h: 4759 },
+      { kind: "site", page: "works",         name: "顧問實績",     h: 7225 },
+      { kind: "site", page: "contact",       name: "聯絡我們",     h: 1766 }
+    ]},
+    { id: "proposal", title: "首頁風格提案", note: "同事畫布的 4 個提案（尚未套用到網站）", items: [
+      { kind: "page", src: REF + "首頁提案_網頁版/A.html",  name: "A｜深墨流線",     h: 4400 },
+      { kind: "page", src: REF + "首頁提案_網頁版/B.html",  name: "B｜明亮數據",     h: 4400 },
+      { kind: "page", src: REF + "首頁提案_網頁版/C.html",  name: "C｜模擬圖主視覺", h: 4400 },
+      { kind: "page", src: REF + "首頁提案_網頁版/C2.html", name: "C2｜C 版＋日照軌跡動畫（延伸舊版素材）", h: 5000 }
+    ]},
+    { id: "tests", title: "首屏測試與字型對照", note: "同事畫布上的截圖", items: [
+      { kind: "image", src: REF + "截圖_圖片修正版/19_首屏測試 A｜移除黑色漸層、黑字＋淡黃光暈.png", name: "首屏測試 A｜移除黑色漸層、黑字＋淡黃光暈", h: 760 },
+      { kind: "image", src: REF + "截圖_圖片修正版/20_首屏測試 B｜同 A，左側加淡白漸層.png", name: "首屏測試 B｜同 A，左側加淡白漸層", h: 760 },
+      { kind: "image", src: REF + "截圖_圖片修正版/21_首屏標題字型對照｜原本明體 vs 源石黑體 L／R／M／B／H.png", name: "首屏標題字型對照｜原本明體 vs 源石黑體 L／R／M／B／H", h: 1812 },
+      { kind: "image", src: REF + "截圖_圖片修正版/22_首屏太陽互動示意｜上：滑鼠在正中間　下：滑鼠在左側兩點之間.png", name: "首屏太陽互動示意｜上：滑鼠在正中間　下：滑鼠在左側兩點之間", h: 530 }
+    ]},
+    { id: "v3shots", title: "圖片修正版（同事截圖）", note: "同事畫布上的截圖，內容即本機網站接手時的樣子", items: [
+      { kind: "image", src: REF + "截圖_圖片修正版/12_修正版｜首頁.png",         name: "修正版｜首頁",         h: 6571 },
+      { kind: "image", src: REF + "截圖_圖片修正版/13_修正版｜關於我們.png",     name: "修正版｜關於我們",     h: 3393 },
+      { kind: "image", src: REF + "截圖_圖片修正版/14_修正版｜環境模擬.png",     name: "修正版｜環境模擬",     h: 7475 },
+      { kind: "image", src: REF + "截圖_圖片修正版/15_修正版｜碳足跡與減碳.png", name: "修正版｜碳足跡與減碳", h: 5693 },
+      { kind: "image", src: REF + "截圖_圖片修正版/16_修正版｜標章認證.png",     name: "修正版｜標章認證",     h: 4759 },
+      { kind: "image", src: REF + "截圖_圖片修正版/17_修正版｜顧問實績.png",     name: "修正版｜顧問實績",     h: 7225 },
+      { kind: "image", src: REF + "截圖_圖片修正版/18_修正版｜聯絡我們.png",     name: "修正版｜聯絡我們",     h: 1766 }
+    ]},
+    { id: "old", title: "舊版網站（2026-09 預覽版）", note: "同事畫布上的截圖，僅供參考", items: [
+      { kind: "image", src: REF + "截圖_舊版網站/05_舊版｜首頁.png",         name: "舊版｜首頁",         h: 7203 },
+      { kind: "image", src: REF + "截圖_舊版網站/06_舊版｜關於我們.png",     name: "舊版｜關於我們",     h: 4249 },
+      { kind: "image", src: REF + "截圖_舊版網站/07_舊版｜環境模擬.png",     name: "舊版｜環境模擬",     h: 4848 },
+      { kind: "image", src: REF + "截圖_舊版網站/08_舊版｜碳足跡與減碳.png", name: "舊版｜碳足跡與減碳", h: 5105 },
+      { kind: "image", src: REF + "截圖_舊版網站/09_舊版｜標章認證.png",     name: "舊版｜標章認證",     h: 5178 },
+      { kind: "image", src: REF + "截圖_舊版網站/10_舊版｜顧問實績.png",     name: "舊版｜顧問實績",     h: 6700 },
+      { kind: "image", src: REF + "截圖_舊版網站/11_舊版｜聯絡我們.png",     name: "舊版｜聯絡我們",     h: 1766 }
+    ]}
   ];
 
-  var siteUrl = encodeURIComponent(SITE_FILE);
-  var board = document.getElementById("board");
-  var zoomInput = document.getElementById("zoom");
-  var zoomText = document.getElementById("zoomText");
+  // 版面間距（畫布座標，單位 px）：TITLE_SPACE＝分區標題到該排頁面的距離
+  var GAP_X = 160, TITLE_SPACE = 1300, ROW_GAP = 1200, LEFT = 0;
+  var LABEL_MIN_SCALE = 0.03; // 縮到比這個小時，格子名稱會擠在一起，先隱藏
+  var labelsLayer = document.getElementById("labels");
+
+  var isServed = location.protocol.indexOf("http") === 0;
+  var viewport = document.getElementById("viewport");
+  var world = document.getElementById("world");
   var statusEl = document.getElementById("status");
-  var isServed = location.protocol.indexOf("http") === 0; // 透過預覽伺服器開啟才能自動量高度、自動更新
-  var columns = [];
+  var view = { x: 40, y: 40, s: 0.08 };   // 畫布目前的位移與縮放
+  var allItems = [];
 
-  document.getElementById("openSite").href = siteUrl;
+  function urlOf(item, stamp) {
+    var base = item.kind === "site" ? encodeURI(SITE_FILE) : encodeURI(item.src);
+    return base + (stamp ? "?v=" + stamp : "");
+  }
 
-  // 建立每一頁的格子
-  PAGES.forEach(function (page) {
-    var col = document.createElement("section");
-    col.className = "col";
+  // ===== 建立畫布上的元素 =====
+  SECTIONS.forEach(function (section) {
+    section.titleEl = document.createElement("div");
+    section.titleEl.className = "section-title";
+    section.titleEl.textContent = section.title;
+    var note = document.createElement("small");
+    note.textContent = section.note;
+    section.titleEl.appendChild(note);
+    world.appendChild(section.titleEl);
 
-    var head = document.createElement("div");
-    head.className = "col-head";
-    var title = document.createElement("span");
-    title.textContent = page.name;
-    var link = document.createElement("a");
-    link.href = siteUrl + "#page-" + page.id;
-    link.textContent = "放大預覽 ⤢";
-    head.appendChild(title);
-    head.appendChild(link);
+    section.items.forEach(function (item, index) {
+      item.section = section;
+      item.index = index;
+      var el = document.createElement("div");
+      el.className = "item";
+      var label = document.createElement("div");
+      label.className = "label";
+      label.textContent = item.name;
+      label.title = item.name;
+      labelsLayer.appendChild(label);
+      item.label = label;
 
-    var frame = document.createElement("div");
-    frame.className = "frame";
-    var iframe = document.createElement("iframe");
-    iframe.title = page.name + "（縮圖）";
-    iframe.setAttribute("scrolling", "no");
-    iframe.tabIndex = -1;
-    var overlay = document.createElement("a");
-    overlay.className = "open";
-    overlay.href = link.href;
-    overlay.setAttribute("aria-label", "放大預覽：" + page.name);
-    // 點縮圖或「放大預覽」都在總覽上開啟，不離開總覽
-    [link, overlay].forEach(function (el) {
-      el.addEventListener("click", function (event) {
-        event.preventDefault();
-        openViewer(PAGES.indexOf(page));
-      });
+      if (item.kind === "image") {
+        var img = document.createElement("img");
+        img.alt = item.name;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.draggable = false;
+        img.src = urlOf(item);
+        img.addEventListener("load", function () {
+          var h = Math.round(img.naturalHeight * 1440 / img.naturalWidth);
+          if (h && h !== item.h) { item.h = h; layout(); }
+        });
+        el.appendChild(img);
+      } else {
+        var frame = document.createElement("iframe");
+        frame.title = item.name;
+        frame.setAttribute("scrolling", "no");
+        frame.tabIndex = -1;
+        frame.addEventListener("load", function () { prepareFrame(item); });
+        el.appendChild(frame);
+        item.frame = frame;
+      }
+      var cover = document.createElement("div");
+      cover.className = "cover";
+      cover.dataset.key = allItems.length;
+      el.appendChild(cover);
+
+      item.el = el;
+      world.appendChild(el);
+      allItems.push(item);
     });
-
-    frame.appendChild(iframe);
-    frame.appendChild(overlay);
-    col.appendChild(head);
-    col.appendChild(frame);
-    board.appendChild(col);
-
-    var item = { page: page, col: col, frame: frame, iframe: iframe, height: page.fallbackHeight };
-    columns.push(item);
-    iframe.addEventListener("load", function () { measure(item); });
   });
 
-  // 量出每一頁實際高度（只有同源時做得到），圖片載入後高度會變，所以持續觀察
-  function measure(item) {
+  // iframe 載入後：切到該頁、量出實際高度並持續觀察（圖片載入會讓高度改變）
+  function prepareFrame(item) {
     var doc;
-    try { doc = item.iframe.contentDocument; } catch (e) { doc = null; }
-    if (!doc || !doc.body) { layout(); return; }
-    doc.documentElement.style.overflow = "hidden"; // 避免出現捲軸讓寬度少於 1440
-    // 直接切換到該頁（不用網址 #，否則瀏覽器會連外層總覽頁一起捲走）
-    var targetId = "page-" + item.page.id;
-    Array.prototype.forEach.call(doc.querySelectorAll(".page"), function (p) { p.hidden = p.id !== targetId; });
+    try { doc = item.frame.contentDocument; } catch (e) { doc = null; }
+    // 剛建立的格子會先載入一個空白頁（about:blank），那不是我們要量的網頁
+    if (!doc || !doc.body || !item.frame.getAttribute("src") || doc.location.href === "about:blank") return;
+    doc.documentElement.style.overflow = "hidden";
+    if (item.kind === "site") {
+      // 直接切換頁面（不用網址 #，否則瀏覽器會連外層畫布一起捲動）
+      var targetId = "page-" + item.page;
+      Array.prototype.forEach.call(doc.querySelectorAll(".page"), function (p) { p.hidden = p.id !== targetId; });
+    }
     var update = function () {
-      var h = doc.documentElement.scrollHeight;
-      if (h && Math.abs(h - item.height) > 1) { item.height = h; layout(); }
+      // 量內容本身的高度（量整份文件的話，最小會等於格子高度，頁面變短時量不出來）
+      var h = Math.ceil(doc.body.getBoundingClientRect().height) || doc.documentElement.scrollHeight;
+      if (h && Math.abs(h - item.h) > 1) { item.h = h; layout(); }
     };
     update();
-    var RO = item.iframe.contentWindow.ResizeObserver;
+    var RO = item.frame.contentWindow.ResizeObserver;
     if (RO) new RO(update).observe(doc.body);
   }
 
-  // 依縮放比例排版
+  // ===== 排版：每一區一橫排，由上往下 =====
+  var built = false; // 所有格子建立完成前不排版
   function layout() {
-    var scale = parseFloat(zoomInput.value);
-    zoomText.textContent = Math.round(scale * 100) + "%";
-    columns.forEach(function (item) {
-      item.col.style.width = (1440 * scale) + "px";
-      item.frame.style.width = (1440 * scale) + "px";
-      item.frame.style.height = (item.height * scale) + "px";
-      item.iframe.style.height = item.height + "px";
-      item.iframe.style.transform = "scale(" + scale + ")";
+    if (!built) return;
+    var y = 0;
+    SECTIONS.forEach(function (section) {
+      section.top = y;
+      section.titleEl.style.left = LEFT + "px";
+      section.titleEl.style.top = y + "px";
+      var x = LEFT, rowTop = y + TITLE_SPACE, rowHeight = 0;
+      section.items.forEach(function (item) {
+        item.x = x; item.y = rowTop;
+        item.el.style.left = x + "px";
+        item.el.style.top = rowTop + "px";
+        item.el.style.height = item.h + "px";
+        if (item.frame) item.frame.style.height = item.h + "px";
+        x += 1440 + GAP_X;
+        rowHeight = Math.max(rowHeight, item.h);
+      });
+      section.width = x - GAP_X - LEFT;
+      section.height = TITLE_SPACE + rowHeight;
+      y = rowTop + rowHeight + ROW_GAP;
     });
+    placeLabels();
   }
 
-  // 載入（或重新載入）所有頁面；網址加上時間戳，確保拿到最新檔案而不是快取
-  function loadAll() {
-    var stamp = Date.now();
-    columns.forEach(function (item) {
-      // 透過預覽伺服器時，載入後由 measure() 直接切頁；直接雙擊開檔時只能用網址 # 切頁
-      item.iframe.src = siteUrl + "?v=" + stamp + (isServed ? "" : "#page-" + item.page.id);
+  // ===== 畫布移動與縮放 =====
+  function headerHeight() { return document.getElementById("toolbar").offsetHeight; }
+  // 把每格名稱放到該格左上角正上方（換算成螢幕座標）
+  function placeLabels() {
+    labelsLayer.classList.toggle("hidden", view.s < LABEL_MIN_SCALE);
+    if (view.s < LABEL_MIN_SCALE) return;
+    allItems.forEach(function (item) {
+      if (item.x === undefined) return;
+      item.label.style.left = (view.x + item.x * view.s) + "px";
+      item.label.style.top = (view.y + item.y * view.s - 20) + "px";
+      item.label.style.width = (1440 * view.s) + "px";
     });
-    // 放大預覽開著時也一起更新（保留目前所在的頁面）
-    var viewerEl = document.getElementById("viewer");
-    if (viewerEl && !viewerEl.hidden) {
-      try { document.getElementById("viewerFrame").contentWindow.location.reload(); } catch (e) { /* 略過 */ }
-    }
-    var t = new Date();
-    statusEl.textContent = (isServed ? "即時更新中・" : "") + "最後載入 " +
-      t.toLocaleTimeString("zh-TW", { hour12: false });
+  }
+  function applyView() {
+    world.style.transform = "translate(" + view.x + "px," + view.y + "px) scale(" + view.s + ")";
+    world.style.setProperty("--inv", 1 / view.s);
+    placeLabels();
+    document.getElementById("zoomText").textContent = (view.s * 100).toFixed(view.s < 0.1 ? 1 : 0) + "%";
+    try { localStorage.setItem("hc-canvas-view", JSON.stringify(view)); } catch (e) {}
+  }
+  function zoomAt(factor, screenX, screenY) {
+    var s = Math.min(1.5, Math.max(0.015, view.s * factor));
+    // 以滑鼠位置為中心縮放
+    view.x = screenX - (screenX - view.x) * (s / view.s);
+    view.y = screenY - (screenY - view.y) * (s / view.s);
+    view.s = s;
+    applyView();
+  }
+  function fitTo(box) {
+    var vw = viewport.clientWidth, vh = viewport.clientHeight, pad = 40;
+    var s = Math.min((vw - pad * 2) / box.w, (vh - pad * 2) / box.h, 1);
+    view.s = s;
+    view.x = pad - box.x * s;
+    view.y = pad - box.y * s;
+    applyView();
+  }
+  function sectionBox(section) { return { x: LEFT, y: section.top, w: section.width, h: section.height }; }
+  function allBox() {
+    var last = SECTIONS[SECTIONS.length - 1];
+    var w = Math.max.apply(null, SECTIONS.map(function (s) { return s.width; }));
+    return { x: LEFT, y: 0, w: w, h: last.top + last.height };
   }
 
-  // ---- 放大預覽 ----
+  function sizeViewport() { viewport.style.top = headerHeight() + "px"; }
+  window.addEventListener("resize", sizeViewport);
+
+  // 滾輪縮放（觸控板捏合也會觸發）
+  viewport.addEventListener("wheel", function (event) {
+    event.preventDefault();
+    var rect = viewport.getBoundingClientRect();
+    zoomAt(Math.exp(-event.deltaY * 0.0015), event.clientX - rect.left, event.clientY - rect.top);
+  }, { passive: false });
+
+  // 拖曳移動；沒有拖動的單擊＝放大預覽
+  var drag = null;
+  viewport.addEventListener("pointerdown", function (event) {
+    if (event.button !== 0) return;
+    drag = { startX: event.clientX, startY: event.clientY, viewX: view.x, viewY: view.y, moved: false, target: event.target };
+    viewport.setPointerCapture(event.pointerId);
+  });
+  viewport.addEventListener("pointermove", function (event) {
+    if (!drag) return;
+    var dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 4) { drag.moved = true; viewport.classList.add("dragging"); }
+    if (drag.moved) { view.x = drag.viewX + dx; view.y = drag.viewY + dy; applyView(); }
+  });
+  viewport.addEventListener("pointerup", function () {
+    if (!drag) return;
+    var clicked = !drag.moved && drag.target.classList.contains("cover");
+    var key = clicked ? Number(drag.target.dataset.key) : -1;
+    drag = null;
+    viewport.classList.remove("dragging");
+    if (clicked) openViewer(allItems[key]);
+  });
+  viewport.addEventListener("pointercancel", function () { drag = null; viewport.classList.remove("dragging"); });
+
+  function zoomCenter(factor) { zoomAt(factor, viewport.clientWidth / 2, viewport.clientHeight / 2); }
+  document.getElementById("zoomIn").addEventListener("click", function () { zoomCenter(1.25); });
+  document.getElementById("zoomOut").addEventListener("click", function () { zoomCenter(0.8); });
+
+  // 分區按鈕：跳到該區並縮放到剛好看得到整排
+  var sectionButtons = document.getElementById("sectionButtons");
+  SECTIONS.forEach(function (section) {
+    var b = document.createElement("button");
+    b.className = "btn";
+    b.type = "button";
+    b.dataset.section = section.id;
+    b.textContent = section.title.replace(/（.*?）/, "");
+    sectionButtons.appendChild(b);
+  });
+  sectionButtons.addEventListener("click", function (event) {
+    var id = event.target.dataset && event.target.dataset.section;
+    if (!id) return;
+    Array.prototype.forEach.call(sectionButtons.children, function (b) { b.classList.toggle("active", b === event.target); });
+    if (id === "all") fitTo(allBox());
+    else fitTo(sectionBox(SECTIONS.filter(function (s) { return s.id === id; })[0]));
+  });
+
+  // ===== 放大預覽 =====
   var viewer = document.getElementById("viewer");
-  var viewerFrame = document.getElementById("viewerFrame");
-  var viewerTitle = document.getElementById("viewerTitle");
-  var viewerIndex = 0;
-  var savedScroll = null; // 開啟前記住總覽捲到哪，關閉後還原
-
-  function openViewer(index) {
-    viewerIndex = (index + PAGES.length) % PAGES.length;
-    var page = PAGES[viewerIndex];
-    if (viewer.hidden) savedScroll = { y: window.scrollY, x: board.scrollLeft };
-    viewerTitle.textContent = page.name;
-    viewerFrame.src = siteUrl + "?v=" + Date.now() + "#page-" + page.id;
+  var viewerBody = document.getElementById("viewerBody");
+  var current = null;
+  function openViewer(item) {
+    current = item;
+    document.getElementById("viewerTitle").textContent = item.section.title.replace(/（.*?）/, "") + "｜" + item.name;
+    document.getElementById("viewerHint").textContent = item.kind === "image" ? "截圖（可上下捲動）" : "可直接操作：點選單、看動畫特效";
+    viewerBody.innerHTML = "";
+    if (item.kind === "image") {
+      var img = document.createElement("img");
+      img.alt = item.name;
+      img.src = urlOf(item);
+      viewerBody.appendChild(img);
+    } else {
+      var frame = document.createElement("iframe");
+      frame.title = item.name;
+      frame.src = urlOf(item, Date.now()) + (item.kind === "site" ? "#page-" + item.page : "");
+      viewerBody.appendChild(frame);
+    }
+    viewerBody.scrollTop = 0;
     viewer.hidden = false;
-    document.body.classList.add("viewing");
     document.getElementById("closeViewer").focus();
   }
-  function closeViewer() {
-    viewer.hidden = true;
-    viewerFrame.src = "about:blank"; // 停掉影片與動畫
-    document.body.classList.remove("viewing");
-    if (savedScroll) { window.scrollTo(0, savedScroll.y); board.scrollLeft = savedScroll.x; }
+  function closeViewer() { viewer.hidden = true; viewerBody.innerHTML = ""; current = null; }
+  function step(delta) {
+    if (!current) return;
+    var items = current.section.items;
+    openViewer(items[(current.index + delta + items.length) % items.length]);
   }
-  document.getElementById("openSite").addEventListener("click", function (event) {
-    event.preventDefault();
-    openViewer(0); // 從首頁開始，可用選單切換各頁
-  });
   document.getElementById("closeViewer").addEventListener("click", closeViewer);
-  document.getElementById("prevPage").addEventListener("click", function () { openViewer(viewerIndex - 1); });
-  document.getElementById("nextPage").addEventListener("click", function () { openViewer(viewerIndex + 1); });
+  document.getElementById("prevItem").addEventListener("click", function () { step(-1); });
+  document.getElementById("nextItem").addEventListener("click", function () { step(1); });
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && !viewer.hidden) closeViewer();
   });
 
-  zoomInput.addEventListener("input", layout);
-  document.getElementById("reload").addEventListener("click", loadAll);
+  // ===== 載入與自動更新 =====
+  function loadFrames(onlySrc) {
+    var stamp = Date.now();
+    allItems.forEach(function (item) {
+      if (!item.frame) return;
+      if (onlySrc && urlOf(item) !== onlySrc) return;
+      item.frame.src = urlOf(item, stamp);
+    });
+    // 放大預覽開著、且是同一個檔案時也一起更新
+    if (current && current.kind !== "image" && (!onlySrc || urlOf(current) === onlySrc)) {
+      var f = viewerBody.querySelector("iframe");
+      if (f) try { f.contentWindow.location.reload(); } catch (e) {}
+    }
+    statusEl.textContent = (isServed ? "即時更新中・" : "") + "最後載入 " +
+      new Date().toLocaleTimeString("zh-TW", { hour12: false });
+  }
+  document.getElementById("reload").addEventListener("click", function () { loadFrames(); });
 
-  // 自動更新：每 1.5 秒檢查網站檔案是否被修改，有改就重新載入（需透過預覽伺服器開啟）
+  // 每 1.5 秒檢查網站與提案檔案是否被修改，有改就只重新載入用到該檔案的格子（需透過預覽伺服器開啟）
   if (isServed) {
     statusEl.classList.add("live");
-    var lastSignature = null;
+    var watched = {};
+    allItems.forEach(function (item) { if (item.frame) watched[urlOf(item)] = null; });
     setInterval(function () {
-      fetch(siteUrl, { method: "HEAD", cache: "no-store" }).then(function (res) {
-        var signature = res.headers.get("last-modified") + "|" + res.headers.get("content-length");
-        if (lastSignature !== null && signature !== lastSignature) loadAll();
-        lastSignature = signature;
-      }).catch(function () { /* 伺服器暫時沒回應就略過，下次再檢查 */ });
+      Object.keys(watched).forEach(function (url) {
+        fetch(url, { method: "HEAD", cache: "no-store" }).then(function (res) {
+          var signature = res.headers.get("last-modified") + "|" + res.headers.get("content-length");
+          if (watched[url] !== null && signature !== watched[url]) loadFrames(url);
+          watched[url] = signature;
+        }).catch(function () { /* 伺服器暫時沒回應就略過 */ });
+      });
     }, 1500);
   }
 
+  // ===== 開始 =====
+  sizeViewport();
+  built = true;
   layout();
-  loadAll();
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem("hc-canvas-view")); } catch (e) {}
+  if (saved && saved.s) { view = saved; applyView(); }
+  else fitTo(sectionBox(SECTIONS[0]));
+  loadFrames();
 })();
 </script>
 </body>
