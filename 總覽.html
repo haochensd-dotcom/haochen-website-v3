@@ -24,6 +24,7 @@
   #zoomText{min-width:44px;text-align:center;color:var(--muted)}
   #status{color:var(--muted);white-space:nowrap}
   #status.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2f9e6b;margin-right:6px;vertical-align:1px}
+  #status.offline{color:#b3261e;font-weight:600}
   .spacer{flex:1}
   .hint{color:var(--muted);font-size:12px;white-space:nowrap}
 
@@ -118,7 +119,7 @@
       { kind: "image", src: REF + "截圖_圖片修正版/21_首屏標題字型對照｜原本明體 vs 源石黑體 L／R／M／B／H.png", name: "首屏標題字型對照｜原本明體 vs 源石黑體 L／R／M／B／H", h: 1812 },
       { kind: "image", src: REF + "截圖_圖片修正版/22_首屏太陽互動示意｜上：滑鼠在正中間　下：滑鼠在左側兩點之間.png", name: "首屏太陽互動示意｜上：滑鼠在正中間　下：滑鼠在左側兩點之間", h: 530 }
     ]},
-    { id: "v3shots", title: "圖片修正版（同事截圖）", note: "同事畫布上的截圖，內容即本機網站接手時的樣子", items: [
+    { id: "v3shots", title: "接手時的網站（同事截圖）", note: "同事 11/02 在畫布上的截圖＝接手時的樣子，不會變；之後的修改只會出現在「目前網站」", items: [
       { kind: "image", src: REF + "截圖_圖片修正版/12_修正版｜首頁.png",         name: "修正版｜首頁",         h: 6571 },
       { kind: "image", src: REF + "截圖_圖片修正版/13_修正版｜關於我們.png",     name: "修正版｜關於我們",     h: 3393 },
       { kind: "image", src: REF + "截圖_圖片修正版/14_修正版｜環境模擬.png",     name: "修正版｜環境模擬",     h: 7475 },
@@ -416,7 +417,14 @@
   });
 
   // ===== 重新載入與自動更新 =====
+  var serverDown = false;
   function setStatus() {
+    statusEl.classList.toggle("offline", serverDown);
+    if (serverDown) {
+      statusEl.classList.remove("live");
+      statusEl.textContent = "⚠ 預覽伺服器已停止，畫面可能空白：請跟 Claude 說「開預覽」";
+      return;
+    }
     var hasPages = current && current.items.some(function (i) { return i.kind !== "image"; });
     statusEl.classList.toggle("live", isServed && hasPages);
     statusEl.textContent = (isServed && hasPages ? "即時更新中・" : "") + "最後載入 " +
@@ -440,6 +448,12 @@
     var signatures = {};
     setInterval(function () {
       if (document.hidden || !current) return;
+      // 先確認預覽伺服器還在（伺服器停掉時，圖片和網頁都會載入失敗）
+      fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(function (res) {
+        if (serverDown && res.ok) { serverDown = false; showSection(current); }
+      }).catch(function () {
+        if (!serverDown) { serverDown = true; setStatus(); }
+      });
       var urls = {};
       current.items.forEach(function (item) { if (item.kind !== "image") urls[urlOf(item)] = true; });
       if (viewing && viewing.kind !== "image") urls[urlOf(viewing)] = true;
