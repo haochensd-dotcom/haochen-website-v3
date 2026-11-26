@@ -36,6 +36,15 @@
   /* 透明遮罩：在總覽上點一下＝開啟該頁的完整網站，避免誤點到縮小的選單 */
   .frame .open{position:absolute;inset:0;z-index:2;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .15s}
   .frame .open:hover{outline-color:var(--accent)}
+  /* 放大預覽：在總覽上直接開啟單頁，關掉就回到總覽 */
+  #viewer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:rgba(20,20,20,.55)}
+  #viewer[hidden]{display:none}
+  #viewer .bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);font-size:14px}
+  #viewer .bar strong{font-weight:600}
+  #viewer .bar .hint{color:var(--muted);font-size:12px}
+  #viewer .bar .btn:first-of-type{margin-left:auto}
+  #viewer iframe{flex:1;width:100%;border:0;background:#fff}
+  body.viewing{overflow:hidden}
 </style>
 </head>
 <body>
@@ -45,10 +54,21 @@
     <label>縮放 <input id="zoom" type="range" min="0.12" max="0.5" step="0.01" value="0.22"> <span id="zoomText">22%</span></label>
     <span id="status">載入中…</span>
     <button class="btn" id="reload" type="button">重新整理</button>
-    <a class="btn primary" id="openSite" href="#" target="_blank" rel="noopener">開啟模擬上線網站</a>
+    <a class="btn primary" id="openSite" href="#">開啟模擬上線網站</a>
   </div>
 </header>
 <main id="board"></main>
+
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+  <div class="bar">
+    <strong id="viewerTitle"></strong>
+    <span class="hint">可直接操作：點選單、看動畫特效</span>
+    <button class="btn" id="prevPage" type="button">← 上一頁</button>
+    <button class="btn" id="nextPage" type="button">下一頁 →</button>
+    <button class="btn primary" id="closeViewer" type="button">✕ 回到總覽（Esc）</button>
+  </div>
+  <iframe id="viewerFrame" title="單頁放大預覽"></iframe>
+</div>
 
 <script>
 (function () {
@@ -87,9 +107,7 @@
     title.textContent = page.name;
     var link = document.createElement("a");
     link.href = siteUrl + "#page-" + page.id;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "開啟完整頁面 ↗";
+    link.textContent = "放大預覽 ⤢";
     head.appendChild(title);
     head.appendChild(link);
 
@@ -102,9 +120,14 @@
     var overlay = document.createElement("a");
     overlay.className = "open";
     overlay.href = link.href;
-    overlay.target = "_blank";
-    overlay.rel = "noopener";
-    overlay.setAttribute("aria-label", "開啟完整頁面：" + page.name);
+    overlay.setAttribute("aria-label", "放大預覽：" + page.name);
+    // 點縮圖或「放大預覽」都在總覽上開啟，不離開總覽
+    [link, overlay].forEach(function (el) {
+      el.addEventListener("click", function (event) {
+        event.preventDefault();
+        openViewer(PAGES.indexOf(page));
+      });
+    });
 
     frame.appendChild(iframe);
     frame.appendChild(overlay);
@@ -155,10 +178,49 @@
       // 透過預覽伺服器時，載入後由 measure() 直接切頁；直接雙擊開檔時只能用網址 # 切頁
       item.iframe.src = siteUrl + "?v=" + stamp + (isServed ? "" : "#page-" + item.page.id);
     });
+    // 放大預覽開著時也一起更新（保留目前所在的頁面）
+    var viewerEl = document.getElementById("viewer");
+    if (viewerEl && !viewerEl.hidden) {
+      try { document.getElementById("viewerFrame").contentWindow.location.reload(); } catch (e) { /* 略過 */ }
+    }
     var t = new Date();
     statusEl.textContent = (isServed ? "即時更新中・" : "") + "最後載入 " +
       t.toLocaleTimeString("zh-TW", { hour12: false });
   }
+
+  // ---- 放大預覽 ----
+  var viewer = document.getElementById("viewer");
+  var viewerFrame = document.getElementById("viewerFrame");
+  var viewerTitle = document.getElementById("viewerTitle");
+  var viewerIndex = 0;
+  var savedScroll = null; // 開啟前記住總覽捲到哪，關閉後還原
+
+  function openViewer(index) {
+    viewerIndex = (index + PAGES.length) % PAGES.length;
+    var page = PAGES[viewerIndex];
+    if (viewer.hidden) savedScroll = { y: window.scrollY, x: board.scrollLeft };
+    viewerTitle.textContent = page.name;
+    viewerFrame.src = siteUrl + "?v=" + Date.now() + "#page-" + page.id;
+    viewer.hidden = false;
+    document.body.classList.add("viewing");
+    document.getElementById("closeViewer").focus();
+  }
+  function closeViewer() {
+    viewer.hidden = true;
+    viewerFrame.src = "about:blank"; // 停掉影片與動畫
+    document.body.classList.remove("viewing");
+    if (savedScroll) { window.scrollTo(0, savedScroll.y); board.scrollLeft = savedScroll.x; }
+  }
+  document.getElementById("openSite").addEventListener("click", function (event) {
+    event.preventDefault();
+    openViewer(0); // 從首頁開始，可用選單切換各頁
+  });
+  document.getElementById("closeViewer").addEventListener("click", closeViewer);
+  document.getElementById("prevPage").addEventListener("click", function () { openViewer(viewerIndex - 1); });
+  document.getElementById("nextPage").addEventListener("click", function () { openViewer(viewerIndex + 1); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !viewer.hidden) closeViewer();
+  });
 
   zoomInput.addEventListener("input", layout);
   document.getElementById("reload").addEventListener("click", loadAll);
