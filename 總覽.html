@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>昊辰官網｜全站總覽</title>
+<style>
+  /* 總覽頁（畫布）：把網站 7 個頁面縮小並排。每一格都是網站本體，不是截圖。 */
+  :root{
+    --bg:#ececec; --ink:#1f1f1f; --muted:#6b6b6b; --line:#d4d4d4; --accent:#224c50;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{position:sticky;top:0;z-index:10;background:var(--bg);
+    display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:20px 40px 16px;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-size:18px;font-weight:600;letter-spacing:.02em}
+  .tools{display:flex;align-items:center;gap:16px;margin-left:auto;font-size:13px;color:var(--muted)}
+  .tools label{display:flex;align-items:center;gap:8px}
+  .tools input[type=range]{width:140px;accent-color:var(--accent)}
+  .btn{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);
+    border-radius:4px;padding:6px 12px;cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:#999}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  #status{min-width:150px}
+  #status.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:#2f9e6b;margin-right:6px;vertical-align:1px}
+  main{display:flex;align-items:flex-start;gap:40px;padding:28px 40px 60px;overflow-x:auto}
+  .col{flex:none}
+  .col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:13px;color:var(--muted);margin-bottom:8px}
+  .col-head a{color:var(--muted);text-decoration:none;font-size:12px}
+  .col-head a:hover{color:var(--ink)}
+  .frame{position:relative;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .frame iframe{position:absolute;top:0;left:0;width:1440px;border:0;transform-origin:0 0;background:#fff}
+  /* 透明遮罩：在總覽上點一下＝開啟該頁的完整網站，避免誤點到縮小的選單 */
+  .frame .open{position:absolute;inset:0;z-index:2;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .15s}
+  .frame .open:hover{outline-color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>昊辰官網｜全站總覽</h1>
+  <div class="tools">
+    <label>縮放 <input id="zoom" type="range" min="0.12" max="0.5" step="0.01" value="0.22"> <span id="zoomText">22%</span></label>
+    <span id="status">載入中…</span>
+    <button class="btn" id="reload" type="button">重新整理</button>
+    <a class="btn primary" id="openSite" href="#" target="_blank" rel="noopener">開啟模擬上線網站</a>
+  </div>
+</header>
+<main id="board"></main>
+
+<script>
+(function () {
+  // 網站本體的檔名（之後若改名為 index.html，只要改這一行）
+  var SITE_FILE = "圖片修正版.html";
+
+  // 頁面清單：id 對應網站裡的 #page-xxx；fallbackHeight 是無法自動量高度時（直接雙擊開檔）的預設高度
+  var PAGES = [
+    { id: "home",          name: "首頁",         fallbackHeight: 6571 },
+    { id: "about",         name: "關於我們",     fallbackHeight: 3393 },
+    { id: "simulation",    name: "建築環境模擬", fallbackHeight: 7475 },
+    { id: "carbon",        name: "碳足跡與減碳", fallbackHeight: 5693 },
+    { id: "certification", name: "標章認證",     fallbackHeight: 4759 },
+    { id: "works",         name: "顧問實績",     fallbackHeight: 7225 },
+    { id: "contact",       name: "聯絡我們",     fallbackHeight: 1766 }
+  ];
+
+  var siteUrl = encodeURIComponent(SITE_FILE);
+  var board = document.getElementById("board");
+  var zoomInput = document.getElementById("zoom");
+  var zoomText = document.getElementById("zoomText");
+  var statusEl = document.getElementById("status");
+  var isServed = location.protocol.indexOf("http") === 0; // 透過預覽伺服器開啟才能自動量高度、自動更新
+  var columns = [];
+
+  document.getElementById("openSite").href = siteUrl;
+
+  // 建立每一頁的格子
+  PAGES.forEach(function (page) {
+    var col = document.createElement("section");
+    col.className = "col";
+
+    var head = document.createElement("div");
+    head.className = "col-head";
+    var title = document.createElement("span");
+    title.textContent = page.name;
+    var link = document.createElement("a");
+    link.href = siteUrl + "#page-" + page.id;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "開啟完整頁面 ↗";
+    head.appendChild(title);
+    head.appendChild(link);
+
+    var frame = document.createElement("div");
+    frame.className = "frame";
+    var iframe = document.createElement("iframe");
+    iframe.title = page.name + "（縮圖）";
+    iframe.setAttribute("scrolling", "no");
+    iframe.tabIndex = -1;
+    var overlay = document.createElement("a");
+    overlay.className = "open";
+    overlay.href = link.href;
+    overlay.target = "_blank";
+    overlay.rel = "noopener";
+    overlay.setAttribute("aria-label", "開啟完整頁面：" + page.name);
+
+    frame.appendChild(iframe);
+    frame.appendChild(overlay);
+    col.appendChild(head);
+    col.appendChild(frame);
+    board.appendChild(col);
+
+    var item = { page: page, col: col, frame: frame, iframe: iframe, height: page.fallbackHeight };
+    columns.push(item);
+    iframe.addEventListener("load", function () { measure(item); });
+  });
+
+  // 量出每一頁實際高度（只有同源時做得到），圖片載入後高度會變，所以持續觀察
+  function measure(item) {
+    var doc;
+    try { doc = item.iframe.contentDocument; } catch (e) { doc = null; }
+    if (!doc || !doc.body) { layout(); return; }
+    doc.documentElement.style.overflow = "hidden"; // 避免出現捲軸讓寬度少於 1440
+    // 直接切換到該頁（不用網址 #，否則瀏覽器會連外層總覽頁一起捲走）
+    var targetId = "page-" + item.page.id;
+    Array.prototype.forEach.call(doc.querySelectorAll(".page"), function (p) { p.hidden = p.id !== targetId; });
+    var update = function () {
+      var h = doc.documentElement.scrollHeight;
+      if (h && Math.abs(h - item.height) > 1) { item.height = h; layout(); }
+    };
+    update();
+    var RO = item.iframe.contentWindow.ResizeObserver;
+    if (RO) new RO(update).observe(doc.body);
+  }
+
+  // 依縮放比例排版
+  function layout() {
+    var scale = parseFloat(zoomInput.value);
+    zoomText.textContent = Math.round(scale * 100) + "%";
+    columns.forEach(function (item) {
+      item.col.style.width = (1440 * scale) + "px";
+      item.frame.style.width = (1440 * scale) + "px";
+      item.frame.style.height = (item.height * scale) + "px";
+      item.iframe.style.height = item.height + "px";
+      item.iframe.style.transform = "scale(" + scale + ")";
+    });
+  }
+
+  // 載入（或重新載入）所有頁面；網址加上時間戳，確保拿到最新檔案而不是快取
+  function loadAll() {
+    var stamp = Date.now();
+    columns.forEach(function (item) {
+      // 透過預覽伺服器時，載入後由 measure() 直接切頁；直接雙擊開檔時只能用網址 # 切頁
+      item.iframe.src = siteUrl + "?v=" + stamp + (isServed ? "" : "#page-" + item.page.id);
+    });
+    var t = new Date();
+    statusEl.textContent = (isServed ? "即時更新中・" : "") + "最後載入 " +
+      t.toLocaleTimeString("zh-TW", { hour12: false });
+  }
+
+  zoomInput.addEventListener("input", layout);
+  document.getElementById("reload").addEventListener("click", loadAll);
+
+  // 自動更新：每 1.5 秒檢查網站檔案是否被修改，有改就重新載入（需透過預覽伺服器開啟）
+  if (isServed) {
+    statusEl.classList.add("live");
+    var lastSignature = null;
+    setInterval(function () {
+      fetch(siteUrl, { method: "HEAD", cache: "no-store" }).then(function (res) {
+        var signature = res.headers.get("last-modified") + "|" + res.headers.get("content-length");
+        if (lastSignature !== null && signature !== lastSignature) loadAll();
+        lastSignature = signature;
+      }).catch(function () { /* 伺服器暫時沒回應就略過，下次再檢查 */ });
+    }, 1500);
+  }
+
+  layout();
+  loadAll();
+})();
+</script>
+</body>
+</html>
