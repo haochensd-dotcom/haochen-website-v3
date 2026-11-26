@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>昊辰官網首頁 C2 日照軌跡動畫</title>
+<!-- 由同事畫布「昊辰官網首頁風格提案」的設計稿轉換而來，僅供比較參考 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#082F2E;text-decoration:none}a:hover{color:#41787D}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;font-size:14px;line-height:1.6;border:1.5px dashed currentColor}
+@keyframes hc-draw{from{stroke-dashoffset:2400}to{stroke-dashoffset:0}}
+@keyframes hc-pop{from{opacity:0;transform:scale(0.2)}to{opacity:0.75;transform:scale(1)}}
+@keyframes hc-glow{0%{opacity:0.75;transform:scale(1)}3%{opacity:1;transform:scale(2.1)}9%{opacity:0.75;transform:scale(1)}100%{opacity:0.75;transform:scale(1)}}
+@keyframes hc-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hc-fade{from{opacity:0}to{opacity:1}}
+.hc-arc{stroke-dasharray:2400;stroke-dashoffset:2400;animation:hc-draw 2.2s cubic-bezier(.4,0,.2,1) forwards}
+.hc-dot{transform-box:fill-box;transform-origin:center;opacity:0}
+.hc-rise{opacity:0;animation:hc-rise 1s cubic-bezier(.2,.7,.2,1) 1.1s forwards}
+.hc-video{opacity:0;animation:hc-fade 2.4s ease-out 0.2s forwards}
+@media (prefers-reduced-motion: reduce){
+.hc-arc,.hc-dot,.hc-rise,.hc-video{animation:none !important;opacity:1 !important;stroke-dashoffset:0 !important;transform:none !important}
+.hc-dot{opacity:0.75 !important}
+}
+</style>
+</head>
+<body>
+<div style="background: #F6F6F6; color: #082F2E; font-family: 'Noto Sans TC', system-ui, sans-serif; line-height: 1.75">
+
+<section aria-label="主視覺" style="position: relative; height: 820px; overflow: hidden; background: #070707; color: #F6F6F6">
+<video class="hc-video" src="../_blob/21ba4b6c18efeeb0c52fd8931bbc695f.mp4" poster="../_blob/021c9d6d93d1dfb095224bdeb95315be.jpg" autoplay muted playsinline aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,7,7,0.88) 0%, rgba(15,23,25,0.62) 40%, rgba(18,39,41,0.78) 72%, rgba(42,87,92,0.94) 100%)"></div>
+<svg aria-hidden="true" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g fill="none" stroke="#B5D1D5" stroke-width="1.4">
+<path class="hc-arc" style="animation-delay: 0.3s; opacity: 0.85" d="M -80 880 C 300 470, 1140 470, 1520 880"></path>
+<path class="hc-arc" style="animation-delay: 0.45s; opacity: 0.6" d="M -80 905 C 300 525, 1140 525, 1520 905"></path>
+<path class="hc-arc" style="animation-delay: 0.6s; opacity: 0.5" d="M -80 930 C 300 580, 1140 580, 1520 930"></path>
+<path class="hc-arc" style="animation-delay: 0.75s; opacity: 0.4" d="M -80 955 C 300 635, 1140 635, 1520 955"></path>
+<path class="hc-arc" style="animation-delay: 0.9s; opacity: 0.3" d="M -80 980 C 300 690, 1140 690, 1520 980"></path>
+</g>
+<g fill="#DCE8EA">
+<circle class="hc-dot" cx="75" cy="750" r="5" style="animation: hc-pop 0.5s ease-out 1.6s forwards, hc-glow 13s ease-in-out 3.6s infinite"></circle>
+<circle class="hc-dot" cx="170" cy="696" r="6" style="animation: hc-pop 0.5s ease-out 1.72s forwards, hc-glow 13s ease-in-out 4.6s infinite"></circle>
+<circle class="hc-dot" cx="271" cy="651" r="7" style="animation: hc-pop 0.5s ease-out 1.84s forwards, hc-glow 13s ease-in-out 5.6s infinite"></circle>
+<circle class="hc-dot" cx="379" cy="617" r="7.5" style="animation: hc-pop 0.5s ease-out 1.96s forwards, hc-glow 13s ease-in-out 6.6s infinite"></circle>
+<circle class="hc-dot" cx="490" cy="592" r="8" style="animation: hc-pop 0.5s ease-out 2.08s forwards, hc-glow 13s ease-in-out 7.6s infinite"></circle>
+<circle class="hc-dot" cx="604" cy="577" r="9" style="animation: hc-pop 0.5s ease-out 2.2s forwards, hc-glow 13s ease-in-out 8.6s infinite"></circle>
+<circle class="hc-dot" cx="720" cy="572" r="10" style="animation: hc-pop 0.5s ease-out 2.32s forwards, hc-glow 13s ease-in-out 9.6s infinite"></circle>
+<circle class="hc-dot" cx="836" cy="577" r="9" style="animation: hc-pop 0.5s ease-out 2.44s forwards, hc-glow 13s ease-in-out 10.6s infinite"></circle>
+<circle class="hc-dot" cx="950" cy="592" r="8" style="animation: hc-pop 0.5s ease-out 2.56s forwards, hc-glow 13s ease-in-out 11.6s infinite"></circle>
+<circle class="hc-dot" cx="1061" cy="617" r="7.5" style="animation: hc-pop 0.5s ease-out 2.68s forwards, hc-glow 13s ease-in-out 12.6s infinite"></circle>
+<circle class="hc-dot" cx="1169" cy="651" r="7" style="animation: hc-pop 0.5s ease-out 2.8s forwards, hc-glow 13s ease-in-out 13.6s infinite"></circle>
+<circle class="hc-dot" cx="1270" cy="696" r="6" style="animation: hc-pop 0.5s ease-out 2.92s forwards, hc-glow 13s ease-in-out 14.6s infinite"></circle>
+<circle class="hc-dot" cx="1365" cy="750" r="5" style="animation: hc-pop 0.5s ease-out 3.04s forwards, hc-glow 13s ease-in-out 15.6s infinite"></circle>
+</g>
+</svg>
+
+<nav aria-label="主選單" style="position: relative; max-width: 1320px; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(242,247,248,0.25)">
+<a href="#top" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="../_blob/ea94cf0ce652bd8c02a752a628f33d67.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block; filter: brightness(0) invert(1)"></a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px">
+<a href="#about" style="color: #F6F6F6">關於我們</a>
+<a href="#services" style="color: #F6F6F6">服務項目</a>
+<a href="#cases" style="color: #F6F6F6">實績案例</a>
+<a href="#articles" style="color: #F6F6F6">知識專欄</a>
+<a href="#contact" style="color: #F6F6F6">聯絡我們</a>
+</div>
+</nav>
+<div class="hc-rise" style="position: relative; max-width: 1320px; margin: 0 auto; padding: 96px 24px 0; box-sizing: border-box">
+<p style="margin: 0; font-size: 14px; letter-spacing: 4px; color: #B5D1D5">永續共生・人本健康</p>
+<h1 style="margin: 18px 0 0; font-family: 'Noto Serif TC', serif; font-size: 52px; font-weight: 600; line-height: 1.45; letter-spacing: 3px">解析無形氣候　築構有感空間<br>數據驅動決策　實踐永續本質</h1>
+<p style="margin: 24px 0 0; max-width: 560px; font-size: 17px; color: #DCE8EA">萃取基地微氣候與在地紋理，以環境模擬與現場實測，轉譯成專屬的建築策略。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px">
+<a href="#contact" style="padding: 12px 28px; background: #F6F6F6; color: #082F2E; font-weight: 700">預約專案諮詢</a>
+<a href="#cases" style="padding: 12px 28px; border: 1px solid #F6F6F6; color: #F6F6F6">看實績案例</a>
+</div>
+</div>
+</section>
+
+<section id="about" style="max-width: 1320px; margin: 0 auto; padding: 120px 24px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 48px 96px; align-items: flex-start">
+<div style="flex: 1 1 380px">
+<p style="margin: 0; font-size: 14px; letter-spacing: 3px; color: #41787D">我們的理念</p>
+<h2 style="margin: 12px 0 0; font-family: 'Noto Serif TC', serif; font-size: 40px; font-weight: 600; line-height: 1.45">從傳統風水，<br>邁向科技風水</h2>
+<p style="margin: 24px 0 0; font-size: 17px; color: #2C4B4A">傳統風水把古人的環境經驗壓縮成口訣，方便傳承；科技風水則回到源頭，用模擬工具把隱藏的環境因子算清楚，替每一塊基地量身訂做。</p>
+</div>
+<div style="flex: 1 1 520px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #082F2E">
+<div style="padding: 28px 24px 28px 0">
+<p style="margin: 0; font-size: 14px; color: #41787D">傳統風水</p>
+<p style="margin: 8px 0 0; font-family: 'Noto Serif TC', serif; font-size: 24px">經驗法則傳承</p>
+<p style="margin: 8px 0 0; font-size: 15px; color: #2C4B4A">資訊壓縮，便於傳承</p>
+</div>
+<div style="padding: 28px 0 28px 24px; border-left: 1px solid #C9D6D6">
+<p style="margin: 0; font-size: 14px; color: #41787D">科技風水</p>
+<p style="margin: 8px 0 0; font-family: 'Noto Serif TC', serif; font-size: 24px">數據量化分析</p>
+<p style="margin: 8px 0 0; font-size: 15px; color: #2C4B4A">追本溯源，精準優化</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="margin-top: 120px; background: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; padding: 104px 24px">
+<p style="margin: 0; font-size: 14px; letter-spacing: 3px; color: #41787D">我們解決的問題</p>
+<h2 style="margin: 12px 0 0; font-family: 'Noto Serif TC', serif; font-size: 40px; font-weight: 600; line-height: 1.45">落成後才發現，已無法回頭</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px 24px; margin-top: 48px">
+<figure style="margin: 0">
+<img src="../_blob/b74056dc7a8b0a84aff31d34f2aad997.jpg" alt="基地周邊風速分布模擬" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 45%">
+<figcaption style="margin-top: 16px; font-size: 15px"><strong style="font-family: 'Noto Serif TC', serif; font-size: 20px">景觀</strong><br>公園樹蔭下的座椅，始終等不到那陣涼風。<br><span style="font-size: 13px; color: #41787D">圖｜基地周邊風速分布模擬</span></figcaption>
+</figure>
+<figure style="margin: 0">
+<img src="../_blob/a7d7ba7a8c0189265f0ff86b796b2849.jpg" alt="住宅平面室內通風路徑模擬" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<figcaption style="margin-top: 16px; font-size: 15px"><strong style="font-family: 'Noto Serif TC', serif; font-size: 20px">通風</strong><br>室外涼爽，開了窗還是悶熱，只好開空調。<br><span style="font-size: 13px; color: #41787D">圖｜室內通風路徑模擬</span></figcaption>
+</figure>
+<figure style="margin: 0">
+<img src="../_blob/d1bb2f9ef7c84bdbbfe63c2817ccc660.jpg" alt="基地全年太陽軌跡與日射分析" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<figcaption style="margin-top: 16px; font-size: 15px"><strong style="font-family: 'Noto Serif TC', serif; font-size: 20px">眩光</strong><br>採光良好，但桌面反光太強，眼睛不適。<br><span style="font-size: 13px; color: #41787D">圖｜基地太陽軌跡分析</span></figcaption>
+</figure>
+<figure style="margin: 0">
+<img src="../_blob/212676562ff1d114c15d7c6d0e555f89.jpg" alt="住宅平面污染物濃度分布模擬" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<figcaption style="margin-top: 16px; font-size: 15px"><strong style="font-family: 'Noto Serif TC', serif; font-size: 20px">污染</strong><br>晚上開窗，隔壁煮飯的油煙灌入房間。<br><span style="font-size: 13px; color: #41787D">圖｜污染物濃度分布模擬</span></figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="services" style="background: #082F2E; color: #F6F6F6">
+<div style="max-width: 1320px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 48px 96px">
+<div style="flex: 1 1 320px">
+<p style="margin: 0; font-size: 14px; letter-spacing: 3px; color: #8BA9A9">服務項目</p>
+<h2 style="margin: 12px 0 0; font-family: 'Noto Serif TC', serif; font-size: 40px; font-weight: 600; line-height: 1.45">在不影響設計美學的基礎下，量化環境因子</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px">
+<div><p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 44px; line-height: 1.1">6/6</p><p style="margin: 8px 0 0; font-size: 14px; color: #D3DEDE">LEBR 認證全數 1+ 級</p></div>
+<div><p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 44px; line-height: 1.1">−5.6°C</p><p style="margin: 8px 0 0; font-size: 14px; color: #D3DEDE">三重園區改善點位體感溫度</p></div>
+</div>
+</div>
+<div style="flex: 1 1 560px; border-top: 1px solid rgba(139,169,169,0.5)">
+<a href="#services" style="display: block; padding: 28px 0; border-bottom: 1px solid rgba(139,169,169,0.5); color: #F6F6F6">
+<span style="font-family: 'Noto Serif TC', serif; font-size: 26px">環境模擬分析</span><br>
+<span style="font-size: 15px; color: #D3DEDE">風環境、光環境、人體熱舒適、污染物；都市尺度與建築尺度</span>
+</a>
+<a href="#services" style="display: block; padding: 28px 0; border-bottom: 1px solid rgba(139,169,169,0.5); color: #F6F6F6">
+<span style="font-family: 'Noto Serif TC', serif; font-size: 26px">現場實測</span><br>
+<span style="font-size: 15px; color: #D3DEDE">移動式氣象站、熱顯像、煙霧可視化</span>
+</a>
+<a href="#services" style="display: block; padding: 28px 0; border-bottom: 1px solid rgba(139,169,169,0.5); color: #F6F6F6">
+<span style="font-family: 'Noto Serif TC', serif; font-size: 26px">低碳與能效</span><br>
+<span style="font-size: 15px; color: #D3DEDE">低蘊含碳建築 LEBR、建築能效 BERS、生命週期碳排放</span>
+</a>
+<a href="#services" style="display: block; padding: 28px 0; border-bottom: 1px solid rgba(139,169,169,0.5); color: #F6F6F6">
+<span style="font-family: 'Noto Serif TC', serif; font-size: 26px">永續建築認證</span><br>
+<span style="font-size: 15px; color: #D3DEDE">綠建築 EEWH、智慧建築，與洵森永續設計顧問合作提供</span>
+</a>
+</div>
+</div>
+</section>
+
+<section id="cases" style="max-width: 1320px; margin: 0 auto; padding: 120px 24px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 40px; font-weight: 600">精選案例</h2>
+<a href="#cases" style="font-weight: 700; color: #105E50">全部實績 →</a>
+</div>
+<a href="#cases" style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; margin-top: 40px">
+<span class="ph" style="flex: 3 1 560px; height: 420px; color: #41787D; background: #E6EEEE">[案例大圖] 三重園區熱舒適模擬與 2022／2025 實測對照（舊版素材裡沒有，需要補）</span>
+<span style="flex: 2 1 340px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; color: #41787D">2022｜新北｜禾拓景觀設計顧問</span>
+<span style="font-family: 'Noto Serif TC', serif; font-size: 30px; line-height: 1.4">三重公共服務園區暨周邊景觀整備計畫</span>
+<span style="font-size: 16px; color: #2C4B4A">風環境模擬、人體熱舒適、實際量測。2025 年回訪實測，即使背景氣溫上升，改善點位體感溫度仍從 49.9°C 降到 44.3°C。</span>
+</span>
+</a>
+<a href="#cases" style="display: flex; flex-wrap: wrap-reverse; gap: 32px 56px; align-items: center; margin-top: 72px">
+<span style="flex: 2 1 340px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; color: #41787D">2015｜台中｜東海大學｜團隊成員於成大 SBED Lab 時期參與</span>
+<span style="font-family: 'Noto Serif TC', serif; font-size: 30px; line-height: 1.4">東海路思義教堂熱環境改善</span>
+<span style="font-size: 16px; color: #2C4B4A">環境模擬、人體熱舒適、現場實測：以熱顯像量測表面溫度，並分析風壓與浮力通風。</span>
+</span>
+<img src="../_blob/b14c8cd594fc9442ab800ebca1b02681.jpg" alt="路思義教堂立面實景與熱顯像對照，表面溫度約 39 至 42°C" style="flex: 3 1 560px; min-width: 0; height: 420px; object-fit: cover">
+</a>
+</section>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 120px 24px">
+<p style="margin: 0; font-size: 14px; letter-spacing: 3px; color: #41787D">合作流程</p>
+<ol style="list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; font-family: 'Noto Serif TC', serif; font-size: 22px">
+<li style="padding: 14px 28px; border: 1px solid #082F2E; border-radius: 999px">設計初期</li>
+<li aria-hidden="true" style="padding: 14px 0; color: #41787D">→</li>
+<li style="padding: 14px 28px; border: 1px solid #082F2E; border-radius: 999px">都審／建照</li>
+<li aria-hidden="true" style="padding: 14px 0; color: #41787D">→</li>
+<li style="padding: 14px 28px; border: 1px solid #082F2E; border-radius: 999px">候選證書</li>
+<li aria-hidden="true" style="padding: 14px 0; color: #41787D">→</li>
+<li style="padding: 14px 28px; border: 1px solid #082F2E; border-radius: 999px">施工</li>
+<li aria-hidden="true" style="padding: 14px 0; color: #41787D">→</li>
+<li style="padding: 14px 28px; background: #082F2E; color: #F6F6F6; border-radius: 999px">標章取得</li>
+</ol>
+</section>
+
+<section id="contact" style="background: #FFFFFF; border-top: 1px solid #C9D6D6">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 24px 48px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 400px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 40px; font-weight: 600">聯絡我們</h2>
+<p style="margin: 24px 0 0; font-size: 17px; line-height: 2">電話　<a href="tel:+886222920890">02-2292-0890</a><br>信箱　<a href="mailto:haochensd@gmail.com">haochensd@gmail.com</a><br>地址　台北市萬華區西寧南路105號9樓之5</p>
+<span class="ph" style="margin-top: 24px; width: 120px; height: 120px; padding: 8px; color: #41787D">[LINE QR Code]</span>
+</div>
+<div class="ph" style="flex: 1 1 480px; min-height: 340px; color: #41787D; background: #E6EEEE">[Google 地圖]</div>
+</div>
+<div style="max-width: 1320px; margin: 0 auto; padding: 20px 24px 32px; font-size: 13px; color: #41787D">© 2026 昊辰永續設計顧問有限公司</div>
+</section>
+
+</div>
+</body>
+</html>
