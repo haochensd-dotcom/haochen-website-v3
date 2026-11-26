@@ -1905,7 +1905,7 @@ body{overflow-x:hidden}
     };
     heroVideos.forEach(function (video, index) {
       video.muted = true;
-      video.loop = false;
+      video.loop = heroVideos.length === 1;   // 只有一支：用瀏覽器內建循環，重播不停頓；多支：播完換下一支
       video.defaultPlaybackRate = rateOf(video);
       video.playbackRate = rateOf(video);
       video.addEventListener("loadedmetadata", function () { video.playbackRate = rateOf(video); });
