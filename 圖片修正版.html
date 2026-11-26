@@ -35,8 +35,6 @@ body{overflow-x:hidden}
 .team-card:hover img{transform:scale(1.03)}
 .team-card .team-role{display:block;font-size:14px;line-height:22px;letter-spacing:0.04em;color:#5f7274}
 .team-card .team-name{display:block;font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:30px;font-weight:500;color:#122729}
-.team-card .team-more{display:block;margin-top:4px;font-size:13px;line-height:20px;font-weight:500;color:#224c50;opacity:.75;transition:opacity .2s ease}
-.team-card:hover .team-more{opacity:1}
 .team-dialog{width:880px;max-width:none;max-height:calc(100vh - 48px);box-sizing:border-box;padding:0;border:0;border-radius:6px;background:#ffffff;color:#122729;box-shadow:0 24px 64px rgba(18,39,41,.25)}
 .team-dialog::backdrop{background:rgba(18,39,41,.55)}
 .team-dialog .td-body{display:flex;gap:40px;padding:48px}
@@ -45,11 +43,13 @@ body{overflow-x:hidden}
 .team-dialog .td-domain{font-size:14px;line-height:22px;font-weight:500;letter-spacing:0.04em;color:#224c50}
 .team-dialog .td-name{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:24px;line-height:34px;font-weight:500;color:#122729}
 .team-dialog .td-name span{margin-left:8px;font-size:14px;font-weight:400;color:#5f7274}
-.team-dialog .td-label{margin-top:12px;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:18px;font-weight:500;letter-spacing:0.24em;color:#6b6f71}
+.team-dialog .td-degree{margin-top:12px;padding-top:16px;border-top:1px solid #d5dfe0;font-size:15px;line-height:24px;font-weight:500;color:#122729}
+.team-dialog .td-career{padding-left:0;list-style:none}
+.team-dialog .td-label{margin-top:20px;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:18px;font-weight:500;letter-spacing:0.24em;color:#6b6f71}
 .team-dialog ul{margin:0;padding-left:18px;font-size:15px;line-height:24px;color:#4a5d5f}
 .team-dialog .td-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#5f7274;font-size:20px;line-height:44px;cursor:pointer}
 .team-dialog .td-close:hover{background:#f2f7f8;color:#122729}
-@media (prefers-reduced-motion: reduce){.team-card img,.team-card .team-more{transition:none}}
+@media (prefers-reduced-motion: reduce){.team-card img{transition:none}}
 </style>
 </head>
 <body>
@@ -596,28 +596,24 @@ body{overflow-x:hidden}
 <span class="team-photo"><img src="assets/team-hsieh.jpg" alt="謝昀昊 形象照"></span>
 <span class="team-role">執行長 / 建築環境模擬</span>
 <span class="team-name">謝昀昊</span>
-<span class="team-more">查看介紹 +</span>
 </button>
 
 <button type="button" class="team-card" data-dialog="member-lu" aria-haspopup="dialog">
 <span class="team-photo"><img src="assets/team-lu.jpg" alt="盧美辰 形象照"></span>
 <span class="team-role">經理 / 節能減碳評估</span>
 <span class="team-name">盧美辰</span>
-<span class="team-more">查看介紹 +</span>
 </button>
 
 <button type="button" class="team-card" data-dialog="member-chen" aria-haspopup="dialog">
 <span class="team-photo"><img src="assets/team-chen.jpg" alt="陳閔揚 形象照"></span>
 <span class="team-role">專案經理 / 永續創新研發</span>
 <span class="team-name">陳閔揚</span>
-<span class="team-more">查看介紹 +</span>
 </button>
 
 <button type="button" class="team-card" data-dialog="member-fan" aria-haspopup="dialog">
 <span class="team-photo"><img src="assets/team-fan.jpg" alt="范振祺 形象照"></span>
 <span class="team-role">合作夥伴 / 永續建築認證</span>
 <span class="team-name">范振祺</span>
-<span class="team-more">查看介紹 +</span>
 </button>
 
 </div>
@@ -630,10 +626,10 @@ body{overflow-x:hidden}
 <div class="td-text">
 <p class="td-domain">健康舒適－建築環境模擬</p>
 <h3 id="member-hsieh-name" class="td-name">謝昀昊<span>Yun-Hao Hsieh</span></h3>
+<p class="td-degree">成功大學建築研究所 環境控制組 碩士</p>
+<ul class="td-career"><li>昊辰永續設計顧問有限公司 執行長</li><li>潘冀聯合建築師事務所 永續建築顧問</li></ul>
 <p class="td-label">專長</p>
 <ul><li>室內外風環境模擬</li><li>人體熱舒適性評估</li><li>光環境模擬</li><li>防疫設計與污染物分析</li></ul>
-<p class="td-label">經歷</p>
-<ul><li>昊辰永續設計顧問有限公司 執行長</li><li>潘冀聯合建築師事務所 永續建築顧問</li><li>成功大學建築系 研究員</li></ul>
 </div>
 </div>
 </dialog>
@@ -645,10 +641,10 @@ body{overflow-x:hidden}
 <div class="td-text">
 <p class="td-domain">地球永續－節能減碳評估</p>
 <h3 id="member-lu-name" class="td-name">盧美辰<span>Mei-Chen Lu</span></h3>
+<p class="td-degree">成功大學建築研究所 環境控制組 碩士</p>
+<ul class="td-career"><li>昊辰永續設計顧問有限公司 經理</li><li>LCBA 低碳建築聯盟 執行長</li></ul>
 <p class="td-label">專長</p>
 <ul><li>永續建築設計手法</li><li>建築耗能模擬評估</li><li>建築生命週期碳排放</li><li>LEBR 低碳建築評估</li></ul>
-<p class="td-label">經歷</p>
-<ul><li>昊辰永續設計顧問有限公司 經理</li><li>LCBA 低碳建築聯盟 執行長</li><li>成功大學建築系 研究員</li></ul>
 </div>
 </div>
 </dialog>
@@ -660,10 +656,10 @@ body{overflow-x:hidden}
 <div class="td-text">
 <p class="td-domain">技術前瞻－永續創新研發</p>
 <h3 id="member-chen-name" class="td-name">陳閔揚<span>Min-Yang Chen</span></h3>
+<p class="td-degree">成功大學建築研究所 環境控制組 碩士</p>
+<ul class="td-career"><li>建築師高考及格</li><li>LEED AP BD+C</li></ul>
 <p class="td-label">專長</p>
 <ul><li>人工智慧技術應用</li><li>電腦輔助永續設計</li><li>建築性能模擬</li></ul>
-<p class="td-label">經歷</p>
-<ul><li>昊辰永續設計顧問有限公司 研究經理</li><li>大墨聯合建築師事務所 設計師</li></ul>
 </div>
 </div>
 </dialog>
@@ -675,10 +671,10 @@ body{overflow-x:hidden}
 <div class="td-text">
 <p class="td-domain">標章規範－永續建築認證</p>
 <h3 id="member-fan-name" class="td-name">范振祺<span>Chen-Chi Fan</span></h3>
+<p class="td-degree">成功大學建築研究所 環境控制組 碩士</p>
+<ul class="td-career"><li>洵森永續設計顧問有限公司 負責人</li></ul>
 <p class="td-label">專長</p>
 <ul><li>建築外殼耗能評估</li><li>綠建築認證</li><li>BERS 建築能效標示</li><li>智慧建築認證</li></ul>
-<p class="td-label">經歷</p>
-<ul><li>洵森永續設計顧問有限公司 負責人</li><li>昊辰永續設計顧問有限公司 經理</li><li>JSIG 建伸智慧綠建築 綠建築部組長</li></ul>
 </div>
 </div>
 </dialog>
