@@ -107,6 +107,13 @@
       { kind: "site", page: "works",         name: "顧問實績",     h: 7225 },
       { kind: "site", page: "contact",       name: "聯絡我們",     h: 1766 }
     ]},
+    // 提案用的網站副本（src＝檔名），選定後套用到網站本體，這一區就可以移除
+    { id: "aboutDraft", title: "關於我們｜上方三區整合提案", note: "左邊是目前版本，右邊 3 個是整合提案（網站副本，只改關於我們頁上方）", items: [
+      { kind: "site", page: "about", name: "目前版本（對照）", h: 3000 },
+      { kind: "site", page: "about", src: "提案_關於我們_A深色一體.html", name: "A｜深色一體", h: 3000 },
+      { kind: "site", page: "about", src: "提案_關於我們_B淺色一體.html", name: "B｜淺色一體", h: 3000 },
+      { kind: "site", page: "about", src: "提案_關於我們_C首屏併入.html", name: "C｜首屏併入介紹", h: 3000 }
+    ]},
     { id: "proposal", title: "首頁風格提案", note: "同事畫布的 4 個提案（尚未套用到網站）", items: [
       { kind: "page", src: REF + "首頁提案_網頁版/A.html",  name: "A｜深墨流線",     h: 4400 },
       { kind: "page", src: REF + "首頁提案_網頁版/B.html",  name: "B｜明亮數據",     h: 4400 },
@@ -159,7 +166,7 @@
   } catch (e) { /* 沒有紀錄就用預設值 */ }
 
   function urlOf(item, stamp) {
-    var base = item.kind === "site" ? encodeURI(SITE_FILE) : encodeURI(item.src);
+    var base = encodeURI(item.kind === "site" ? (item.src || SITE_FILE) : item.src);
     return base + (stamp ? "?v=" + stamp : "");
   }
   function saveState() {
