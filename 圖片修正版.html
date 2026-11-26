@@ -28,6 +28,28 @@ body{overflow-x:hidden}
 @media (prefers-reduced-motion: reduce){.bn-stage img,.bn-item{transition:none}}
 #hero-sun .sun-glow,#hero-sun .sun-hot{opacity:0}
 #hero-sun circle{transform-box:fill-box;transform-origin:center}
+/* 關於我們｜團隊卡片（點擊開啟詳細介紹） */
+.team-card{appearance:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.team-card .team-photo{display:block;aspect-ratio:3/4;overflow:hidden;background:#ffffff;margin-bottom:12px}
+.team-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.team-card:hover img{transform:scale(1.03)}
+.team-card .team-role{display:block;font-size:14px;line-height:22px;letter-spacing:0.04em;color:#5f7274}
+.team-card .team-name{display:block;font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:30px;font-weight:500;color:#122729}
+.team-card .team-more{display:block;margin-top:4px;font-size:13px;line-height:20px;font-weight:500;color:#224c50;opacity:.75;transition:opacity .2s ease}
+.team-card:hover .team-more{opacity:1}
+.team-dialog{width:880px;max-width:none;max-height:calc(100vh - 48px);box-sizing:border-box;padding:0;border:0;border-radius:6px;background:#ffffff;color:#122729;box-shadow:0 24px 64px rgba(18,39,41,.25)}
+.team-dialog::backdrop{background:rgba(18,39,41,.55)}
+.team-dialog .td-body{display:flex;gap:40px;padding:48px}
+.team-dialog .td-body>img{flex:none;width:260px;height:347px;object-fit:cover;display:block;background:#f2f7f8}
+.team-dialog .td-text{display:flex;flex-direction:column;gap:8px;min-width:0}
+.team-dialog .td-domain{font-size:14px;line-height:22px;font-weight:500;letter-spacing:0.04em;color:#224c50}
+.team-dialog .td-name{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:24px;line-height:34px;font-weight:500;color:#122729}
+.team-dialog .td-name span{margin-left:8px;font-size:14px;font-weight:400;color:#5f7274}
+.team-dialog .td-label{margin-top:12px;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:18px;font-weight:500;letter-spacing:0.24em;color:#6b6f71}
+.team-dialog ul{margin:0;padding-left:18px;font-size:15px;line-height:24px;color:#4a5d5f}
+.team-dialog .td-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#5f7274;font-size:20px;line-height:44px;cursor:pointer}
+.team-dialog .td-close:hover{background:#f2f7f8;color:#122729}
+@media (prefers-reduced-motion: reduce){.team-card img,.team-card .team-more{transition:none}}
 </style>
 </head>
 <body>
@@ -432,9 +454,9 @@ body{overflow-x:hidden}
 </a>
 
 <a href="#page-about" style="display: flex; flex-direction: column; gap: 4px; color: #122729">
-<div class="v3-ph" role="img" aria-label="陳閔揚 形象照（待補）" style="width: 100%; height: 376px">照片待補</div>
+<img src="assets/team-chen.jpg" alt="陳閔揚 形象照" style="width: 100%; height: 376px; object-fit: cover; display: block; background: #ffffff">
 <p style="margin-top: 12px; font-size: 14px; line-height: 22px; font-weight: 500; color: #224c50">技術前瞻－永續創新研發</p>
-<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">陳閔揚<span style="margin-left: 8px; font-size: 14px; font-weight: 400; color: #5f7274">Young</span></p>
+<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">陳閔揚<span style="margin-left: 8px; font-size: 14px; font-weight: 400; color: #5f7274">Min-Yang Chen</span></p>
 </a>
 
 <a href="#page-about" style="display: flex; flex-direction: column; gap: 4px; color: #122729">
@@ -562,78 +584,104 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<section id="team" style="min-height: 1040px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
+<section id="team" style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
 <header style="display: flex; flex-direction: column; gap: 8px">
 <p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #6b6f71">OUR TEAM</p>
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">團隊成員</h2>
 </header>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+<!-- 4 人水平排列：照片＋職稱＋姓名；點擊開啟詳細介紹（下方 dialog） -->
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
 
-<article style="display: flex; gap: 24px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<img src="assets/team-hsieh.jpg" alt="謝昀昊 形象照" style="flex: none; width: 200px; height: 300px; object-fit: cover; display: block; background: #f2f7f8">
-<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
-<p style="font-size: 14px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50">健康舒適－建築環境模擬</p>
-<h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">謝昀昊<span style="margin-left: 8px; font-size: 14px; font-weight: 400; color: #5f7274">Yun-Hao Hsieh</span></h3>
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; margin-top: 8px; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #6b6f71">專長</p>
-<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px; color: #4a5d5f">
-<li>室內外風環境模擬</li><li>人體熱舒適性評估</li><li>光環境模擬</li><li>防疫設計與污染物分析</li>
-</ul>
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; margin-top: 8px; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #6b6f71">經歷</p>
-<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px; color: #4a5d5f">
-<li>昊辰永續設計顧問有限公司 執行長</li><li>潘冀聯合建築師事務所 永續建築顧問</li><li>成功大學建築系 研究員</li>
-</ul>
-</div>
-</article>
+<button type="button" class="team-card" data-dialog="member-hsieh" aria-haspopup="dialog">
+<span class="team-photo"><img src="assets/team-hsieh.jpg" alt="謝昀昊 形象照"></span>
+<span class="team-role">執行長 / 建築環境模擬</span>
+<span class="team-name">謝昀昊</span>
+<span class="team-more">查看介紹 +</span>
+</button>
 
-<article style="display: flex; gap: 24px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<img src="assets/team-lu.jpg" alt="盧美辰 形象照" style="flex: none; width: 200px; height: 300px; object-fit: cover; display: block; background: #f2f7f8">
-<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
-<p style="font-size: 14px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50">地球永續－節能減碳評估</p>
-<h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">盧美辰<span style="margin-left: 8px; font-size: 14px; font-weight: 400; color: #5f7274">Mei-Chen Lu</span></h3>
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; margin-top: 8px; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #6b6f71">專長</p>
-<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px; color: #4a5d5f">
-<li>永續建築設計手法</li><li>建築耗能模擬評估</li><li>建築生命週期碳排放</li><li>LEBR 低碳建築評估</li>
-</ul>
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; margin-top: 8px; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #6b6f71">經歷</p>
-<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px; color: #4a5d5f">
-<li>昊辰永續設計顧問有限公司 經理</li><li>LCBA 低碳建築聯盟 執行長</li><li>成功大學建築系 研究員</li>
-</ul>
-</div>
-</article>
+<button type="button" class="team-card" data-dialog="member-lu" aria-haspopup="dialog">
+<span class="team-photo"><img src="assets/team-lu.jpg" alt="盧美辰 形象照"></span>
+<span class="team-role">經理 / 節能減碳評估</span>
+<span class="team-name">盧美辰</span>
+<span class="team-more">查看介紹 +</span>
+</button>
 
-<article style="display: flex; gap: 24px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<div class="v3-ph" role="img" aria-label="陳閔揚 形象照（待補）" style="flex: none; width: 200px; height: 300px">照片待補</div>
-<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
-<p style="font-size: 14px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50">技術前瞻－永續創新研發</p>
-<h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">陳閔揚<span style="margin-left: 8px; font-size: 14px; font-weight: 400; color: #5f7274">Young</span></h3>
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; margin-top: 8px; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #6b6f71">專長</p>
-<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px; color: #4a5d5f">
-<li>人工智慧技術應用</li><li>電腦輔助永續設計</li><li>建築性能模擬</li>
-</ul>
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; margin-top: 8px; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #6b6f71">經歷</p>
-<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px; color: #4a5d5f">
-<li>昊辰永續設計顧問有限公司 研究經理</li><li>大墨聯合建築師事務所 設計師</li>
-</ul>
-</div>
-</article>
+<button type="button" class="team-card" data-dialog="member-chen" aria-haspopup="dialog">
+<span class="team-photo"><img src="assets/team-chen.jpg" alt="陳閔揚 形象照"></span>
+<span class="team-role">專案經理 / 永續創新研發</span>
+<span class="team-name">陳閔揚</span>
+<span class="team-more">查看介紹 +</span>
+</button>
 
-<article style="display: flex; gap: 24px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<img src="assets/team-fan.jpg" alt="范振祺 形象照" style="flex: none; width: 200px; height: 300px; object-fit: cover; display: block; background: #f2f7f8">
-<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
-<p style="font-size: 14px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50">標章規範－永續建築認證</p>
-<h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">范振祺<span style="margin-left: 8px; font-size: 14px; font-weight: 400; color: #5f7274">Chen-Chi Fan</span></h3>
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; margin-top: 8px; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #6b6f71">專長</p>
-<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px; color: #4a5d5f">
-<li>建築外殼耗能評估</li><li>綠建築認證</li><li>BERS 建築能效標示</li><li>智慧建築認證</li>
-</ul>
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; margin-top: 8px; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #6b6f71">經歷</p>
-<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px; color: #4a5d5f">
-<li>洵森永續設計顧問有限公司 負責人</li><li>昊辰永續設計顧問有限公司 經理</li><li>JSIG 建伸智慧綠建築 綠建築部組長</li>
-</ul>
-</div>
-</article>
+<button type="button" class="team-card" data-dialog="member-fan" aria-haspopup="dialog">
+<span class="team-photo"><img src="assets/team-fan.jpg" alt="范振祺 形象照"></span>
+<span class="team-role">合作夥伴 / 永續建築認證</span>
+<span class="team-name">范振祺</span>
+<span class="team-more">查看介紹 +</span>
+</button>
 
 </div>
+
+<!-- 詳細介紹（點擊上方照片開啟；按 ✕、Esc 或點背景關閉） -->
+<dialog class="team-dialog" id="member-hsieh" aria-labelledby="member-hsieh-name">
+<button type="button" class="td-close" aria-label="關閉">✕</button>
+<div class="td-body">
+<img src="assets/team-hsieh.jpg" alt="謝昀昊 形象照">
+<div class="td-text">
+<p class="td-domain">健康舒適－建築環境模擬</p>
+<h3 id="member-hsieh-name" class="td-name">謝昀昊<span>Yun-Hao Hsieh</span></h3>
+<p class="td-label">專長</p>
+<ul><li>室內外風環境模擬</li><li>人體熱舒適性評估</li><li>光環境模擬</li><li>防疫設計與污染物分析</li></ul>
+<p class="td-label">經歷</p>
+<ul><li>昊辰永續設計顧問有限公司 執行長</li><li>潘冀聯合建築師事務所 永續建築顧問</li><li>成功大學建築系 研究員</li></ul>
+</div>
+</div>
+</dialog>
+
+<dialog class="team-dialog" id="member-lu" aria-labelledby="member-lu-name">
+<button type="button" class="td-close" aria-label="關閉">✕</button>
+<div class="td-body">
+<img src="assets/team-lu.jpg" alt="盧美辰 形象照">
+<div class="td-text">
+<p class="td-domain">地球永續－節能減碳評估</p>
+<h3 id="member-lu-name" class="td-name">盧美辰<span>Mei-Chen Lu</span></h3>
+<p class="td-label">專長</p>
+<ul><li>永續建築設計手法</li><li>建築耗能模擬評估</li><li>建築生命週期碳排放</li><li>LEBR 低碳建築評估</li></ul>
+<p class="td-label">經歷</p>
+<ul><li>昊辰永續設計顧問有限公司 經理</li><li>LCBA 低碳建築聯盟 執行長</li><li>成功大學建築系 研究員</li></ul>
+</div>
+</div>
+</dialog>
+
+<dialog class="team-dialog" id="member-chen" aria-labelledby="member-chen-name">
+<button type="button" class="td-close" aria-label="關閉">✕</button>
+<div class="td-body">
+<img src="assets/team-chen.jpg" alt="陳閔揚 形象照">
+<div class="td-text">
+<p class="td-domain">技術前瞻－永續創新研發</p>
+<h3 id="member-chen-name" class="td-name">陳閔揚<span>Min-Yang Chen</span></h3>
+<p class="td-label">專長</p>
+<ul><li>人工智慧技術應用</li><li>電腦輔助永續設計</li><li>建築性能模擬</li></ul>
+<p class="td-label">經歷</p>
+<ul><li>昊辰永續設計顧問有限公司 研究經理</li><li>大墨聯合建築師事務所 設計師</li></ul>
+</div>
+</div>
+</dialog>
+
+<dialog class="team-dialog" id="member-fan" aria-labelledby="member-fan-name">
+<button type="button" class="td-close" aria-label="關閉">✕</button>
+<div class="td-body">
+<img src="assets/team-fan.jpg" alt="范振祺 形象照">
+<div class="td-text">
+<p class="td-domain">標章規範－永續建築認證</p>
+<h3 id="member-fan-name" class="td-name">范振祺<span>Chen-Chi Fan</span></h3>
+<p class="td-label">專長</p>
+<ul><li>建築外殼耗能評估</li><li>綠建築認證</li><li>BERS 建築能效標示</li><li>智慧建築認證</li></ul>
+<p class="td-label">經歷</p>
+<ul><li>洵森永續設計顧問有限公司 負責人</li><li>昊辰永續設計顧問有限公司 經理</li><li>JSIG 建伸智慧綠建築 綠建築部組長</li></ul>
+</div>
+</div>
+</dialog>
 </section>
 
 
@@ -2026,6 +2074,22 @@ body{overflow-x:hidden}
   hero.addEventListener("mouseleave", function () {
     suns.forEach(function (sun) { sun.target = 0; });
     kick();
+  });
+})();
+</script>
+<script>
+// 關於我們｜團隊：點擊照片開啟詳細介紹；按 ✕、Esc 或點背景關閉
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".team-card[data-dialog]"), function (card) {
+    card.addEventListener("click", function () {
+      var dialog = document.getElementById(card.dataset.dialog);
+      if (dialog && typeof dialog.showModal === "function") dialog.showModal();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("dialog.team-dialog"), function (dialog) {
+    dialog.querySelector(".td-close").addEventListener("click", function () { dialog.close(); });
+    // 點到對話框外的半透明背景時關閉（對話框本身沒有內距，點到的 target 是 dialog 時就是背景）
+    dialog.addEventListener("click", function (event) { if (event.target === dialog) dialog.close(); });
   });
 })();
 </script>
