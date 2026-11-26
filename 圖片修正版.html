@@ -75,13 +75,13 @@ body{overflow-x:hidden}
 
 
 <!-- 服務關鍵字 -->
-<section id="top" class="on-night" style="position: relative; z-index: 1; margin-top: -64px; height: 675px; overflow: hidden; background: #0f1719">
-<video id="hero-video" muted autoplay playsinline poster="assets/hero-video-poster.jpg" preload="auto" aria-hidden="true" style="position: absolute; left: 180px; top: 0px; width: 1440px; height: 810px; object-fit: cover; display: block; filter: brightness(1.1) contrast(1.06) saturate(1.05); -webkit-mask-image: linear-gradient(90deg, transparent 0px, #000 200px); mask-image: linear-gradient(90deg, transparent 0px, #000 200px)">
-<source src="assets/hero-video.mp4" type="video/mp4">
+<section id="top" class="on-night" style="position: relative; z-index: 1; margin-top: -64px; height: var(--hero-h, 810px); width: var(--hero-w, 1440px); margin-left: calc((1440px - var(--hero-w, 1440px)) / 2); overflow: hidden; background: #0f1719">
+<video id="hero-video" muted autoplay playsinline poster="assets/hero-city-poster.jpg" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<source src="assets/hero-city.mp4" type="video/mp4">
 </video>
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 675px; background: linear-gradient(90deg, rgba(7, 7, 7, 0.9) 0%, rgba(15, 23, 25, 0.8) 40%, rgba(15, 23, 25, 0.28) 70%, rgba(15, 23, 25, 0.08) 100%)"></div>
-<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1440px; height: 675px; background: linear-gradient(180deg, rgba(7, 7, 7, 0.72) 0px, rgba(7, 7, 7, 0.5) 80px, rgba(7, 7, 7, 0) 200px, rgba(18, 39, 41, 0) 440px, rgba(18, 39, 41, 0.85) 675px)"></div>
-<svg width="1440" height="675" viewBox="0 0 1440 675" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 7, 7, 0.62) 0%, rgba(15, 23, 25, 0.42) 35%, rgba(15, 23, 25, 0.1) 60%, rgba(15, 23, 25, 0) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 7, 7, 0.55) 0px, rgba(7, 7, 7, 0.25) 96px, rgba(7, 7, 7, 0) 200px, rgba(18, 39, 41, 0) 65%, rgba(18, 39, 41, 0.8) 100%)"></div>
+<svg width="1440" height="675" viewBox="0 0 1440 675" aria-hidden="true" style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: block; overflow: visible">
 <g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.85">
 <circle cx="720" cy="2885" r="2240"></circle>
 <circle cx="720" cy="2885" r="2280"></circle>
@@ -98,7 +98,7 @@ body{overflow-x:hidden}
 <g class="sun" data-x="1194.0"><circle class="sun-glow" cx="1194.0" cy="654.8" r="34" fill="url(#sunGlow)"></circle><circle class="sun-core" cx="1194.0" cy="654.8" r="5" fill="#94b7bb"></circle><circle class="sun-hot" cx="1194.0" cy="654.8" r="5" fill="#fff4cf"></circle></g>
 </g>
 </svg>
-<div style="position: relative; height: 792px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<div style="position: relative; width: 1440px; height: 100%; margin: 0 auto; box-sizing: border-box; padding: 64px 120px 40px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
 
 <p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #f2f7f8; height: 22px; width: 1184px; text-align: left">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</p><h1 style="font-family: 'GenSeki Hero', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; font-size: 56px; line-height: 68px; font-weight: 400; letter-spacing: 0.08em; color: #f2f7f8; width: 1184px">解析無形氣候　築構有感空間<br>數據驅動決策　實踐永續本質</h1>
 <p style="max-width: 640px; font-size: 18px; line-height: 32px; color: #f2f7f8; width: 631px">以環境模擬與效能分析，在不影響設計美學的基礎下，協助建築團隊視覺化並量化無形的環境因子。</p>
@@ -1847,7 +1847,14 @@ body{overflow-x:hidden}
   var site = document.getElementById("site");
   function fit() {
     var w = document.documentElement.clientWidth || window.innerWidth;
-    site.style.zoom = Math.min(w / 1440, 1.25);
+    var zoom = Math.min(w / 1440, 1.25);
+    site.style.zoom = zoom;
+    // 首屏滿版：高度＝視窗高度（最少 480，避免太扁），寬度＝視窗寬度（至少 1440）
+    var inCanvasThumb = false;
+    try { inCanvasThumb = !!(window.frameElement && window.frameElement.hasAttribute("data-thumb")); } catch (e) {}
+    var heroH = inCanvasThumb ? 810 : Math.max(480, window.innerHeight / zoom);
+    site.style.setProperty("--hero-h", heroH + "px");
+    site.style.setProperty("--hero-w", Math.max(1440, w / zoom) + "px");
   }
   window.addEventListener("resize", fit);
   fit();
@@ -1877,7 +1884,7 @@ body{overflow-x:hidden}
   window.addEventListener("hashchange", route);
   route();
 
-  // 首屏影片（0924test1 壓縮版，10 秒）：靜音、正常速度、只播一次（播完停在最後一格）；系統設定減少動態時不播放
+  // 首屏影片（Pexels 8302323 城市空拍，左右鏡射壓縮版，12 秒）：靜音、正常速度、只播一次（播完停在最後一格）；系統設定減少動態時不播放
   var v = document.getElementById("hero-video");
   if (v) {
     v.muted = true; v.loop = false;

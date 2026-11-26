@@ -217,6 +217,7 @@
         var frame = document.createElement("iframe");
         frame.title = item.name;
         frame.setAttribute("scrolling", "no");
+        frame.setAttribute("data-thumb", "1"); // 告訴網站「這是縮圖」：首屏改用固定 16:9 高度，不跟著格子高度變
         frame.tabIndex = -1;
         frame.addEventListener("load", function () { prepareFrame(item); });
         el.appendChild(frame);
