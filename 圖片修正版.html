@@ -60,7 +60,7 @@ body{overflow-x:hidden}
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 
 <!-- 導覽列 -->
-<header class="on-night" style="position: relative; z-index: 3; height: 64px; box-sizing: border-box; padding: 0 120px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid rgba(242, 247, 248, 0.45); background: transparent">
+<header class="on-night" style="position: relative; z-index: 3; height: 64px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; background: transparent">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block; filter: brightness(0) invert(1)"></a>
 <nav aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
 <a href="#page-about" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #f2f7f8; letter-spacing: 0.04em">關於我們</a>
@@ -77,40 +77,16 @@ body{overflow-x:hidden}
 
 <!-- 服務關鍵字 -->
 <section id="top" class="on-night" style="position: relative; z-index: 1; margin-top: -64px; height: var(--hero-h, 810px); width: var(--hero-w, 1440px); margin-left: calc((1440px - var(--hero-w, 1440px)) / 2); overflow: hidden; background: #0f1719">
-<!-- 首屏影片：第 1 部與第 2 部輪流循環播放（見頁尾程式「首屏影片」） -->
-<video id="hero-video" data-rate="1" muted autoplay playsinline poster="assets/hero-city-poster.jpg" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(1.12) saturate(1.06); opacity: 1; transition: opacity 1s ease">
-<source src="assets/hero-city.mp4" type="video/mp4">
-</video>
-<video id="hero-video-2" data-rate="0.75" muted playsinline preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(1.12) saturate(1.06); opacity: 0; transition: opacity 1s ease">
-<source src="assets/hero-city2.mp4" type="video/mp4">
+<!-- 首屏影片：三段合併成一支無縫循環影片（04_8302329 鏡射 1～10 秒＋8302408 原方向 2～10 秒＋03_8302326 原檔 0～7 秒，各段與結尾 1.2 秒淡入淡出） -->
+<video id="hero-video" data-rate="1" muted autoplay playsinline poster="assets/hero-merged-poster.jpg" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(1.12) saturate(1.06); opacity: 1; transition: opacity 1s ease">
+<source src="assets/hero-merged.mp4" type="video/mp4">
 </video>
 <!-- 首屏 F 版：只在最上方留一點暗化，讓白色導覽列看得清楚 -->
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 7, 7, 0.3) 0px, rgba(7, 7, 7, 0) 120px)"></div>
-<svg width="1440" height="675" viewBox="0 0 1440 675" aria-hidden="true" style="position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: block; overflow: visible">
-<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.85">
-<circle cx="720" cy="2885" r="2240"></circle>
-<circle cx="720" cy="2885" r="2280"></circle>
-<circle cx="720" cy="2885" r="2320"></circle>
-</g>
-<defs><radialGradient id="sunGlow"><stop offset="0" stop-color="#ffe7a3" stop-opacity="0.9"></stop><stop offset="0.35" stop-color="#ffd772" stop-opacity="0.45"></stop><stop offset="1" stop-color="#ffd772" stop-opacity="0"></stop></radialGradient></defs>
-<g id="hero-sun">
-<g class="sun" data-x="246.0"><circle class="sun-glow" cx="246.0" cy="654.8" r="34" fill="url(#sunGlow)"></circle><circle class="sun-core" cx="246.0" cy="654.8" r="5" fill="#94b7bb"></circle><circle class="sun-hot" cx="246.0" cy="654.8" r="5" fill="#fff4cf"></circle></g>
-<g class="sun" data-x="402.7"><circle class="sun-glow" cx="402.7" cy="627.2" r="34" fill="url(#sunGlow)"></circle><circle class="sun-core" cx="402.7" cy="627.2" r="5" fill="#b5d1d5"></circle><circle class="sun-hot" cx="402.7" cy="627.2" r="5" fill="#fff4cf"></circle></g>
-<g class="sun" data-x="561.0"><circle class="sun-glow" cx="561.0" cy="610.6" r="34" fill="url(#sunGlow)"></circle><circle class="sun-core" cx="561.0" cy="610.6" r="5" fill="#b5d1d5"></circle><circle class="sun-hot" cx="561.0" cy="610.6" r="5" fill="#fff4cf"></circle></g>
-<g class="sun" data-x="720.0"><circle class="sun-glow" cx="720.0" cy="605.0" r="34" fill="url(#sunGlow)"></circle><circle class="sun-core" cx="720.0" cy="605.0" r="5" fill="#b5d1d5"></circle><circle class="sun-hot" cx="720.0" cy="605.0" r="5" fill="#fff4cf"></circle></g>
-<g class="sun" data-x="879.0"><circle class="sun-glow" cx="879.0" cy="610.6" r="34" fill="url(#sunGlow)"></circle><circle class="sun-core" cx="879.0" cy="610.6" r="5" fill="#b5d1d5"></circle><circle class="sun-hot" cx="879.0" cy="610.6" r="5" fill="#fff4cf"></circle></g>
-<g class="sun" data-x="1037.3"><circle class="sun-glow" cx="1037.3" cy="627.2" r="34" fill="url(#sunGlow)"></circle><circle class="sun-core" cx="1037.3" cy="627.2" r="5" fill="#b5d1d5"></circle><circle class="sun-hot" cx="1037.3" cy="627.2" r="5" fill="#fff4cf"></circle></g>
-<g class="sun" data-x="1194.0"><circle class="sun-glow" cx="1194.0" cy="654.8" r="34" fill="url(#sunGlow)"></circle><circle class="sun-core" cx="1194.0" cy="654.8" r="5" fill="#94b7bb"></circle><circle class="sun-hot" cx="1194.0" cy="654.8" r="5" fill="#fff4cf"></circle></g>
-</g>
-</svg>
-<div style="position: relative; width: 1440px; height: 100%; margin: 0 auto; box-sizing: border-box; padding: 64px 120px 40px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<div style="position: relative; width: 1440px; height: 100%; margin: 0 auto; box-sizing: border-box; padding: 64px 120px 40px 40px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
 
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #f2f7f8; height: 22px; width: 1184px; text-align: left">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</p><h1 style="font-family: 'GenSeki Hero', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; font-size: 56px; line-height: 68px; font-weight: 400; letter-spacing: 0.08em; color: #f2f7f8; width: 1184px">解析無形氣候　築構有感空間<br>數據驅動決策　實踐永續本質</h1>
-<p style="max-width: 640px; font-size: 18px; line-height: 32px; color: #f2f7f8; width: 631px">以環境模擬與效能分析，在不影響設計美學的基礎下，協助建築團隊視覺化並量化無形的環境因子。</p>
-<div style="display: flex; align-items: center; gap: 32px; margin-top: -8px; width: 1184px">
-<a href="#page-contact" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #070707; background: #73a0a5; padding: 12px 24px; border-radius: 2px">預約諮詢</a>
-<a href="#services" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #f2f7f8">了解服務項目 →</a>
-</div>
+<h1 style="font-family: 'GenSeki Hero', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; font-size: 30px; line-height: 42px; font-weight: 400; letter-spacing: 0.08em; color: #f2f7f8">解析無形氣候　築構有感空間<br>數據驅動決策　實踐永續本質</h1>
+<p style="max-width: 640px; font-size: 14px; line-height: 24px; color: #f2f7f8">以環境模擬與效能分析，在不影響設計美學的基礎下，協助建築團隊視覺化並量化無形的環境因子。</p>
 </div>
 </section><section aria-label="服務關鍵字" style="min-height: 88px; box-sizing: border-box; padding: 0 120px; display: flex; align-items: center; border-bottom: 1px solid #d5dfe0">
 <ul style="list-style: none; margin: 0; padding: 0; width: 100%; display: flex; align-items: center">
