@@ -88,29 +88,31 @@ body{overflow-x:hidden}
 .qa-tags span{padding:2px 8px;border-radius:2px;background:#f2f7f8;font-size:13px;line-height:20px;color:#41787d;white-space:nowrap}
 </style>
 <style>
-/* 首屏標題：約 1 秒後第 1 行浮現，約 3 秒時第 2 行浮現，之後一直留著 */
+/* 首屏標題：約 1 秒後第 1 行浮現，約 2 秒時第 2 行浮現，之後一直留著 */
 .hero-line{display:inline-block;opacity:0;animation:hero-line-in 1s ease-out 1s forwards}
-.hero-line--2{animation-delay:3s}
+.hero-line--2{animation-delay:2s}
 @keyframes hero-line-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-/* 首頁「建築環境分析」音光熱氣：小字在大字左邊、橫線在大字下方、說明在橫線下方。
-   滑過（或鍵盤聚焦）時：大字放大、左側小字浮現；1 秒後橫線下方的說明與「實際案例」才浮現 */
+/* 首頁「建築環境分析」音光熱氣：整欄是一個連結（點大字、小字、說明都會進案例頁）。
+   平常只看到置中的大字與下方橫線；滑過（或鍵盤聚焦）時，大字往左滑並放大，右側浮現小字，
+   小字浮現後 0.5 秒，橫線下方的說明與「實際案例 →」再浮現 */
 .factor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.factor{outline-offset:6px}
-.factor-head{display:flex;align-items:flex-end;gap:16px;padding-bottom:16px;border-bottom:1px solid #224c50}
-.factor-labels{flex:none;width:104px;padding-bottom:10px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px}
+a.factor{display:flex;flex-direction:column;color:inherit;outline-offset:6px}
+a.factor:hover{color:inherit}
+.factor-head{display:flex;align-items:flex-end;gap:28px;padding-bottom:16px;border-bottom:1px solid #224c50}
+.factor-char{flex:none;font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:72px;line-height:88px;font-weight:300;color:#224c50;transform:translateX(105px);transform-origin:left bottom;transition:transform .4s ease}
+.factor-labels{display:flex;flex-direction:column;gap:2px;padding-bottom:10px}
 .factor-title{font-size:18px;line-height:28px;font-weight:500;letter-spacing:0.04em;color:#122729;white-space:nowrap}
 .factor-sub{font-size:14px;line-height:22px;color:#4a5d5f;white-space:nowrap}
-.factor-char{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:72px;line-height:88px;font-weight:300;color:#224c50;transform-origin:left bottom;transition:transform .35s ease}
 .factor-desc{margin-top:16px;display:flex;flex-direction:column;gap:8px}
 .factor-desc p{font-size:14px;line-height:22px;color:#4a5d5f;text-wrap:pretty}
-.factor-desc a{align-self:flex-start;font-size:13px;line-height:20px;font-weight:500;letter-spacing:0.04em;color:#224c50;border-bottom:1px solid #73a0a5}
-.factor-desc a:hover{border-bottom-color:#224c50}
-.factor-labels,.factor-desc{opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease}
-.factor-desc{pointer-events:none}
-.factor:hover .factor-char,.factor:focus-within .factor-char{transform:scale(1.25)}
-.factor:hover .factor-labels,.factor:focus-within .factor-labels{opacity:1;transform:none}
-.factor:hover .factor-desc,.factor:focus-within .factor-desc{opacity:1;transform:none;pointer-events:auto;transition-delay:1s}
-@media (prefers-reduced-motion: reduce){.hero-line{opacity:1;animation:none}.factor-char,.factor-labels,.factor-desc{transition:none}.factor:hover .factor-desc,.factor:focus-within .factor-desc{transition-delay:0s}}
+.factor-more{align-self:flex-end;font-size:13px;line-height:20px;font-weight:500;letter-spacing:0.04em;color:#224c50;border-bottom:1px solid #73a0a5}
+.factor-labels{opacity:0;transform:translateX(-6px);transition:opacity .3s ease,transform .3s ease}
+.factor-desc{opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease}
+.factor:hover .factor-char,.factor:focus-visible .factor-char{transform:scale(1.25)}
+.factor:hover .factor-labels,.factor:focus-visible .factor-labels{opacity:1;transform:none;transition-delay:.1s}
+.factor:hover .factor-desc,.factor:focus-visible .factor-desc{opacity:1;transform:none;transition-delay:.9s}
+.factor:hover .factor-more{border-bottom-color:#224c50}
+@media (prefers-reduced-motion: reduce){.hero-line{opacity:1;animation:none}.factor-char,.factor-labels,.factor-desc{transition:none !important}}
 </style>
 </head>
 <body>
@@ -172,34 +174,34 @@ body{overflow-x:hidden}
 <p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">從音、光、熱、氣四個面向，檢視並改善建築的環境品質。</p>
 </header>
 <div class="factor-grid">
-<div class="factor" tabindex="0">
+<a class="factor" href="#page-case-sound">
 <div class="factor-head">
-<div class="factor-labels"><p class="factor-title">建築聲學</p><p class="factor-sub">噪音、迴音</p></div>
 <p class="factor-char">音</p>
+<div class="factor-labels"><p class="factor-title">建築聲學</p><p class="factor-sub">噪音、迴音</p></div>
 </div>
-<div class="factor-desc"><p>評估環境噪音與室內迴響，透過配置、隔音與吸音設計，營造安靜清晰的聲環境。</p><a href="#page-case-sound">實際案例 →</a></div>
-</div>
-<div class="factor" tabindex="0">
+<div class="factor-desc"><p>評估環境噪音與室內迴響，透過配置、隔音與吸音設計，營造安靜清晰的聲環境。</p><span class="factor-more">實際案例 →</span></div>
+</a>
+<a class="factor" href="#page-case-light">
 <div class="factor-head">
-<div class="factor-labels"><p class="factor-title">自然採光</p><p class="factor-sub">採光、眩光</p></div>
 <p class="factor-char">光</p>
+<div class="factor-labels"><p class="factor-title">自然採光</p><p class="factor-sub">採光、眩光</p></div>
 </div>
-<div class="factor-desc"><p>模擬自然採光與眩光，調整開窗與遮陽，讓室內明亮舒適，同時減少照明用電。</p><a href="#page-case-light">實際案例 →</a></div>
-</div>
-<div class="factor" tabindex="0">
+<div class="factor-desc"><p>模擬自然採光與眩光，調整開窗與遮陽，讓室內明亮舒適，同時減少照明用電。</p><span class="factor-more">實際案例 →</span></div>
+</a>
+<a class="factor" href="#page-case-heat">
 <div class="factor-head">
-<div class="factor-labels"><p class="factor-title">熱負荷控制</p><p class="factor-sub">人體熱舒適</p></div>
 <p class="factor-char">熱</p>
+<div class="factor-labels"><p class="factor-title">熱負荷控制</p><p class="factor-sub">人體熱舒適</p></div>
 </div>
-<div class="factor-desc"><p>計算日射得熱與熱負荷，評估人體熱舒適，降低過熱風險與空調耗能。</p><a href="#page-case-heat">實際案例 →</a></div>
-</div>
-<div class="factor" tabindex="0">
+<div class="factor-desc"><p>計算日射得熱與熱負荷，評估人體熱舒適，降低過熱風險與空調耗能。</p><span class="factor-more">實際案例 →</span></div>
+</a>
+<a class="factor" href="#page-case-air">
 <div class="factor-head">
-<div class="factor-labels"><p class="factor-title">通風換氣</p><p class="factor-sub">空氣品質</p></div>
 <p class="factor-char">氣</p>
+<div class="factor-labels"><p class="factor-title">通風換氣</p><p class="factor-sub">空氣品質</p></div>
 </div>
-<div class="factor-desc"><p>以 CFD 模擬氣流與換氣效率，改善自然通風、排除污染，提升室內空氣品質。</p><a href="#page-case-air">實際案例 →</a></div>
-</div>
+<div class="factor-desc"><p>以 CFD 模擬氣流與換氣效率，改善自然通風、排除污染，提升室內空氣品質。</p><span class="factor-more">實際案例 →</span></div>
+</a>
 </div>
 </section>
 
