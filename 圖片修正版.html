@@ -93,11 +93,11 @@ body{overflow-x:hidden}
 .hero-line--2{animation-delay:2.2s}
 @keyframes hero-line-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* 首頁「建築環境分析」音光熱氣：整欄是一個連結（點大字、小字、說明都會進案例頁）。
-   大字＋右側小字一直顯示，整組置中在底線上方；滑過（或鍵盤聚焦）時，底線下方才出現說明文字、說明圖與「實際案例 →」 */
+   大字＋右側小字一直顯示、整組置中；滑過（或鍵盤聚焦）時，底線與下方的說明文字、說明圖、「實際案例 →」一起出現 */
 .factor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 a.factor{display:flex;flex-direction:column;color:inherit;outline-offset:6px}
 a.factor:hover{color:inherit}
-.factor-head{display:flex;justify-content:center;padding-bottom:16px;border-bottom:1px solid #224c50}
+.factor-head{display:flex;justify-content:center;padding-bottom:16px;border-bottom:1px solid transparent;transition:border-color .3s ease}
 .factor-group{display:inline-grid;grid-template-columns:auto auto;align-items:end}
 .factor-char{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:72px;line-height:88px;font-weight:300;color:#224c50}
 .factor-labels-inner{padding:0 0 10px 24px;display:flex;flex-direction:column;gap:2px}
@@ -109,8 +109,9 @@ a.factor:hover{color:inherit}
 .factor-figure img{display:block;width:100%;height:auto}
 .factor-more{align-self:flex-end;font-size:13px;line-height:20px;font-weight:500;letter-spacing:0.04em;color:#224c50;border-bottom:1px solid #73a0a5}
 .factor:hover .factor-desc,.factor:focus-visible .factor-desc{opacity:1;transform:none}
+.factor:hover .factor-head,.factor:focus-visible .factor-head{border-bottom-color:#224c50}
 .factor:hover .factor-more{border-bottom-color:#224c50}
-@media (prefers-reduced-motion: reduce){.hero-line{opacity:1;animation:none}.factor-desc{transition:none !important}}
+@media (prefers-reduced-motion: reduce){.hero-line{opacity:1;animation:none}.factor-desc,.factor-head{transition:none !important}}
 </style>
 </head>
 <body>
