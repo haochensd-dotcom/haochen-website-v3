@@ -39,7 +39,7 @@ body{overflow-x:hidden}
 .team-dialog::backdrop{background:rgba(18,39,41,.55)}
 .team-dialog .td-body{display:flex;gap:40px;padding:48px}
 .team-dialog .td-body>img{flex:none;width:260px;height:347px;object-fit:cover;display:block;background:#f2f7f8}
-.team-dialog .td-text{display:flex;flex-direction:column;min-width:0}
+.team-dialog .td-text{flex:1;display:flex;flex-direction:column;min-width:0}
 .team-dialog .td-domain{font-size:14px;line-height:22px;font-weight:500;letter-spacing:0.04em;color:#224c50}
 .team-dialog .td-name{margin-top:12px;font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:24px;line-height:34px;font-weight:500;color:#122729}
 .team-dialog .td-name span{margin-left:8px;font-size:14px;font-weight:400;color:#5f7274}
@@ -48,6 +48,8 @@ body{overflow-x:hidden}
 .team-dialog .td-label{margin-top:24px;margin-bottom:12px;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:18px;font-weight:500;letter-spacing:0.24em;color:#41787d}
 .team-dialog ul{margin:0;padding-left:18px;font-size:15px;line-height:24px;color:#4a5d5f;display:flex;flex-direction:column;gap:4px}
 .team-dialog li::marker{color:#8ba0a2}
+.team-dialog .td-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.team-dialog .td-columns li{word-break:keep-all}
 .team-dialog .td-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#5f7274;font-size:20px;line-height:44px;cursor:pointer}
 .team-dialog .td-close:hover{background:#f2f7f8;color:#122729}
 @media (prefers-reduced-motion: reduce){.team-card img{transition:none}}
@@ -558,9 +560,13 @@ body{overflow-x:hidden}
 <p class="td-domain">健康舒適－建築環境模擬</p>
 <h3 id="member-hsieh-name" class="td-name">謝昀昊<span>Yun-Hao Hsieh</span></h3>
 <p class="td-title">昊辰永續設計顧問有限公司 執行長</p>
-<ul class="td-career"><li>成功大學建築研究所 環境控制組 碩士</li><li>潘冀聯合建築師事務所 永續建築顧問</li></ul>
-<p class="td-label">專長</p>
-<ul><li>室內外風環境模擬</li><li>人體熱舒適性評估</li><li>光環境模擬</li><li>防疫設計與污染物分析</li></ul>
+<ul class="td-career"><li>成功大學建築研究所 環境控制組 碩士</li></ul>
+<div class="td-columns">
+<div><p class="td-label">經歷</p>
+<ul><li>成功大學建築系 專任研究員</li><li>潘冀永續建築顧問</li></ul></div>
+<div><p class="td-label">專長</p>
+<ul><li>室內外風環境模擬</li><li>人體熱舒適性評估</li><li>光環境模擬</li><li>防疫設計與污染物分析</li></ul></div>
+</div>
 </div>
 </div>
 </dialog>
@@ -573,9 +579,13 @@ body{overflow-x:hidden}
 <p class="td-domain">地球永續－節能減碳評估</p>
 <h3 id="member-lu-name" class="td-name">盧美辰<span>Mei-Chen Lu</span></h3>
 <p class="td-title">昊辰永續設計顧問有限公司 經理</p>
-<ul class="td-career"><li>成功大學建築研究所 環境控制組 碩士</li><li>LCBA 低碳建築聯盟 執行長</li></ul>
-<p class="td-label">專長</p>
-<ul><li>永續建築設計手法</li><li>建築耗能模擬評估</li><li>建築生命週期碳排放</li><li>LEBR 低碳建築評估</li></ul>
+<ul class="td-career"><li>成功大學建築研究所 環境控制組 碩士</li></ul>
+<div class="td-columns">
+<div><p class="td-label">經歷</p>
+<ul><li>成功大學建築系 專任研究員</li><li>LCBA 執行長</li></ul></div>
+<div><p class="td-label">專長</p>
+<ul><li>永續建築設計手法</li><li>建築耗能模擬評估</li><li>建築生命週期碳排放</li><li>LEBR 低碳建築評估</li></ul></div>
+</div>
 </div>
 </div>
 </dialog>
@@ -589,8 +599,12 @@ body{overflow-x:hidden}
 <h3 id="member-chen-name" class="td-name">陳閔揚<span>Min-Yang Chen</span></h3>
 <p class="td-title">昊辰永續設計顧問有限公司 經理</p>
 <ul class="td-career"><li>成功大學建築研究所 環境控制組 碩士</li><li>建築師</li><li>LEED AP BD+C</li></ul>
-<p class="td-label">專長</p>
-<ul><li>人工智慧技術應用</li><li>電腦輔助永續設計</li><li>建築性能模擬</li><li>專案建築設計</li></ul>
+<div class="td-columns">
+<div><p class="td-label">經歷</p>
+<ul><li>大墨聯合建築師事務所 專案設計師</li></ul></div>
+<div><p class="td-label">專長</p>
+<ul><li>人工智慧技術應用</li><li>電腦輔助永續設計</li><li>建築性能模擬</li><li>專案建築設計</li></ul></div>
+</div>
 </div>
 </div>
 </dialog>
@@ -604,8 +618,12 @@ body{overflow-x:hidden}
 <h3 id="member-fan-name" class="td-name">范振祺<span>Chen-Chi Fan</span></h3>
 <p class="td-title">洵森永續設計顧問有限公司 負責人</p>
 <ul class="td-career"><li>成功大學建築研究所 環境控制組 碩士</li></ul>
-<p class="td-label">專長</p>
-<ul><li>建築外殼耗能評估</li><li>綠建築認證</li><li>BERS 建築能效標示</li><li>智慧建築認證</li></ul>
+<div class="td-columns">
+<div><p class="td-label">經歷</p>
+<ul><li>JSIG 建伸智慧綠建築 綠建築部組長</li></ul></div>
+<div><p class="td-label">專長</p>
+<ul><li>建築外殼耗能評估</li><li>綠建築認證</li><li>BERS 建築能效標示</li><li>智慧建築認證</li></ul></div>
+</div>
 </div>
 </div>
 </dialog>
