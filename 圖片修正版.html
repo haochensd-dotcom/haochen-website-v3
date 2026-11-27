@@ -87,6 +87,19 @@ body{overflow-x:hidden}
 .qa-tags{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px}
 .qa-tags span{padding:2px 8px;border-radius:2px;background:#f2f7f8;font-size:13px;line-height:20px;color:#41787d;white-space:nowrap}
 </style>
+<style>
+/* 首頁「建築環境分析」音光熱氣：滑過或鍵盤聚焦時，大字放大、右側出現簡介與「實際案例」連結 */
+.factor{outline-offset:6px}
+.factor-head{position:relative;height:88px}
+.factor-char{display:inline-block;transform-origin:left center;transition:transform .35s ease}
+.factor-pop{position:absolute;top:2px;left:110px;right:0;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateX(-8px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.factor-pop p{font-size:13px;line-height:20px;color:#4a5d5f;text-wrap:pretty}
+.factor-pop a{align-self:flex-start;font-size:13px;line-height:20px;font-weight:500;letter-spacing:0.04em;color:#224c50;border-bottom:1px solid #73a0a5}
+.factor-pop a:hover{border-bottom-color:#224c50}
+.factor:hover .factor-char,.factor:focus-within .factor-char{transform:scale(1.25)}
+.factor:hover .factor-pop,.factor:focus-within .factor-pop{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion: reduce){.factor-char,.factor-pop{transition:none}}
+</style>
 </head>
 <body>
 <div id="site">
@@ -118,7 +131,7 @@ body{overflow-x:hidden}
 </video>
 <!-- 首屏 F 版：只在最上方留一點暗化，讓白色導覽列看得清楚 -->
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 7, 7, 0.3) 0px, rgba(7, 7, 7, 0) 120px)"></div>
-<div style="position: relative; width: 1440px; height: 100%; margin: 0 auto; box-sizing: border-box; padding: 56px 120px 40px 40px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+<div style="position: relative; width: 1440px; height: 100%; margin: 0 auto; box-sizing: border-box; padding: 56px 120px 12px 40px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
 
 <h1 style="font-family: 'GenSeki Hero', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; font-size: 30px; line-height: 42px; font-weight: 400; letter-spacing: 0.08em; color: #f2f7f8">解析無形氣候　築構有感空間<br>數據驅動決策　實踐永續本質</h1>
 </div>
@@ -132,10 +145,53 @@ body{overflow-x:hidden}
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">永續共生、人本健康</h2>
 </div>
 <div style="display: flex; flex-direction: column; gap: 24px">
-<p style="font-size: 18px; line-height: 32px; color: #122729">「永續共生、人本健康」為核心價值，將科學與設計美學深度融合。我們以環境模擬與效能分析的方式，在不影響設計美學的基礎下，協助建築團隊在設計各階段視覺化並量化無形的環境因子，從而提供明確且可落實的設計優化策略。</p>
+<p style="font-size: 18px; line-height: 32px; color: #122729">我們以「永續共生、人本健康」為核心價值，將科學與設計美學深度融合，用環境模擬與效能分析的方式，在不影響設計美學的基礎下，協助建築團隊在設計各階段視覺化並量化無形的環境因子，從而提供明確且可落實的設計優化策略。</p>
+<p style="font-size: 18px; line-height: 32px; color: #4a5d5f">從建築的室內外品質優化、到都市尺度的景觀與行人熱舒適評估，我們皆以嚴謹的科學方法，深入探索並解決設計上的環境挑戰。期盼透過理論與實務的結合，實現真正的永續與舒適。</p>
 </div>
 </div>
-<div style="align-self: start; justify-self: end; width: 440px; margin-top: 81px; margin-right: 120px"><img src="assets/home-about-park.jpg" alt="公園活動區以喬木與遮陽棚遮蔭，同時保留林下通風的示意圖" width="922" height="515" style="width: 100%; height: auto; display: block"></div>
+<div style="align-self: start; margin-top: 81px"><img src="assets/home-about-park.jpg" alt="公園活動區以喬木與遮陽棚遮蔭，同時保留林下通風的示意圖" width="922" height="515" style="width: 100%; height: auto; display: block"></div>
+</div>
+</section>
+
+<!-- 建築環境分析 -->
+<section id="analysis" style="min-height: 560px; box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">建築環境分析</h2>
+<p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">從音、光、熱、氣四個面向，檢視並改善建築的環境品質。</p>
+</header>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div class="factor" tabindex="0" style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50">
+<div class="factor-head">
+<p class="factor-char" style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 72px; line-height: 88px; font-weight: 300; color: #224c50">音</p>
+<div class="factor-pop"><p>評估環境噪音與室內迴響，透過配置、隔音與吸音設計，營造安靜清晰的聲環境。</p><a href="#page-case-sound">實際案例 →</a></div>
+</div>
+<p style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">建築聲學</p>
+<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">噪音、迴音</p>
+</div>
+<div class="factor" tabindex="0" style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50">
+<div class="factor-head">
+<p class="factor-char" style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 72px; line-height: 88px; font-weight: 300; color: #224c50">光</p>
+<div class="factor-pop"><p>模擬自然採光與眩光，調整開窗與遮陽，讓室內明亮舒適，同時減少照明用電。</p><a href="#page-case-light">實際案例 →</a></div>
+</div>
+<p style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">自然採光</p>
+<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">採光、炫光</p>
+</div>
+<div class="factor" tabindex="0" style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50">
+<div class="factor-head">
+<p class="factor-char" style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 72px; line-height: 88px; font-weight: 300; color: #224c50">熱</p>
+<div class="factor-pop"><p>計算日射得熱與熱負荷，評估人體熱舒適，降低過熱風險與空調耗能。</p><a href="#page-case-heat">實際案例 →</a></div>
+</div>
+<p style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">熱負荷控制</p>
+<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">人體熱舒適</p>
+</div>
+<div class="factor" tabindex="0" style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50">
+<div class="factor-head">
+<p class="factor-char" style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 72px; line-height: 88px; font-weight: 300; color: #224c50">氣</p>
+<div class="factor-pop"><p>以 CFD 模擬氣流與換氣效率，改善自然通風、排除污染，提升室內空氣品質。</p><a href="#page-case-air">實際案例 →</a></div>
+</div>
+<p style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">通風換氣</p>
+<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">空氣品質</p>
+</div>
 </div>
 </section>
 
@@ -167,36 +223,6 @@ body{overflow-x:hidden}
 <p style="font-size: 14px; line-height: 22px; color: #4a5d5f">綠建築、智慧建築、低蘊含碳、建築能效</p>
 </div>
 </a>
-</div>
-</section>
-
-<!-- 建築環境分析 -->
-<section id="analysis" style="min-height: 560px; box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
-<header style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">建築環境分析</h2>
-<p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">從音、光、熱、氣四個面向，檢視並改善建築的環境品質。</p>
-</header>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50">
-<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 72px; line-height: 88px; font-weight: 300; color: #224c50">音</p>
-<p style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">建築聲學</p>
-<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">噪音、迴音</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50">
-<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 72px; line-height: 88px; font-weight: 300; color: #224c50">光</p>
-<p style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">自然採光</p>
-<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">採光、炫光</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50">
-<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 72px; line-height: 88px; font-weight: 300; color: #224c50">熱</p>
-<p style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">熱負荷控制</p>
-<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">人體熱舒適</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50">
-<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 72px; line-height: 88px; font-weight: 300; color: #224c50">氣</p>
-<p style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">通風換氣</p>
-<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">空氣品質</p>
-</div>
 </div>
 </section>
 
@@ -1923,6 +1949,366 @@ body{overflow-x:hidden}
 <p class="qa-tags"><span>#永續標章</span><span>#綠建築</span><span>#模擬分析</span></p>
 </article>
 </div>
+</section>
+
+<section id="cta" style="min-height: 350px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">與我們聊聊您的專案</h2>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f">從基地評估到標章認證，我們在設計各階段提供模擬與分析支援。</p>
+<div style="display: flex; gap: 16px; margin-top: 24px">
+<a href="#page-contact" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 12px 24px; border-radius: 2px">預約諮詢</a>
+<a href="#page-works" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50; padding: 11px 23px; border: 1px solid #76898b; border-radius: 2px">查看顧問實績</a>
+</div>
+</div>
+</section>
+
+<!-- 頁尾 -->
+<footer class="on-night" style="height: 360px; box-sizing: border-box; padding: 64px 120px 32px; background: #1b4347; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 34px; font-weight: 300; letter-spacing: 0.3em; color: #f2f7f8">昊辰永續設計</p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #b7b7b7">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</p>
+</div>
+<div style="grid-column: span 3; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7">
+<p style="color: #f2f7f8; font-weight: 500">昊辰永續設計顧問有限公司</p>
+<p>台北市萬華區西寧南路105號9樓之5</p>
+<p>TEL：<a href="tel:0222920890" style="color: #b7b7b7">02-22920890</a></p>
+<p>MAIL：<a href="mailto:haochensd@gmail.com" style="color: #b7b7b7">haochensd@gmail.com</a></p>
+</div>
+<nav aria-label="頁尾選單" style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px">
+<a href="#page-about" style="color: #b7b7b7">關於我們</a>
+<a href="#page-simulation" style="color: #b7b7b7">建築環境模擬</a>
+<a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
+<a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
+<a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
+<a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
+</nav>
+<div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
+</div>
+<div style="padding-top: 20px; border-top: 1px solid rgba(183, 183, 183, 0.3); font-size: 12px; line-height: 18px; color: #b7b7b7">© 2026 昊辰永續設計顧問有限公司</div>
+</footer>
+
+</div>
+</div>
+<div class="page" id="page-case-sound" data-page="case-sound" hidden>
+<div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
+<!-- 導覽列 -->
+<header class="site-header" style="height: 56px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between">
+<a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal-header.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 33px; width: 142px; display: block"></a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
+</nav>
+</header>
+
+<!-- 頁首主視覺 -->
+<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
+<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
+<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
+<circle cx="720" cy="2640" r="2200"></circle>
+<circle cx="720" cy="2640" r="2240"></circle>
+<circle cx="720" cy="2640" r="2280"></circle>
+<circle cx="720" cy="2640" r="2320"></circle>
+</g>
+<g>
+<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
+<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
+<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
+<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
+<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
+<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
+<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
+<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
+<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
+</g>
+</svg>
+<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　<a href="#analysis" style="color: #5f7274">建築環境分析</a>　/　音</p>
+<h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">音｜建築聲學</h1>
+<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">評估環境噪音與室內迴響，透過配置、隔音與吸音設計，營造安靜清晰的聲環境。</p>
+</div>
+</section>
+
+<!-- 音｜實際案例（待補） -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 32px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">實際案例</h2>
+<div class="v3-ph" style="height: 320px">案例資料整理中（待補）</div>
+</section>
+
+<section id="cta" style="min-height: 350px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">與我們聊聊您的專案</h2>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f">從基地評估到標章認證，我們在設計各階段提供模擬與分析支援。</p>
+<div style="display: flex; gap: 16px; margin-top: 24px">
+<a href="#page-contact" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 12px 24px; border-radius: 2px">預約諮詢</a>
+<a href="#page-works" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50; padding: 11px 23px; border: 1px solid #76898b; border-radius: 2px">查看顧問實績</a>
+</div>
+</div>
+</section>
+
+<!-- 頁尾 -->
+<footer class="on-night" style="height: 360px; box-sizing: border-box; padding: 64px 120px 32px; background: #1b4347; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 34px; font-weight: 300; letter-spacing: 0.3em; color: #f2f7f8">昊辰永續設計</p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #b7b7b7">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</p>
+</div>
+<div style="grid-column: span 3; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7">
+<p style="color: #f2f7f8; font-weight: 500">昊辰永續設計顧問有限公司</p>
+<p>台北市萬華區西寧南路105號9樓之5</p>
+<p>TEL：<a href="tel:0222920890" style="color: #b7b7b7">02-22920890</a></p>
+<p>MAIL：<a href="mailto:haochensd@gmail.com" style="color: #b7b7b7">haochensd@gmail.com</a></p>
+</div>
+<nav aria-label="頁尾選單" style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px">
+<a href="#page-about" style="color: #b7b7b7">關於我們</a>
+<a href="#page-simulation" style="color: #b7b7b7">建築環境模擬</a>
+<a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
+<a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
+<a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
+<a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
+</nav>
+<div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
+</div>
+<div style="padding-top: 20px; border-top: 1px solid rgba(183, 183, 183, 0.3); font-size: 12px; line-height: 18px; color: #b7b7b7">© 2026 昊辰永續設計顧問有限公司</div>
+</footer>
+
+</div>
+</div>
+<div class="page" id="page-case-light" data-page="case-light" hidden>
+<div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
+<!-- 導覽列 -->
+<header class="site-header" style="height: 56px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between">
+<a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal-header.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 33px; width: 142px; display: block"></a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
+</nav>
+</header>
+
+<!-- 頁首主視覺 -->
+<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
+<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
+<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
+<circle cx="720" cy="2640" r="2200"></circle>
+<circle cx="720" cy="2640" r="2240"></circle>
+<circle cx="720" cy="2640" r="2280"></circle>
+<circle cx="720" cy="2640" r="2320"></circle>
+</g>
+<g>
+<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
+<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
+<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
+<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
+<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
+<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
+<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
+<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
+<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
+</g>
+</svg>
+<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　<a href="#analysis" style="color: #5f7274">建築環境分析</a>　/　光</p>
+<h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">光｜自然採光</h1>
+<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">模擬自然採光與眩光，調整開窗與遮陽，讓室內明亮舒適，同時減少照明用電。</p>
+</div>
+</section>
+
+<!-- 光｜實際案例（待補） -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 32px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">實際案例</h2>
+<div class="v3-ph" style="height: 320px">案例資料整理中（待補）</div>
+</section>
+
+<section id="cta" style="min-height: 350px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">與我們聊聊您的專案</h2>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f">從基地評估到標章認證，我們在設計各階段提供模擬與分析支援。</p>
+<div style="display: flex; gap: 16px; margin-top: 24px">
+<a href="#page-contact" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 12px 24px; border-radius: 2px">預約諮詢</a>
+<a href="#page-works" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50; padding: 11px 23px; border: 1px solid #76898b; border-radius: 2px">查看顧問實績</a>
+</div>
+</div>
+</section>
+
+<!-- 頁尾 -->
+<footer class="on-night" style="height: 360px; box-sizing: border-box; padding: 64px 120px 32px; background: #1b4347; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 34px; font-weight: 300; letter-spacing: 0.3em; color: #f2f7f8">昊辰永續設計</p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #b7b7b7">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</p>
+</div>
+<div style="grid-column: span 3; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7">
+<p style="color: #f2f7f8; font-weight: 500">昊辰永續設計顧問有限公司</p>
+<p>台北市萬華區西寧南路105號9樓之5</p>
+<p>TEL：<a href="tel:0222920890" style="color: #b7b7b7">02-22920890</a></p>
+<p>MAIL：<a href="mailto:haochensd@gmail.com" style="color: #b7b7b7">haochensd@gmail.com</a></p>
+</div>
+<nav aria-label="頁尾選單" style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px">
+<a href="#page-about" style="color: #b7b7b7">關於我們</a>
+<a href="#page-simulation" style="color: #b7b7b7">建築環境模擬</a>
+<a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
+<a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
+<a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
+<a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
+</nav>
+<div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
+</div>
+<div style="padding-top: 20px; border-top: 1px solid rgba(183, 183, 183, 0.3); font-size: 12px; line-height: 18px; color: #b7b7b7">© 2026 昊辰永續設計顧問有限公司</div>
+</footer>
+
+</div>
+</div>
+<div class="page" id="page-case-heat" data-page="case-heat" hidden>
+<div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
+<!-- 導覽列 -->
+<header class="site-header" style="height: 56px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between">
+<a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal-header.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 33px; width: 142px; display: block"></a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
+</nav>
+</header>
+
+<!-- 頁首主視覺 -->
+<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
+<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
+<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
+<circle cx="720" cy="2640" r="2200"></circle>
+<circle cx="720" cy="2640" r="2240"></circle>
+<circle cx="720" cy="2640" r="2280"></circle>
+<circle cx="720" cy="2640" r="2320"></circle>
+</g>
+<g>
+<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
+<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
+<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
+<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
+<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
+<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
+<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
+<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
+<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
+</g>
+</svg>
+<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　<a href="#analysis" style="color: #5f7274">建築環境分析</a>　/　熱</p>
+<h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">熱｜熱負荷控制</h1>
+<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">計算日射得熱與熱負荷，評估人體熱舒適，降低過熱風險與空調耗能。</p>
+</div>
+</section>
+
+<!-- 熱｜實際案例（待補） -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 32px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">實際案例</h2>
+<div class="v3-ph" style="height: 320px">案例資料整理中（待補）</div>
+</section>
+
+<section id="cta" style="min-height: 350px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">與我們聊聊您的專案</h2>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f">從基地評估到標章認證，我們在設計各階段提供模擬與分析支援。</p>
+<div style="display: flex; gap: 16px; margin-top: 24px">
+<a href="#page-contact" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 12px 24px; border-radius: 2px">預約諮詢</a>
+<a href="#page-works" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50; padding: 11px 23px; border: 1px solid #76898b; border-radius: 2px">查看顧問實績</a>
+</div>
+</div>
+</section>
+
+<!-- 頁尾 -->
+<footer class="on-night" style="height: 360px; box-sizing: border-box; padding: 64px 120px 32px; background: #1b4347; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 34px; font-weight: 300; letter-spacing: 0.3em; color: #f2f7f8">昊辰永續設計</p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #b7b7b7">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</p>
+</div>
+<div style="grid-column: span 3; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7">
+<p style="color: #f2f7f8; font-weight: 500">昊辰永續設計顧問有限公司</p>
+<p>台北市萬華區西寧南路105號9樓之5</p>
+<p>TEL：<a href="tel:0222920890" style="color: #b7b7b7">02-22920890</a></p>
+<p>MAIL：<a href="mailto:haochensd@gmail.com" style="color: #b7b7b7">haochensd@gmail.com</a></p>
+</div>
+<nav aria-label="頁尾選單" style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px">
+<a href="#page-about" style="color: #b7b7b7">關於我們</a>
+<a href="#page-simulation" style="color: #b7b7b7">建築環境模擬</a>
+<a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
+<a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
+<a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
+<a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
+</nav>
+<div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
+</div>
+<div style="padding-top: 20px; border-top: 1px solid rgba(183, 183, 183, 0.3); font-size: 12px; line-height: 18px; color: #b7b7b7">© 2026 昊辰永續設計顧問有限公司</div>
+</footer>
+
+</div>
+</div>
+<div class="page" id="page-case-air" data-page="case-air" hidden>
+<div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
+<!-- 導覽列 -->
+<header class="site-header" style="height: 56px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between">
+<a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal-header.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 33px; width: 142px; display: block"></a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
+</nav>
+</header>
+
+<!-- 頁首主視覺 -->
+<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
+<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
+<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
+<circle cx="720" cy="2640" r="2200"></circle>
+<circle cx="720" cy="2640" r="2240"></circle>
+<circle cx="720" cy="2640" r="2280"></circle>
+<circle cx="720" cy="2640" r="2320"></circle>
+</g>
+<g>
+<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
+<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
+<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
+<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
+<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
+<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
+<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
+<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
+<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
+</g>
+</svg>
+<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　<a href="#analysis" style="color: #5f7274">建築環境分析</a>　/　氣</p>
+<h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">氣｜通風換氣</h1>
+<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">以 CFD 模擬氣流與換氣效率，改善自然通風、排除污染，提升室內空氣品質。</p>
+</div>
+</section>
+
+<!-- 氣｜實際案例（待補） -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 32px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">實際案例</h2>
+<div class="v3-ph" style="height: 320px">案例資料整理中（待補）</div>
 </section>
 
 <section id="cta" style="min-height: 350px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
