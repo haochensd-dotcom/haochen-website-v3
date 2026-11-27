@@ -100,6 +100,17 @@ body{overflow-x:hidden}
 .factor:hover .factor-pop,.factor:focus-within .factor-pop{opacity:1;transform:none;pointer-events:auto}
 @media (prefers-reduced-motion: reduce){.factor-char,.factor-pop{transition:none}}
 </style>
+<style>
+/* 首屏標題：第 1 行先浮現，第 2 行接著浮現，之後一直留著 */
+.hero-line{display:inline-block;opacity:0;animation:hero-line-in 1s ease-out .4s forwards}
+.hero-line--2{animation-delay:1.3s}
+@keyframes hero-line-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* 音光熱氣：小標題與說明平常隱藏，滑過時先浮現，側邊簡介再接著浮現 */
+.factor-label{opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease}
+.factor:hover .factor-label,.factor:focus-within .factor-label{opacity:1;transform:none}
+.factor:hover .factor-pop,.factor:focus-within .factor-pop{transition-delay:.3s}
+@media (prefers-reduced-motion: reduce){.hero-line{opacity:1;animation:none}.factor-label{transition:none}.factor:hover .factor-pop,.factor:focus-within .factor-pop{transition-delay:0s}}
+</style>
 </head>
 <body>
 <div id="site">
@@ -133,12 +144,12 @@ body{overflow-x:hidden}
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 7, 7, 0.3) 0px, rgba(7, 7, 7, 0) 120px)"></div>
 <div style="position: relative; width: 1440px; height: 100%; margin: 0 auto; box-sizing: border-box; padding: 56px 120px 12px 40px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
 
-<h1 style="font-family: 'GenSeki Hero', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; font-size: 30px; line-height: 42px; font-weight: 400; letter-spacing: 0.08em; color: #f2f7f8">解析無形氣候　築構有感空間<br>數據驅動決策　實踐永續本質</h1>
+<h1 style="font-family: 'GenSeki Hero', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; font-size: 30px; line-height: 42px; font-weight: 400; letter-spacing: 0.08em; color: #f2f7f8"><span class="hero-line">解析無形氣候　築構有感空間</span><br><span class="hero-line hero-line--2">數據驅動決策　實踐永續本質</span></h1>
 </div>
 </section>
 
 <!-- 公司簡介：左文右圖，圖片整張不裁切 -->
-<section id="about" style="box-sizing: border-box; padding: 120px 0 120px 120px; background: #ffffff">
+<section id="about" style="box-sizing: border-box; padding: 80px 120px 48px; background: #ffffff">
 <div style="display: grid; grid-template-columns: 600px minmax(0, 1fr); column-gap: 56px; align-items: stretch">
 <div style="display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 8px">
@@ -154,7 +165,7 @@ body{overflow-x:hidden}
 </section>
 
 <!-- 建築環境分析 -->
-<section id="analysis" style="min-height: 560px; box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<section id="analysis" style="min-height: 560px; box-sizing: border-box; padding: 80px 120px 96px; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
 <header style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">建築環境分析</h2>
 <p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">從音、光、熱、氣四個面向，檢視並改善建築的環境品質。</p>
@@ -165,32 +176,32 @@ body{overflow-x:hidden}
 <p class="factor-char" style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 72px; line-height: 88px; font-weight: 300; color: #224c50">音</p>
 <div class="factor-pop"><p>評估環境噪音與室內迴響，透過配置、隔音與吸音設計，營造安靜清晰的聲環境。</p><a href="#page-case-sound">實際案例 →</a></div>
 </div>
-<p style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">建築聲學</p>
-<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">噪音、迴音</p>
+<p class="factor-label" style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">建築聲學</p>
+<p class="factor-label" style="font-size: 14px; line-height: 22px; color: #4a5d5f">噪音、迴音</p>
 </div>
 <div class="factor" tabindex="0" style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50">
 <div class="factor-head">
 <p class="factor-char" style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 72px; line-height: 88px; font-weight: 300; color: #224c50">光</p>
 <div class="factor-pop"><p>模擬自然採光與眩光，調整開窗與遮陽，讓室內明亮舒適，同時減少照明用電。</p><a href="#page-case-light">實際案例 →</a></div>
 </div>
-<p style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">自然採光</p>
-<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">採光、炫光</p>
+<p class="factor-label" style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">自然採光</p>
+<p class="factor-label" style="font-size: 14px; line-height: 22px; color: #4a5d5f">採光、炫光</p>
 </div>
 <div class="factor" tabindex="0" style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50">
 <div class="factor-head">
 <p class="factor-char" style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 72px; line-height: 88px; font-weight: 300; color: #224c50">熱</p>
 <div class="factor-pop"><p>計算日射得熱與熱負荷，評估人體熱舒適，降低過熱風險與空調耗能。</p><a href="#page-case-heat">實際案例 →</a></div>
 </div>
-<p style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">熱負荷控制</p>
-<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">人體熱舒適</p>
+<p class="factor-label" style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">熱負荷控制</p>
+<p class="factor-label" style="font-size: 14px; line-height: 22px; color: #4a5d5f">人體熱舒適</p>
 </div>
 <div class="factor" tabindex="0" style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50">
 <div class="factor-head">
 <p class="factor-char" style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 72px; line-height: 88px; font-weight: 300; color: #224c50">氣</p>
 <div class="factor-pop"><p>以 CFD 模擬氣流與換氣效率，改善自然通風、排除污染，提升室內空氣品質。</p><a href="#page-case-air">實際案例 →</a></div>
 </div>
-<p style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">通風換氣</p>
-<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">空氣品質</p>
+<p class="factor-label" style="margin-top: 16px; font-size: 18px; line-height: 28px; font-weight: 500; letter-spacing: 0.04em; color: #122729">通風換氣</p>
+<p class="factor-label" style="font-size: 14px; line-height: 22px; color: #4a5d5f">空氣品質</p>
 </div>
 </div>
 </section>
