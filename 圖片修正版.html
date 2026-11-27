@@ -53,7 +53,7 @@ body{overflow-x:hidden}
 @media (prefers-reduced-motion: reduce){.team-card img{transition:none}}
 </style>
 <style>/* 首屏 F 版：沒有暗色疊色，文字靠陰影維持可讀性 */#top h1,#top p{text-shadow:0 2px 14px rgba(0,0,0,.5),0 0 2px rgba(0,0,0,.35)}</style>
-<style>/* 首頁選單：滑鼠移上去時，文字正下方出現白色細底線 */.hero-nav a{position:relative}.hero-nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:#f2f7f8;opacity:0;transition:opacity .2s}.hero-nav a:hover::after,.hero-nav a:focus-visible::after{opacity:1}</style>
+<style>/* 導覽列選單（首頁 .hero-nav、其他頁 .page-nav）：滑鼠移上去時，文字正下方出現 1px 細底線；其他頁的「目前頁面」底線常駐 */.hero-nav a,.page-nav a{position:relative}.hero-nav a::after,.page-nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:#f2f7f8;opacity:0;transition:opacity .2s}.page-nav a::after{background:#224c50}.hero-nav a:hover::after,.hero-nav a:focus-visible::after,.page-nav a:hover::after,.page-nav a:focus-visible::after,.page-nav a[aria-current="page"]::after{opacity:1}.page-nav a:hover{color:#224c50 !important}</style>
 </head>
 <body>
 <div id="site">
@@ -444,15 +444,15 @@ body{overflow-x:hidden}
 <div class="page" id="page-about" data-page="about" hidden>
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 <!-- 導覽列 -->
-<header style="height: 80px; box-sizing: border-box; padding: 0 120px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<header style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
-<nav aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
-<a href="#page-about" aria-current="page" style="padding: 4px 0; border-bottom: 2px solid #224c50; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">關於我們</a>
-<a href="#page-simulation" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
-<a href="#page-carbon" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
-<a href="#page-certification" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
-<a href="#page-works" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
-<a href="#page-contact" style="font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 10px 20px; border-radius: 2px">預約諮詢</a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
 
@@ -643,15 +643,15 @@ body{overflow-x:hidden}
 <div class="page" id="page-simulation" data-page="simulation" hidden>
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 <!-- 導覽列 -->
-<header style="height: 80px; box-sizing: border-box; padding: 0 120px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<header style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
-<nav aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
-<a href="#page-about" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
-<a href="#page-simulation" aria-current="page" style="padding: 4px 0; border-bottom: 2px solid #224c50; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">建築環境模擬</a>
-<a href="#page-carbon" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
-<a href="#page-certification" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
-<a href="#page-works" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
-<a href="#page-contact" style="font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 10px 20px; border-radius: 2px">預約諮詢</a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
 
@@ -861,15 +861,15 @@ body{overflow-x:hidden}
 <div class="page" id="page-carbon" data-page="carbon" hidden>
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 <!-- 導覽列 -->
-<header style="height: 80px; box-sizing: border-box; padding: 0 120px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<header style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
-<nav aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
-<a href="#page-about" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
-<a href="#page-simulation" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
-<a href="#page-carbon" aria-current="page" style="padding: 4px 0; border-bottom: 2px solid #224c50; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">碳足跡與減碳</a>
-<a href="#page-certification" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
-<a href="#page-works" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
-<a href="#page-contact" style="font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 10px 20px; border-radius: 2px">預約諮詢</a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
 
@@ -1020,15 +1020,15 @@ body{overflow-x:hidden}
 <div class="page" id="page-certification" data-page="certification" hidden>
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 <!-- 導覽列 -->
-<header style="height: 80px; box-sizing: border-box; padding: 0 120px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<header style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
-<nav aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
-<a href="#page-about" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
-<a href="#page-simulation" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
-<a href="#page-carbon" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
-<a href="#page-certification" aria-current="page" style="padding: 4px 0; border-bottom: 2px solid #224c50; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">標章認證</a>
-<a href="#page-works" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
-<a href="#page-contact" style="font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 10px 20px; border-radius: 2px">預約諮詢</a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
 
@@ -1160,15 +1160,15 @@ body{overflow-x:hidden}
 <div class="page" id="page-works" data-page="works" hidden>
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 <!-- 導覽列 -->
-<header style="height: 80px; box-sizing: border-box; padding: 0 120px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<header style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
-<nav aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
-<a href="#page-about" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
-<a href="#page-simulation" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
-<a href="#page-carbon" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
-<a href="#page-certification" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
-<a href="#page-works" aria-current="page" style="padding: 4px 0; border-bottom: 2px solid #224c50; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">顧問實績</a>
-<a href="#page-contact" style="font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 10px 20px; border-radius: 2px">預約諮詢</a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
 
@@ -1708,15 +1708,15 @@ body{overflow-x:hidden}
 <div class="page" id="page-contact" data-page="contact" hidden>
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 <!-- 導覽列 -->
-<header style="height: 80px; box-sizing: border-box; padding: 0 120px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<header style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
-<nav aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
-<a href="#page-about" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
-<a href="#page-simulation" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
-<a href="#page-carbon" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
-<a href="#page-certification" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
-<a href="#page-works" style="padding: 4px 0; border-bottom: 2px solid transparent; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
-<a href="#page-contact" style="font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 10px 20px; border-radius: 2px">預約諮詢</a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-contact" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
 
