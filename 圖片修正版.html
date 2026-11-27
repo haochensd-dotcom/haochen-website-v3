@@ -88,9 +88,9 @@ body{overflow-x:hidden}
 .qa-tags span{padding:2px 8px;border-radius:2px;background:#f2f7f8;font-size:13px;line-height:20px;color:#41787d;white-space:nowrap}
 </style>
 <style>
-/* 首屏標題：約 0.7 秒後第 1 行浮現，約 2.5 秒時第 2 行浮現，之後一直留著 */
+/* 首屏標題：約 0.7 秒後第 1 行浮現，約 2 秒時第 2 行浮現，之後一直留著 */
 .hero-line{display:inline-block;opacity:0;animation:hero-line-in 1s ease-out .7s forwards}
-.hero-line--2{animation-delay:2.5s}
+.hero-line--2{animation-delay:2s}
 @keyframes hero-line-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* 首頁「建築環境分析」音光熱氣：整欄是一個連結（點大字、小字、說明都會進案例頁）。
    「大字＋小字」整組永遠置中在底線上：平常小字寬度是 0，只看到置中的大字；
