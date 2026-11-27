@@ -56,6 +56,37 @@ body{overflow-x:hidden}
 </style>
 <style>/* 首屏 F 版：沒有暗色疊色，文字靠陰影維持可讀性 */#top h1,#top p{text-shadow:0 2px 14px rgba(0,0,0,.5),0 0 2px rgba(0,0,0,.35)}</style>
 <style>/* 導覽列選單（首頁 .hero-nav、其他頁 .page-nav）：滑鼠移上去時，文字正下方出現 1px 細底線；其他頁的「目前頁面」底線常駐 */.hero-nav a,.page-nav a{position:relative}.hero-nav a::after,.page-nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:#f2f7f8;opacity:0;transition:opacity .2s}.page-nav a::after{background:#224c50}.hero-nav a:hover::after,.hero-nav a:focus-visible::after,.page-nav a:hover::after,.page-nav a:focus-visible::after,.page-nav a[aria-current="page"]::after{opacity:1}.page-nav a:hover{color:#224c50 !important}</style>
+<style>
+/* 導覽列固定在畫面最上方，下面墊一層半透明白底＋模糊，避免和捲動中的內容疊在一起 */
+.site-header{position:sticky !important;top:0;z-index:50;transition:background-color .3s ease,border-color .3s ease}
+.site-header:not(.site-header--home),.site-header--home.is-solid{background:rgba(255,255,255,.78) !important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(213,223,224,.9)}
+.site-header--home img{transition:filter .3s ease}
+.site-header--home.is-solid img{filter:none !important}
+.site-header--home.is-solid .hero-nav a{color:#4a5d5f !important;transition:color .3s ease}
+.site-header--home.is-solid .hero-nav a:hover{color:#224c50 !important}
+.site-header--home.is-solid .hero-nav a::after{background:#224c50}
+.page section[id]{scroll-margin-top:72px}
+/* 問題 Q&A 頁：Q｜A｜也適用於｜Hashtag 四欄 */
+.qa-table{border-top:1px solid #224c50}
+.qa-head,.qa-row{display:grid;grid-template-columns:280px minmax(0,1fr) 200px 150px;column-gap:40px}
+.qa-head{padding:14px 0;border-bottom:1px solid #d5dfe0;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:18px;font-weight:500;letter-spacing:0.24em;color:#41787d}
+.qa-row{padding:36px 0;border-bottom:1px solid #d5dfe0}
+.qa-num{display:block;margin-bottom:8px;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:18px;font-weight:500;letter-spacing:0.24em;color:#41787d}
+.qa-q{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:32px;font-weight:500;letter-spacing:0.02em;color:#122729}
+.qa-a{display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:26px;color:#4a5d5f}
+.qa-a strong{font-weight:500;color:#122729}
+.qa-a ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.qa-a li::marker{color:#8ba0a2}
+.qa-a li{text-wrap:pretty}
+.qa-q .seg{display:inline-block}
+.qa-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:4px}
+.qa-links a{font-size:14px;line-height:22px;font-weight:500;letter-spacing:0.04em;color:#224c50;border-bottom:1px solid #73a0a5}
+.qa-links a:hover{border-bottom-color:#224c50}
+.qa-apply{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:22px;color:#4a5d5f}
+.qa-apply li::marker{color:#8ba0a2}
+.qa-tags{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px}
+.qa-tags span{padding:2px 8px;border-radius:2px;background:#f2f7f8;font-size:13px;line-height:20px;color:#41787d;white-space:nowrap}
+</style>
 </head>
 <body>
 <div id="site">
@@ -63,7 +94,7 @@ body{overflow-x:hidden}
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 
 <!-- 導覽列 -->
-<header class="on-night" style="position: relative; z-index: 3; height: 64px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; background: transparent">
+<header class="on-night site-header site-header--home" style="height: 64px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; background: transparent">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block; filter: brightness(0) invert(1)"></a>
 <nav class="hero-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
 <a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #f2f7f8; letter-spacing: 0.04em">關於我們</a>
@@ -71,6 +102,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #f2f7f8; letter-spacing: 0.04em">碳足跡與減碳</a>
 <a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #f2f7f8; letter-spacing: 0.04em">標章認證</a>
 <a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #f2f7f8; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #f2f7f8; letter-spacing: 0.04em">問題Q&amp;A</a>
 <a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #f2f7f8; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
@@ -434,6 +466,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
 <a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
 <a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
 <a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
 </nav>
 <div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
@@ -446,7 +479,7 @@ body{overflow-x:hidden}
 <div class="page" id="page-about" data-page="about" hidden>
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 <!-- 導覽列 -->
-<header style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<header class="site-header" style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
 <nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
 <a href="#page-about" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">關於我們</a>
@@ -454,6 +487,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
 <a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
 <a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
 <a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
@@ -649,6 +683,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
 <a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
 <a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
 <a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
 </nav>
 <div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
@@ -661,7 +696,7 @@ body{overflow-x:hidden}
 <div class="page" id="page-simulation" data-page="simulation" hidden>
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 <!-- 導覽列 -->
-<header style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<header class="site-header" style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
 <nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
 <a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
@@ -669,6 +704,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
 <a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
 <a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
 <a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
@@ -867,6 +903,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
 <a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
 <a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
 <a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
 </nav>
 <div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
@@ -879,7 +916,7 @@ body{overflow-x:hidden}
 <div class="page" id="page-carbon" data-page="carbon" hidden>
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 <!-- 導覽列 -->
-<header style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<header class="site-header" style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
 <nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
 <a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
@@ -887,6 +924,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">碳足跡與減碳</a>
 <a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
 <a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
 <a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
@@ -1026,6 +1064,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
 <a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
 <a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
 <a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
 </nav>
 <div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
@@ -1038,7 +1077,7 @@ body{overflow-x:hidden}
 <div class="page" id="page-certification" data-page="certification" hidden>
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 <!-- 導覽列 -->
-<header style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<header class="site-header" style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
 <nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
 <a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
@@ -1046,6 +1085,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
 <a href="#page-certification" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">標章認證</a>
 <a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
 <a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
@@ -1166,6 +1206,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
 <a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
 <a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
 <a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
 </nav>
 <div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
@@ -1178,7 +1219,7 @@ body{overflow-x:hidden}
 <div class="page" id="page-works" data-page="works" hidden>
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 <!-- 導覽列 -->
-<header style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<header class="site-header" style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
 <nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
 <a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
@@ -1186,6 +1227,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
 <a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
 <a href="#page-works" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
 <a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
@@ -1714,6 +1756,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
 <a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
 <a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
 <a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
 </nav>
 <div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
@@ -1726,7 +1769,7 @@ body{overflow-x:hidden}
 <div class="page" id="page-contact" data-page="contact" hidden>
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 <!-- 導覽列 -->
-<header style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<header class="site-header" style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
 <a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
 <nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
 <a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
@@ -1734,6 +1777,7 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
 <a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
 <a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
 <a href="#page-contact" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">聯絡我們</a>
 </nav>
 </header>
@@ -1831,6 +1875,141 @@ body{overflow-x:hidden}
 <a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
 <a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
 <a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
+<a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
+</nav>
+<div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
+</div>
+<div style="padding-top: 20px; border-top: 1px solid rgba(183, 183, 183, 0.3); font-size: 12px; line-height: 18px; color: #b7b7b7">© 2026 昊辰永續設計顧問有限公司</div>
+</footer>
+
+</div>
+</div>
+<div class="page" id="page-qa" data-page="qa" hidden>
+<div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
+<!-- 導覽列 -->
+<header class="site-header" style="height: 65px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #d5dfe0; background: #ffffff">
+<a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 40px; width: 150px; display: block"></a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">問題Q&amp;A</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
+</nav>
+</header>
+
+<!-- 頁首主視覺 -->
+<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
+<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
+<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
+<circle cx="720" cy="2640" r="2200"></circle>
+<circle cx="720" cy="2640" r="2240"></circle>
+<circle cx="720" cy="2640" r="2280"></circle>
+<circle cx="720" cy="2640" r="2320"></circle>
+</g>
+<g>
+<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
+<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
+<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
+<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
+<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
+<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
+<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
+<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
+<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
+</g>
+</svg>
+<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　問題Q&amp;A</p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #41787d">Q&amp;A · FAQ</p>
+<h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">常見問題</h1>
+<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">從模擬、實測到標章，用白話說明環境模擬是什麼，以及它能幫設計解決哪些問題。</p>
+</div>
+</section>
+
+<!-- 問題 Q&A 列表（初版） -->
+<section id="qa-list" style="box-sizing: border-box; padding: 96px 120px 120px; background: #ffffff">
+<div class="qa-table">
+<div class="qa-head" aria-hidden="true"><span>Q　問題</span><span>A　回答</span><span>也適用於</span><span>HASHTAG</span></div>
+<article class="qa-row" id="qa-01">
+<h2 class="qa-q"><span class="qa-num">Q01</span>昊辰永續提供哪些服務？</h2>
+<div class="qa-a"><p>我們的服務分成三大類，從設計前期一路陪伴到標章送審：</p><ul><li><strong>模擬</strong>：風環境（CFD）、日照與日射、光環境、人體熱舒適、能源與碳排，在設計階段量化比較各方案。</li><li><strong>實測</strong>：到現場量測氣溫、風速等數據，確認模擬設定是否正確，並比較改善前後的差異。</li><li><strong>標章</strong>：EEWH 綠建築、智慧建築、低蘊含碳 LEBR、建築能效 BERS 的規範檢討與送審。</li></ul><p class="qa-links"><a href="#page-simulation">建築環境模擬 →</a><a href="#page-carbon">碳足跡與減碳 →</a><a href="#page-certification">標章認證 →</a></p></div>
+<ul class="qa-apply"><li>新建建築設計</li><li>既有建築改善</li><li>都市與景觀規劃</li><li>公共工程永續要求</li></ul>
+<p class="qa-tags"><span>#服務項目</span><span>#模擬</span><span>#實測</span><span>#標章</span></p>
+</article>
+<article class="qa-row" id="qa-02">
+<h2 class="qa-q"><span class="qa-num">Q02</span><span class="seg">CFD 模擬是什麼？</span><span class="seg">分析能提供什麼效益？</span></h2>
+<div class="qa-a"><p>CFD（計算流體力學，Computational Fluid Dynamics）是用電腦計算空氣如何流動的方法。把基地周邊建物、建築量體與開口建成 3D 模型，再輸入當地具代表性的風向與風速，就能看到風速分布與氣流走向。</p><p>效益是在動工前就知道哪裡風太強、哪裡不通風，並把量體配置、開窗位置、植栽等方案的差異量化比較，讓通風設計有數據依據。</p><p class="qa-links"><a href="#page-simulation">建築環境模擬 →</a></p></div>
+<ul class="qa-apply"><li>基地周邊行人風場</li><li>室內自然通風與導風</li><li>通風排熱</li><li>負壓病房換氣效率</li><li>污染物擴散</li></ul>
+<p class="qa-tags"><span>#CFD</span><span>#風環境</span><span>#自然通風</span><span>#氣流可視化</span></p>
+</article>
+<article class="qa-row" id="qa-03">
+<h2 class="qa-q"><span class="qa-num">Q03</span><span class="seg">日照模擬與光環境模擬</span><span class="seg">有什麼差別？</span></h2>
+<div class="qa-a"><p>兩者都和太陽有關，但關心的問題不同：</p><ul><li><strong>日照模擬</strong>：看陽光直接照到哪裡、照多久、帶來多少熱。例如戶外空間的日照時數、量體之間的遮蔽、外牆與屋頂受到的日射量，用來檢討配置與遮陽。</li><li><strong>光環境模擬</strong>：看室內夠不夠亮、看起來舒不舒服。例如自然採光的照度分布、是否產生眩光（Glare），用來檢討開窗、房間深度與遮陽板對採光的影響。</li></ul><p>簡單說，日照偏向「熱與配置」，光環境偏向「室內的視覺品質」。</p><p class="qa-links"><a href="#page-simulation">建築環境模擬 →</a></p></div>
+<ul class="qa-apply"><li>量體配置與棟距</li><li>戶外廣場、遊戲場日照</li><li>外殼遮陽設計</li><li>室內自然採光</li><li>眩光檢討</li></ul>
+<p class="qa-tags"><span>#日照時數</span><span>#日射量</span><span>#自然採光</span><span>#眩光</span></p>
+</article>
+<article class="qa-row" id="qa-04">
+<h2 class="qa-q"><span class="qa-num">Q04</span>能源模擬可以算出什麼？</h2>
+<div class="qa-a"><p>能源模擬是把整棟建築的外殼構造、空間用途、使用時間與空調照明設備建成模型，逐時計算一整年（8,760 小時）的耗能。</p><p>它可以算出空調、照明等各項用電與全年耗能，比較不同外殼（隔熱、玻璃、遮陽）與設備方案的節能效益，並換算成碳排放，作為節能與減碳策略的依據。</p><p class="qa-links"><a href="#page-carbon">碳足跡與減碳 →</a></p></div>
+<ul class="qa-apply"><li>外殼節能設計</li><li>空調系統選擇</li><li>建築能效 BERS 檢討</li><li>近零碳建築潛力</li><li>營運碳排估算</li></ul>
+<p class="qa-tags"><span>#能源模擬</span><span>#逐時耗能</span><span>#建築能效</span><span>#節能減碳</span></p>
+</article>
+<article class="qa-row" id="qa-05">
+<h2 class="qa-q"><span class="qa-num">Q05</span><span class="seg">模擬分析應於什麼階段導入？</span><span class="seg">是否會限制設計發揮？</span></h2>
+<div class="qa-a"><p>越早越好。設計前期（配置、量體階段）調整的成本最低、效果最大；設計越往後推進，資訊雖然更明確，可以調整的空間卻越來越小。</p><p>模擬不是替設計設限，而是把不同方案的表現量化出來，讓建築師用數據做選擇，在不影響設計美學的前提下，找出兼顧舒適與節能的做法。後續各階段也可以再針對開窗、遮陽、設備等細部做驗證。</p><p class="qa-links"><a href="#page-carbon">設計階段導入的重要性 →</a><a href="#page-works">顧問實績 →</a></p></div>
+<ul class="qa-apply"><li>基地評估</li><li>競圖與方案比較</li><li>細部設計驗證</li><li>標章送審前檢討</li><li>既有建築改善</li></ul>
+<p class="qa-tags"><span>#設計前期</span><span>#方案比較</span><span>#設計流程</span></p>
+</article>
+<article class="qa-row" id="qa-06">
+<h2 class="qa-q"><span class="qa-num">Q06</span><span class="seg">室內與室外舒適性</span><span class="seg">該如何評估？</span></h2>
+<div class="qa-a"><p>人覺得熱不熱，不只看氣溫，還和濕度、風速、太陽輻射、穿著與活動量有關，所以會用綜合指標來評估：</p><ul><li><strong>室內｜PMV／PPD</strong>（預測平均熱感／預測不滿意百分比）：綜合氣溫、平均輻射溫度、風速、濕度、衣著與活動量，評估整體的冷熱感受，以及可能覺得不舒適的人數比例。</li><li><strong>室內｜DR 吹風感</strong>（Draught Rate）：評估局部氣流造成的不適，例如空調出風口或開窗直吹時，覺得「被風吹得不舒服」的人數比例。</li><li><strong>室外｜PET 生理等效溫度</strong>（Physiological Equivalent Temperature）：把氣溫、濕度、風速與太陽輻射換算成一個體感溫度，適合評估廣場、人行道、公園等戶外空間。</li></ul><p class="qa-links"><a href="#page-simulation">都市尺度人體熱舒適 →</a></p></div>
+<ul class="qa-apply"><li>辦公室、教室空調配置</li><li>半戶外空間</li><li>廣場與人行環境</li><li>景觀改善工程</li><li>都市熱島對策</li></ul>
+<p class="qa-tags"><span>#熱舒適</span><span>#PMV／PPD</span><span>#吹風感 DR</span><span>#PET</span></p>
+</article>
+<article class="qa-row" id="qa-07">
+<h2 class="qa-q"><span class="qa-num">Q07</span><span class="seg">模擬分析與永續標章的</span><span class="seg">差異是什麼？</span></h2>
+<div class="qa-a"><ul><li><strong>標章是評估與認證制度</strong>：依官方規範的指標、計算方式與門檻檢討，達標後取得等級，例如 EEWH 綠建築、LEBR 低蘊含碳、BERS 建築能效、智慧建築。</li><li><strong>模擬是分析工具</strong>：針對這個基地、這個設計的實際條件，計算風、光、熱與耗能的表現，回答「怎麼改比較好」。</li></ul><p>兩者相輔相成：模擬能在送審前找出有效的改善策略，讓標章等級更有把握；標章則讓成果得到具公信力的認證。不打算申請標章、但想提升使用者舒適度的案子，也同樣適合導入模擬。</p><p class="qa-links"><a href="#page-certification">標章認證 →</a><a href="#page-simulation">建築環境模擬 →</a></p></div>
+<ul class="qa-apply"><li>EEWH 綠建築</li><li>LEBR 低蘊含碳</li><li>BERS 建築能效</li><li>智慧建築</li><li>公共工程永續要求</li></ul>
+<p class="qa-tags"><span>#永續標章</span><span>#綠建築</span><span>#模擬分析</span></p>
+</article>
+</div>
+</section>
+
+<section id="cta" style="min-height: 350px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">與我們聊聊您的專案</h2>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f">從基地評估到標章認證，我們在設計各階段提供模擬與分析支援。</p>
+<div style="display: flex; gap: 16px; margin-top: 24px">
+<a href="#page-contact" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 12px 24px; border-radius: 2px">預約諮詢</a>
+<a href="#page-works" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50; padding: 11px 23px; border: 1px solid #76898b; border-radius: 2px">查看顧問實績</a>
+</div>
+</div>
+</section>
+
+<!-- 頁尾 -->
+<footer class="on-night" style="height: 360px; box-sizing: border-box; padding: 64px 120px 32px; background: #1b4347; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 34px; font-weight: 300; letter-spacing: 0.3em; color: #f2f7f8">昊辰永續設計</p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #b7b7b7">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</p>
+</div>
+<div style="grid-column: span 3; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7">
+<p style="color: #f2f7f8; font-weight: 500">昊辰永續設計顧問有限公司</p>
+<p>台北市萬華區西寧南路105號9樓之5</p>
+<p>TEL：<a href="tel:0222920890" style="color: #b7b7b7">02-22920890</a></p>
+<p>MAIL：<a href="mailto:haochensd@gmail.com" style="color: #b7b7b7">haochensd@gmail.com</a></p>
+</div>
+<nav aria-label="頁尾選單" style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px">
+<a href="#page-about" style="color: #b7b7b7">關於我們</a>
+<a href="#page-simulation" style="color: #b7b7b7">建築環境模擬</a>
+<a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
+<a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
+<a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
 <a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
 </nav>
 <div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
@@ -2057,6 +2236,24 @@ body{overflow-x:hidden}
     // 點到對話框外的半透明背景時關閉（對話框本身沒有內距，點到的 target 是 dialog 時就是背景）
     dialog.addEventListener("click", function (event) { if (event.target === dialog) dialog.close(); });
   });
+})();
+</script>
+<script>
+// 導覽列固定在畫面最上方：首頁在空拍影片範圍內維持透明白字，捲過影片後換成半透明白底、深色字
+(function () {
+  var header = document.querySelector(".site-header--home");
+  var hero = document.getElementById("top");
+  if (!header || !hero) return;
+  function update() {
+    var onHome = !header.closest(".page").hidden;
+    var solid = onHome && hero.getBoundingClientRect().bottom <= header.getBoundingClientRect().height + 1;
+    header.classList.toggle("is-solid", solid);
+    header.classList.toggle("on-night", !solid);
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  window.addEventListener("hashchange", update);
+  update();
 })();
 </script>
 </body>
