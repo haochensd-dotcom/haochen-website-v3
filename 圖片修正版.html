@@ -184,19 +184,19 @@ body{overflow-x:hidden}
 .cs-pager-all{font-size:15px;line-height:22px;font-weight:500;letter-spacing:0.04em;color:#224c50;padding:11px 23px;border:1px solid #224c50;border-radius:2px}
 </style>
 <style>
-/* 頁首太陽軌跡（2026-11-30）：頁首右下角一段上升弧線，3 個空心圓點把弧線等分成 4 段（彩度偏低的灰藍綠與淡金黃）；
+/* 頁首太陽軌跡（2026-11-30）：頁首右下角一段上升弧線，3 個空心圓點把弧線等分成 4 段（整組 60% 不透明度，較淡）；
    由左到右依序「外框由藍綠變黃＋暖黃光暈」，象徵太陽從日出走到中午；每 10 秒循環一次（每顆約 1 秒亮起、2 秒熄滅，間隔 1.2 秒）。
    弧線兩端淡出；系統設定「減少動態效果」時不播放 */
-.hs-path{position:absolute;right:118px;bottom:0;display:block;pointer-events:none}
+.hs-path{position:absolute;right:118px;bottom:0;display:block;pointer-events:none;opacity:.6}
 .hs-path + div{position:relative}   /* 標題文字疊在弧線上面 */
 .hs-path + div h1{max-width:680px;text-wrap:balance}   /* 長案名（例：中油桃廠）換成兩行，不碰到右側弧線 */
 .hs-path circle{transform-box:fill-box;transform-origin:center}
-.hs-core{fill:#ffffff;stroke:#8ea3a5;stroke-width:1.5}
+.hs-core{fill:#ffffff;stroke:#73a0a5;stroke-width:1.5}
 .hs-glow{opacity:0}
 .hs-core,.hs-glow{animation:10s ease-in-out infinite;animation-delay:calc(var(--i) * 1.2s)}
 .hs-core{animation-name:hs-sun}
 .hs-glow{animation-name:hs-glow}
-@keyframes hs-sun{0%,30%,100%{stroke:#8ea3a5}10%{stroke:#d6b97a}}
+@keyframes hs-sun{0%,30%,100%{stroke:#73a0a5}10%{stroke:#f2b84b}}
 @keyframes hs-glow{0%,30%,100%{opacity:0;transform:scale(.5)}10%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.hs-core,.hs-glow{animation:none}}
 </style>
@@ -204,7 +204,7 @@ body{overflow-x:hidden}
 <body>
 <div id="site">
 <!-- 頁首太陽軌跡動畫用的漸層（全站共用） -->
-<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs><linearGradient id="hsLine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="285" y2="0"><stop offset="0" stop-color="#b3c2c4" stop-opacity="0"></stop><stop offset="0.1" stop-color="#b3c2c4"></stop><stop offset="0.85" stop-color="#b3c2c4"></stop><stop offset="1" stop-color="#b3c2c4" stop-opacity="0"></stop></linearGradient><radialGradient id="hsGlow"><stop offset="0" stop-color="#ecd9a8" stop-opacity="0.95"></stop><stop offset="0.4" stop-color="#ecd9a8" stop-opacity="0.45"></stop><stop offset="1" stop-color="#ecd9a8" stop-opacity="0"></stop></radialGradient></defs></svg>
+<svg width="0" height="0" aria-hidden="true" style="position: absolute"><defs><linearGradient id="hsLine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="285" y2="0"><stop offset="0" stop-color="#94b7bb" stop-opacity="0"></stop><stop offset="0.1" stop-color="#94b7bb"></stop><stop offset="0.85" stop-color="#94b7bb"></stop><stop offset="1" stop-color="#94b7bb" stop-opacity="0"></stop></linearGradient><radialGradient id="hsGlow"><stop offset="0" stop-color="#ffd772" stop-opacity="0.95"></stop><stop offset="0.4" stop-color="#ffd772" stop-opacity="0.45"></stop><stop offset="1" stop-color="#ffd772" stop-opacity="0"></stop></radialGradient></defs></svg>
 <div class="page" id="page-home" data-page="home">
 <div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
 
