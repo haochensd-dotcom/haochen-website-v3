@@ -136,8 +136,10 @@ a.factor:hover{color:inherit}
 .wk-card--big .wk-text{margin:0 28px 28px}
 .wk-card--big .wk-name{font-size:30px;line-height:42px;padding-bottom:14px}
 .wk-card--big .wk-services{margin-top:14px;font-size:15px;line-height:24px}
-/* 數據大字跑動時，數字框寬度固定，後面的單位（%、°C、倍）不會跟著晃 */
+/* 數據大字跑動時，數字框寬度固定，後面的單位（%、°C、倍）不會跟著晃；跑完後數字換成較亮的藍綠色（設計系統 teal-500） */
 .count-up{display:inline-block}
+.stat-num{transition:color .8s ease}
+.stat-num.is-done{color:#41787d}
 @media (prefers-reduced-motion: reduce){.wk-card img,.wk-arrow{transition:none}}
 </style>
 </head>
@@ -266,32 +268,31 @@ a.factor:hover{color:inherit}
 
 <!-- 數據成果 -->
 <section id="results" style="min-height: 580px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
-<!-- 標題（左）＋價值主張（右，兩段各排成約 17 字 × 2 行的矩形，底部對齊說明文字） -->
+<!-- 標題（右側兩段價值主張 2026-11-30 移除） -->
 <div style="display: flex; justify-content: space-between; align-items: flex-end; column-gap: 32px">
 <header style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">以數據呈現設計效益</h2>
 <p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">以下數據摘自我們過往案件的真實效益。</p>
 </header>
-<div style="display: flex; column-gap: 40px; flex: none"><p style="width: 17.4em; text-wrap: wrap; font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 32px; font-weight: 400; letter-spacing: 0.02em; color: #122729">可視化隱藏的微氣候參數，以『量化模擬數據』為永續建築認證注入動態視角</p><p style="width: 17.4em; text-wrap: wrap; font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 32px; font-weight: 400; letter-spacing: 0.02em; color: #122729">提供因地制宜的優化策略，於各尺度實現『舒適健康』與『節能減碳』的平衡</p></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 32px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50">−<span class="count-up" data-value="28.8">28.8</span><span style="margin-left: 4px; font-size: 24px">%</span></p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50"><span class="stat-num">−<span class="count-up" data-value="28.8">28.8</span></span><span style="margin-left: 4px; font-size: 24px">%</span></p>
 <p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">外殼耗能</p>
 <p style="font-size: 14px; line-height: 22px; color: #4a5d5f">增加各層樓隔柵，單位面積耗能由基準案 306 降至 218 kWh/m²</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 32px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50">+<span class="count-up" data-value="50">50</span><span style="margin-left: 4px; font-size: 24px">%</span></p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50"><span class="stat-num">+<span class="count-up" data-value="50">50</span></span><span style="margin-left: 4px; font-size: 24px">%</span></p>
 <p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">廣場風速</p>
 <p style="font-size: 14px; line-height: 22px; color: #4a5d5f">移除矮牆、順平花台，風速由 0.81 提升至 1.19 m/s（約 50%）</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 32px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50">−<span class="count-up" data-value="8.4">8.4</span><span style="margin-left: 4px; font-size: 24px">°C</span></p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50"><span class="stat-num">−<span class="count-up" data-value="8.4">8.4</span></span><span style="margin-left: 4px; font-size: 24px">°C</span></p>
 <p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">體感溫度</p>
 <p style="font-size: 14px; line-height: 22px; color: #4a5d5f">增加遮蔭、提升風速、優化鋪面，<br><span style="white-space: nowrap">體感溫度 44.0°C → 35.6°C</span></p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 32px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50"><span class="count-up" data-value="3">3</span><span style="margin-left: 4px; font-size: 24px">倍</span></p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50"><span class="stat-num"><span class="count-up" data-value="3">3</span></span><span style="margin-left: 4px; font-size: 24px">倍</span></p>
 <p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">室內通風量</p>
 <p style="font-size: 14px; line-height: 22px; color: #4a5d5f">優化開窗配置與立面設計，<br>提升室內通風、預防污染物倒灌</p>
 </div>
@@ -2532,41 +2533,42 @@ a.factor:hover{color:inherit}
 })();
 </script>
 <script>
-// 首頁「以數據呈現設計效益」：數字捲到畫面中時，從 0 跑到實際數值（約 1.6 秒，越接近終點越慢）
+// 首頁「以數據呈現設計效益」：數字列捲到畫面中段（上緣進入畫面上方 60%）時，四個數字一起從 0 跑到實際數值
+// （約 2 秒，越接近終點越慢，只跑一次）；跑完後數字換成較亮的藍綠色
 (function () {
   var numbers = document.querySelectorAll(".count-up[data-value]");
-  if (!numbers.length || !("IntersectionObserver" in window)) return;
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var DURATION = 1600;
-  function format(value, decimals) { return value.toFixed(decimals); }
+  if (!numbers.length) return;
+  var row = numbers[0].closest("#results > div:last-child") || numbers[0].parentElement;
+  function finish(element) { element.closest(".stat-num").classList.add("is-done"); }
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion || !("IntersectionObserver" in window)) { Array.prototype.forEach.call(numbers, finish); return; }
+  var DURATION = 2000;
+  function decimalsOf(element) { return (element.dataset.value.split(".")[1] || "").length; }
   function run(element) {
     var target = parseFloat(element.dataset.value);
-    var decimals = (element.dataset.value.split(".")[1] || "").length;
+    var decimals = decimalsOf(element);
     var startTime = null;
     function step(now) {
       if (startTime === null) startTime = now;
       var progress = Math.min((now - startTime) / DURATION, 1);
       var eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = format(target * eased, decimals);
-      if (progress < 1) requestAnimationFrame(step);
+      element.textContent = (target * eased).toFixed(decimals);
+      if (progress < 1) requestAnimationFrame(step); else finish(element);
     }
     requestAnimationFrame(step);
   }
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      observer.unobserve(entry.target);
-      run(entry.target);
-    });
-  }, { threshold: 0.6 });
   Array.prototype.forEach.call(numbers, function (element) {
-    // 先量好最終數字的寬度並固定，再歸零；跑動時單位就不會左右晃
     // 字型是等寬字（Geist Mono），寬度＝字數 × 1ch，再加上字距 0.02em
     var length = element.dataset.value.length;
     element.style.minWidth = "calc(" + length + "ch + " + (length * 0.02).toFixed(2) + "em)";
-    element.textContent = format(0, (element.dataset.value.split(".")[1] || "").length);
-    observer.observe(element);
+    element.textContent = (0).toFixed(decimalsOf(element));
   });
+  var observer = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+    observer.disconnect();
+    Array.prototype.forEach.call(numbers, run);
+  }, { rootMargin: "0px 0px -40% 0px", threshold: 0 });
+  observer.observe(row);
 })();
 </script>
 </body>
