@@ -119,6 +119,7 @@ body{overflow-x:hidden}
 .wk-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:272px;gap:16px}
 .wk-card{grid-column:span 3;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-radius:6px;background:#1b4347;color:#ffffff}
 .wk-card--big{grid-column:span 6;grid-row:span 2}
+.wk-card--wide{grid-column:span 4}
 .wk-card:hover{color:#ffffff}
 .wk-card img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .wk-card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(18,39,41,.9) 0%,rgba(18,39,41,.62) 38%,rgba(18,39,41,0) 70%),linear-gradient(to bottom,rgba(18,39,41,.45) 0%,rgba(18,39,41,0) 30%)}
@@ -348,7 +349,7 @@ body{overflow-x:hidden}
 <header style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">顧問實績</h2>
 </header>
-<!-- 9 案：上排左大卡＋右 2×2（檢疫醫院、東海教堂／和順、中油桃廠），下排 4 張（三重、台中、沙崙、雲林）；每張連到自己的案例頁 #page-case-xxx。沒有圖的卡片先顯示「圖片待補」 -->
+<!-- 11 案：上排左大卡＋右 2×2（檢疫醫院、東海教堂／和順、中油桃廠），下排 3 張一排、共 2 排（三重、台中、沙崙／雲林、台中商銀、待定方案）；每張連到自己的案例頁 #page-case-xxx。沒有圖的卡片先顯示「圖片待補」 -->
 <div class="wk-grid">
 <a class="wk-card wk-card--big" href="#page-case-railway">
 <img src="assets/works-card-railway.jpg" alt="鐵路地下化園道設計" loading="lazy">
@@ -375,25 +376,35 @@ body{overflow-x:hidden}
 <span class="wk-tags"></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">中油桃廠南門新建行政暨多功能綜合大樓</span></span>
 </a>
-<a class="wk-card" href="#page-case-sanchong">
+<a class="wk-card wk-card--wide" href="#page-case-sanchong">
 <img src="assets/works-card-sanchong.jpg" alt="三重公共服務園區" loading="lazy">
 <span class="wk-tags"><span class="wk-tag wk-tag--fill">2022.10</span><span class="wk-tag">新北</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">三重公共服務園區</span><span class="wk-services">CFD、熱舒適、實際量測</span></span>
 </a>
-<a class="wk-card" href="#page-case-taichung">
+<a class="wk-card wk-card--wide" href="#page-case-taichung">
 <img src="assets/works-card-taichung.jpg" alt="台中大車站計畫" loading="lazy">
 <span class="wk-tags"><span class="wk-tag wk-tag--fill">2021</span><span class="wk-tag">台中</span><span class="wk-tag">團隊參與</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">台中大車站計畫</span><span class="wk-services">通風換氣效能分析、行車污染物模擬</span></span>
 </a>
-<a class="wk-card wk-card--empty" href="#page-case-shalun">
+<a class="wk-card wk-card--wide wk-card--empty" href="#page-case-shalun">
 <span class="wk-ph">圖片待補</span>
 <span class="wk-tags"><span class="wk-tag wk-tag--fill">2023</span><span class="wk-tag">台南</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">沙崙智慧綠能循環住宅</span><span class="wk-services">低蘊含碳建築認證 1+ 級</span></span>
 </a>
-<a class="wk-card wk-card--empty" href="#page-case-yunlin">
+<a class="wk-card wk-card--wide wk-card--empty" href="#page-case-yunlin">
 <span class="wk-ph">圖片待補</span>
 <span class="wk-tags"><span class="wk-tag wk-tag--fill">2024</span><span class="wk-tag">雲林</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">雲林環保局大樓</span><span class="wk-services">綠建築標章 鑽石級（進行中）</span></span>
+</a>
+<a class="wk-card wk-card--wide wk-card--empty" href="#page-case-tcbank">
+<span class="wk-ph">圖片待補</span>
+<span class="wk-tags"></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">台中商銀</span></span>
+</a>
+<a class="wk-card wk-card--wide wk-card--empty" href="#page-case-tbd">
+<span class="wk-ph">圖片待補</span>
+<span class="wk-tags"></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">待定方案</span></span>
 </a>
 </div>
 <a href="#page-works" style="align-self: center; font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50; padding: 11px 23px; border: 1px solid #224c50; border-radius: 2px">查看完整實績 →</a>
@@ -1633,7 +1644,7 @@ body{overflow-x:hidden}
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
 <nav class="cs-pager" aria-label="案例切換">
-<a href="#page-case-yunlin" class="cs-pager-prev"><span>← 上一個案例</span>雲林環保局大樓</a>
+<a href="#page-case-tbd" class="cs-pager-prev"><span>← 上一個案例</span>待定方案</a>
 <a href="#page-works" class="cs-pager-all">所有實績</a>
 <a href="#page-case-qure" class="cs-pager-next"><span>下一個案例 →</span>組合式檢疫醫院 QurE</a>
 </nav>
@@ -2359,6 +2370,186 @@ body{overflow-x:hidden}
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
 <nav class="cs-pager" aria-label="案例切換">
 <a href="#page-case-shalun" class="cs-pager-prev"><span>← 上一個案例</span>沙崙智慧綠能循環住宅</a>
+<a href="#page-works" class="cs-pager-all">所有實績</a>
+<a href="#page-case-tcbank" class="cs-pager-next"><span>下一個案例 →</span>台中商銀</a>
+</nav>
+</section>
+
+<section id="cta" style="min-height: 350px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">與我們聊聊您的專案</h2>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f">從基地評估到標章認證，我們在設計各階段提供模擬與分析支援。</p>
+<div style="display: flex; gap: 16px; margin-top: 24px">
+<a href="#page-contact" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 12px 24px; border-radius: 2px">預約諮詢</a>
+<a href="#page-works" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50; padding: 11px 23px; border: 1px solid #76898b; border-radius: 2px">查看顧問實績</a>
+</div>
+</div>
+</section>
+
+<!-- 頁尾 -->
+<footer class="on-night" style="height: 360px; box-sizing: border-box; padding: 64px 120px 32px; background: #1b4347; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 34px; font-weight: 300; letter-spacing: 0.3em; color: #f2f7f8">昊辰永續設計</p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #b7b7b7">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</p>
+</div>
+<div style="grid-column: span 3; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7">
+<p style="color: #f2f7f8; font-weight: 500">昊辰永續設計顧問有限公司</p>
+<p>台北市萬華區西寧南路105號9樓之5</p>
+<p>TEL：<a href="tel:0222920890" style="color: #b7b7b7">02-22920890</a></p>
+<p>MAIL：<a href="mailto:haochensd@gmail.com" style="color: #b7b7b7">haochensd@gmail.com</a></p>
+</div>
+<nav aria-label="頁尾選單" style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px">
+<a href="#page-about" style="color: #b7b7b7">關於我們</a>
+<a href="#page-simulation" style="color: #b7b7b7">建築環境模擬</a>
+<a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
+<a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
+<a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
+<a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
+</nav>
+<div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
+</div>
+<div style="padding-top: 20px; border-top: 1px solid rgba(183, 183, 183, 0.3); font-size: 12px; line-height: 18px; color: #b7b7b7">© 2026 昊辰永續設計顧問有限公司</div>
+</footer>
+
+</div>
+</div>
+<div class="page" id="page-case-tcbank" data-page="case-tcbank" hidden>
+<div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
+<!-- 導覽列 -->
+<header class="site-header" style="height: 56px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between">
+<a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal-header.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 33px; width: 142px; display: block"></a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
+</nav>
+</header>
+
+<!-- 案例頁（2026-11-30 新增）：台中商銀。頁首沿用版型 A 置中標題 -->
+<section style="box-sizing: border-box; padding: 40px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 36px; border-bottom: 1px solid #d5dfe0">
+<h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 44px; line-height: 56px; font-weight: 300; letter-spacing: 0.06em; color: #122729; text-wrap: balance">台中商銀</h1>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 4px 0; background: #224c50"></span>
+</div>
+</section>
+
+<section style="box-sizing: border-box; padding: 64px 120px 96px; background: #ffffff">
+<div class="cs-intro">
+<figure class="cs-hero"><div class="v3-ph" style="aspect-ratio: 3 / 2">待補圖片｜案例照片或模擬圖</div></figure>
+<div class="cs-side">
+<dl class="cs-info"><dt>時間</dt><dd><span class="cs-pending">待補</span></dd><dt>地點</dt><dd><span class="cs-pending">待補</span></dd><dt>委託單位</dt><dd><span class="cs-pending">待補</span></dd><dt>服務項目</dt><dd><span class="cs-pending">待補</span></dd></dl>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
+<div class="v3-ph" style="min-height: 120px">待補｜案例說明與成果數據</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 40px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">分析成果</h2>
+<div class="cs-gallery"><div class="v3-ph cs-fig cs-fig--wide" style="aspect-ratio: 3 / 1">待補圖片｜分析成果圖</div></div>
+</section>
+
+<section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
+<nav class="cs-pager" aria-label="案例切換">
+<a href="#page-case-yunlin" class="cs-pager-prev"><span>← 上一個案例</span>雲林環保局大樓</a>
+<a href="#page-works" class="cs-pager-all">所有實績</a>
+<a href="#page-case-tbd" class="cs-pager-next"><span>下一個案例 →</span>待定方案</a>
+</nav>
+</section>
+
+<section id="cta" style="min-height: 350px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">與我們聊聊您的專案</h2>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f">從基地評估到標章認證，我們在設計各階段提供模擬與分析支援。</p>
+<div style="display: flex; gap: 16px; margin-top: 24px">
+<a href="#page-contact" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #ffffff; background: #224c50; padding: 12px 24px; border-radius: 2px">預約諮詢</a>
+<a href="#page-works" style="font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50; padding: 11px 23px; border: 1px solid #76898b; border-radius: 2px">查看顧問實績</a>
+</div>
+</div>
+</section>
+
+<!-- 頁尾 -->
+<footer class="on-night" style="height: 360px; box-sizing: border-box; padding: 64px 120px 32px; background: #1b4347; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 34px; font-weight: 300; letter-spacing: 0.3em; color: #f2f7f8">昊辰永續設計</p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; color: #b7b7b7">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</p>
+</div>
+<div style="grid-column: span 3; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7">
+<p style="color: #f2f7f8; font-weight: 500">昊辰永續設計顧問有限公司</p>
+<p>台北市萬華區西寧南路105號9樓之5</p>
+<p>TEL：<a href="tel:0222920890" style="color: #b7b7b7">02-22920890</a></p>
+<p>MAIL：<a href="mailto:haochensd@gmail.com" style="color: #b7b7b7">haochensd@gmail.com</a></p>
+</div>
+<nav aria-label="頁尾選單" style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px">
+<a href="#page-about" style="color: #b7b7b7">關於我們</a>
+<a href="#page-simulation" style="color: #b7b7b7">建築環境模擬</a>
+<a href="#page-carbon" style="color: #b7b7b7">碳足跡與節能減碳</a>
+<a href="#page-certification" style="color: #b7b7b7">永續標章與建築認證</a>
+<a href="#page-works" style="color: #b7b7b7">顧問實績</a>
+<a href="#page-qa" style="color: #b7b7b7">問題Q&amp;A</a>
+<a href="#page-contact" style="color: #b7b7b7">聯絡我們</a>
+</nav>
+<div style="grid-column: span 3; align-self: start; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
+</div>
+<div style="padding-top: 20px; border-top: 1px solid rgba(183, 183, 183, 0.3); font-size: 12px; line-height: 18px; color: #b7b7b7">© 2026 昊辰永續設計顧問有限公司</div>
+</footer>
+
+</div>
+</div>
+<div class="page" id="page-case-tbd" data-page="case-tbd" hidden>
+<div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
+<!-- 導覽列 -->
+<header class="site-header" style="height: 56px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between">
+<a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal-header.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 33px; width: 142px; display: block"></a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
+</nav>
+</header>
+
+<!-- 案例頁（2026-11-30 新增）：待定方案。頁首沿用版型 A 置中標題 -->
+<section style="box-sizing: border-box; padding: 40px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 36px; border-bottom: 1px solid #d5dfe0">
+<h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 44px; line-height: 56px; font-weight: 300; letter-spacing: 0.06em; color: #122729; text-wrap: balance">待定方案</h1>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 4px 0; background: #224c50"></span>
+</div>
+</section>
+
+<section style="box-sizing: border-box; padding: 64px 120px 96px; background: #ffffff">
+<div class="cs-intro">
+<figure class="cs-hero"><div class="v3-ph" style="aspect-ratio: 3 / 2">待補圖片｜案例照片或模擬圖</div></figure>
+<div class="cs-side">
+<dl class="cs-info"><dt>時間</dt><dd><span class="cs-pending">待補</span></dd><dt>地點</dt><dd><span class="cs-pending">待補</span></dd><dt>委託單位</dt><dd><span class="cs-pending">待補</span></dd><dt>服務項目</dt><dd><span class="cs-pending">待補</span></dd></dl>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
+<div class="v3-ph" style="min-height: 120px">待補｜案例說明與成果數據</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 40px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">分析成果</h2>
+<div class="cs-gallery"><div class="v3-ph cs-fig cs-fig--wide" style="aspect-ratio: 3 / 1">待補圖片｜分析成果圖</div></div>
+</section>
+
+<section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
+<nav class="cs-pager" aria-label="案例切換">
+<a href="#page-case-tcbank" class="cs-pager-prev"><span>← 上一個案例</span>台中商銀</a>
 <a href="#page-works" class="cs-pager-all">所有實績</a>
 <a href="#page-case-railway" class="cs-pager-next"><span>下一個案例 →</span>鐵路地下化園道設計</a>
 </nav>
