@@ -93,24 +93,28 @@ body{overflow-x:hidden}
 .hero-line--2{animation-delay:2.2s}
 @keyframes hero-line-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* 首頁「建築環境分析」音光熱氣：整欄是一個連結（點大字、小字、說明都會進案例頁）。
-   大字＋右側小字一直顯示、整組置中；滑過（或鍵盤聚焦）時，底線與下方的說明文字、說明圖、「實際案例 →」一起出現 */
+   大字＋右側小字、下方說明圖一直顯示；滑過（或鍵盤聚焦）時，大字與說明圖微微放大（同顧問實績卡片），
+   底線與說明文字、「實際案例 →」一起出現 */
 .factor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 a.factor{display:flex;flex-direction:column;color:inherit;outline-offset:6px}
 a.factor:hover{color:inherit}
 .factor-head{display:flex;justify-content:center;padding-bottom:16px;border-bottom:1px solid transparent;transition:border-color .3s ease}
 .factor-group{display:inline-grid;grid-template-columns:auto auto;align-items:end}
-.factor-char{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:72px;line-height:88px;font-weight:300;color:#009999}
+.factor-char{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:72px;line-height:88px;font-weight:300;color:#009999;transform-origin:center bottom;transition:transform .6s ease}
 .factor-labels-inner{padding:0 0 10px 24px;display:flex;flex-direction:column;gap:2px}
 .factor-title{font-size:18px;line-height:28px;font-weight:500;letter-spacing:0.04em;color:#122729;white-space:nowrap}
 .factor-sub{font-size:14px;line-height:22px;color:#4a5d5f;white-space:nowrap}
 .factor-desc{margin-top:16px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease}
 .factor-desc p{font-size:14px;line-height:22px;color:#4a5d5f;text-wrap:pretty}
-.factor-figure img{display:block;width:100%;height:auto}
+.factor-figure{margin-top:16px;overflow:hidden}
+.factor-figure img{display:block;width:100%;height:auto;transition:transform .6s ease}
+.factor:hover .factor-char,.factor:focus-visible .factor-char{transform:scale(1.08)}
+.factor:hover .factor-figure img,.factor:focus-visible .factor-figure img{transform:scale(1.04)}
 .factor-more{align-self:flex-end;font-size:13px;line-height:20px;font-weight:500;letter-spacing:0.04em;color:#224c50;border-bottom:1px solid #73a0a5}
 .factor:hover .factor-desc,.factor:focus-visible .factor-desc{opacity:1;transform:none}
 .factor:hover .factor-head,.factor:focus-visible .factor-head{border-bottom-color:#224c50}
 .factor:hover .factor-more{border-bottom-color:#224c50}
-@media (prefers-reduced-motion: reduce){.hero-line{opacity:1;animation:none}.factor-desc,.factor-head{transition:none !important}}
+@media (prefers-reduced-motion: reduce){.hero-line{opacity:1;animation:none}.factor-desc,.factor-head,.factor-char,.factor-figure img{transition:none !important}}
 </style>
 <style>
 /* 首頁「顧問實績」拼貼卡片（2026-11-30）：上排左邊大卡＋右邊 2×2 小卡，下排 3 張寬卡。
@@ -207,28 +211,32 @@ a.factor:hover{color:inherit}
 <p class="factor-char">音</p>
 <div class="factor-labels"><div class="factor-labels-inner"><p class="factor-title">建築聲學</p><p class="factor-sub">噪音、迴音</p></div></div>
 </div></div>
-<div class="factor-desc"><p>評估環境噪音與室內迴響，透過配置、隔音與吸音設計，營造安靜清晰的聲環境。</p><div class="factor-figure"><img src="assets/factor-sound.jpg" alt="音｜室內聲環境模擬結果" width="600" height="327" loading="lazy"></div><span class="factor-more">實際案例 →</span></div>
+<div class="factor-figure"><img src="assets/factor-sound.jpg" alt="音｜室內聲環境模擬結果" width="600" height="327" loading="lazy"></div>
+<div class="factor-desc"><p>評估環境噪音與室內迴響，透過配置、隔音與吸音設計，營造安靜清晰的聲環境。</p><span class="factor-more">實際案例 →</span></div>
 </a>
 <a class="factor" href="#page-case-light">
 <div class="factor-head"><div class="factor-group">
 <p class="factor-char">光</p>
 <div class="factor-labels"><div class="factor-labels-inner"><p class="factor-title">自然採光</p><p class="factor-sub">採光、眩光</p></div></div>
 </div></div>
-<div class="factor-desc"><p>模擬自然採光與眩光，調整開窗與遮陽，讓室內明亮舒適，同時減少照明用電。</p><div class="factor-figure"><img src="assets/factor-light.jpg" alt="光｜兩種情境的魚眼眩光模擬（亮度 cd/m²、DGP）" width="600" height="327" loading="lazy"></div><span class="factor-more">實際案例 →</span></div>
+<div class="factor-figure"><img src="assets/factor-light.jpg" alt="光｜兩種情境的魚眼眩光模擬（亮度 cd/m²、DGP）" width="600" height="327" loading="lazy"></div>
+<div class="factor-desc"><p>模擬自然採光與眩光，調整開窗與遮陽，讓室內明亮舒適，同時減少照明用電。</p><span class="factor-more">實際案例 →</span></div>
 </a>
 <a class="factor" href="#page-case-heat">
 <div class="factor-head"><div class="factor-group">
 <p class="factor-char">熱</p>
 <div class="factor-labels"><div class="factor-labels-inner"><p class="factor-title">熱負荷控制</p><p class="factor-sub">人體熱舒適</p></div></div>
 </div></div>
-<div class="factor-desc"><p>計算日射得熱與熱負荷，評估人體熱舒適，降低過熱風險與空調耗能。</p><div class="factor-figure"><img src="assets/factor-heat.jpg" alt="熱｜都市尺度生理等效溫度（PET）分布模擬" width="600" height="327" loading="lazy"></div><span class="factor-more">實際案例 →</span></div>
+<div class="factor-figure"><img src="assets/factor-heat.jpg" alt="熱｜都市尺度生理等效溫度（PET）分布模擬" width="600" height="327" loading="lazy"></div>
+<div class="factor-desc"><p>計算日射得熱與熱負荷，評估人體熱舒適，降低過熱風險與空調耗能。</p><span class="factor-more">實際案例 →</span></div>
 </a>
 <a class="factor" href="#page-case-air">
 <div class="factor-head"><div class="factor-group">
 <p class="factor-char">氣</p>
 <div class="factor-labels"><div class="factor-labels-inner"><p class="factor-title">通風換氣</p><p class="factor-sub">空氣品質</p></div></div>
 </div></div>
-<div class="factor-desc"><p>以 CFD 模擬氣流與換氣效率，改善自然通風、排除污染，提升室內空氣品質。</p><div class="factor-figure"><img src="assets/factor-air.jpg" alt="氣｜建築剖面的氣流線模擬" width="600" height="327" loading="lazy"></div><span class="factor-more">實際案例 →</span></div>
+<div class="factor-figure"><img src="assets/factor-air.jpg" alt="氣｜建築剖面的氣流線模擬" width="600" height="327" loading="lazy"></div>
+<div class="factor-desc"><p>以 CFD 模擬氣流與換氣效率，改善自然通風、排除污染，提升室內空氣品質。</p><span class="factor-more">實際案例 →</span></div>
 </a>
 </div>
 </section>
