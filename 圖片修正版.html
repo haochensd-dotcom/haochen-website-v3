@@ -112,6 +112,34 @@ a.factor:hover{color:inherit}
 .factor:hover .factor-more{border-bottom-color:#224c50}
 @media (prefers-reduced-motion: reduce){.hero-line{opacity:1;animation:none}.factor-desc,.factor-head{transition:none !important}}
 </style>
+<style>
+/* 首頁「顧問實績」拼貼卡片（2026-11-30）：上排左邊大卡＋右邊 2×2 小卡，下排 3 張寬卡。
+   照片鋪滿卡片，下方疊一層由深到透明的漸層讓白字看得清楚；滑過時照片微微放大 */
+.wk-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:272px;gap:16px}
+.wk-card{grid-column:span 3;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-radius:6px;background:#1b4347;color:#ffffff}
+.wk-card--big{grid-column:span 6;grid-row:span 2}
+.wk-card--wide{grid-column:span 4;grid-row:span 1}
+.wk-card:hover{color:#ffffff}
+.wk-card img{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.wk-card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(18,39,41,.9) 0%,rgba(18,39,41,.62) 38%,rgba(18,39,41,0) 70%),linear-gradient(to bottom,rgba(18,39,41,.45) 0%,rgba(18,39,41,0) 30%)}
+.wk-card:hover img,.wk-card:focus-visible img{transform:scale(1.04)}
+.wk-tags{position:absolute;z-index:2;left:20px;top:20px;display:flex;gap:8px}
+.wk-tag{font-size:12px;line-height:18px;font-weight:500;letter-spacing:0.06em;padding:3px 11px;border:1px solid rgba(255,255,255,.8);border-radius:9999px;color:#ffffff;background:rgba(18,39,41,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.wk-tag--fill{background:#f2f7f8;border-color:#f2f7f8;color:#224c50}
+.wk-arrow{position:absolute;z-index:2;right:20px;top:20px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.8);border-radius:9999px;background:rgba(18,39,41,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .3s ease,color .3s ease}
+.wk-card:hover .wk-arrow{background:#ffffff;color:#224c50}
+.wk-text{position:relative;z-index:2;margin:0 20px 20px;display:flex;flex-direction:column}
+.wk-name{font-size:18px;line-height:26px;font-weight:600;letter-spacing:0.02em;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.4);text-wrap:balance}
+.wk-services{margin-top:10px;font-size:13px;line-height:20px;color:rgba(255,255,255,.85)}
+.wk-card--big .wk-tags,.wk-card--big .wk-arrow{top:28px}
+.wk-card--big .wk-tags{left:28px}.wk-card--big .wk-arrow{right:28px}
+.wk-card--big .wk-text{margin:0 28px 28px}
+.wk-card--big .wk-name{font-size:30px;line-height:42px;padding-bottom:14px}
+.wk-card--big .wk-services{margin-top:14px;font-size:15px;line-height:24px}
+/* 數據大字跑動時，數字框寬度固定，後面的單位（%、°C、倍）不會跟著晃 */
+.count-up{display:inline-block}
+@media (prefers-reduced-motion: reduce){.wk-card img,.wk-arrow{transition:none}}
+</style>
 </head>
 <body>
 <div id="site">
@@ -169,7 +197,7 @@ a.factor:hover{color:inherit}
 <section id="analysis" style="min-height: 560px; box-sizing: border-box; padding: 80px 120px 96px; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
 <header style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">建築環境分析</h2>
-<p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">從音、光、熱、氣四個面向，檢視並改善建築的環境品質。</p>
+<p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">從音、光、熱、氣四個面向進行檢視，改善建築的環境品質。</p>
 </header>
 <div class="factor-grid">
 <a class="factor" href="#page-case-sound">
@@ -207,7 +235,7 @@ a.factor:hover{color:inherit}
 <section id="services" style="box-sizing: border-box; padding: 96px 120px 0; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
 <header style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">服務項目</h2>
-<p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">從建築到都市尺度，以模擬數據支撐每一個設計決策。</p>
+<p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">我們提供從設計前期的環境模擬輔助設計決策、碳足跡全生命週期評估，到確立方案後協助取得相關標章認證的全流程服務。</p>
 </header>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
 <a href="#page-simulation" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px; overflow: hidden; color: #122729">
@@ -242,28 +270,28 @@ a.factor:hover{color:inherit}
 <div style="display: flex; justify-content: space-between; align-items: flex-end; column-gap: 32px">
 <header style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">以數據呈現設計效益</h2>
-<p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">以下數據摘自我們過往的模擬分析與現場量測成果。</p>
+<p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">以下數據摘自我們過往案件的真實效益。</p>
 </header>
 <div style="display: flex; column-gap: 40px; flex: none"><p style="width: 17.4em; text-wrap: wrap; font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 32px; font-weight: 400; letter-spacing: 0.02em; color: #122729">可視化隱藏的微氣候參數，以『量化模擬數據』為永續建築認證注入動態視角</p><p style="width: 17.4em; text-wrap: wrap; font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 32px; font-weight: 400; letter-spacing: 0.02em; color: #122729">提供因地制宜的優化策略，於各尺度實現『舒適健康』與『節能減碳』的平衡</p></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 32px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50">−28.8<span style="margin-left: 4px; font-size: 24px">%</span></p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50">−<span class="count-up" data-value="28.8">28.8</span><span style="margin-left: 4px; font-size: 24px">%</span></p>
 <p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">外殼耗能</p>
 <p style="font-size: 14px; line-height: 22px; color: #4a5d5f">增加各層樓隔柵，單位面積耗能由基準案 306 降至 218 kWh/m²</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 32px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50">+50<span style="margin-left: 4px; font-size: 24px">%</span></p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50">+<span class="count-up" data-value="50">50</span><span style="margin-left: 4px; font-size: 24px">%</span></p>
 <p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">廣場風速</p>
 <p style="font-size: 14px; line-height: 22px; color: #4a5d5f">移除矮牆、順平花台，風速由 0.81 提升至 1.19 m/s（約 50%）</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 32px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50">−8.4<span style="margin-left: 4px; font-size: 24px">°C</span></p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50">−<span class="count-up" data-value="8.4">8.4</span><span style="margin-left: 4px; font-size: 24px">°C</span></p>
 <p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">體感溫度</p>
 <p style="font-size: 14px; line-height: 22px; color: #4a5d5f">增加遮蔭、提升風速、優化鋪面，<br><span style="white-space: nowrap">體感溫度 44.0°C → 35.6°C</span></p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 32px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50">3<span style="margin-left: 4px; font-size: 24px">倍</span></p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50"><span class="count-up" data-value="3">3</span><span style="margin-left: 4px; font-size: 24px">倍</span></p>
 <p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">室內通風量</p>
 <p style="font-size: 14px; line-height: 22px; color: #4a5d5f">優化開窗配置與立面設計，<br>提升室內通風、預防污染物倒灌</p>
 </div>
@@ -271,146 +299,51 @@ a.factor:hover{color:inherit}
 </section>
 
 <!-- 顧問實績 -->
-<section id="works" style="min-height: 1070px; box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 56px">
+<section id="works" style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 56px">
 <header style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">顧問實績</h2>
 </header>
-<div style="display: flex; flex-direction: column">
-<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: 310px; padding-left: 98px">
-
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center">
-<div style="width: 144px; height: 144px; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 1px #94b7bb; background: #f2f7f8"><img src="assets/project-01.jpg" alt="上海商業儲蓄銀行" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block"></div>
-<div style="position: relative; width: 1px; height: 32px; margin: 8px 0; background: #73a0a5"><span style="position: absolute; left: -3px; bottom: -3px; width: 7px; height: 7px; border-radius: 9999px; background: #73a0a5"></span></div>
-<figcaption style="max-width: 172px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.08em; color: #41787d">2019.02　台北</span>
-<span style="font-size: 15px; line-height: 22px; font-weight: 500; color: #122729">上海商業儲蓄銀行</span>
-<span style="font-size: 13px; line-height: 20px; color: #4a5d5f">熱輻射、陰影、採光分析、CFD、耗能模擬</span>
-</figcaption>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center">
-<div style="width: 144px; height: 144px; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 1px #94b7bb; background: #f2f7f8"><img src="assets/project-02.jpg" alt="富邦大南港開發案" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block"></div>
-<div style="position: relative; width: 1px; height: 32px; margin: 8px 0; background: #73a0a5"><span style="position: absolute; left: -3px; bottom: -3px; width: 7px; height: 7px; border-radius: 9999px; background: #73a0a5"></span></div>
-<figcaption style="max-width: 172px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.08em; color: #41787d">2021.06　台北</span>
-<span style="font-size: 15px; line-height: 22px; font-weight: 500; color: #122729">富邦大南港開發案</span>
-<span style="font-size: 13px; line-height: 20px; color: #4a5d5f">CFD、光環境、舒適性、汙染物控制、碳排放</span>
-</figcaption>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center">
-<div style="width: 144px; height: 144px; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 1px #94b7bb; background: #f2f7f8"><img src="assets/project-03.jpg" alt="三重公共服務園區暨周邊景觀整備計畫" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block"></div>
-<div style="position: relative; width: 1px; height: 32px; margin: 8px 0; background: #73a0a5"><span style="position: absolute; left: -3px; bottom: -3px; width: 7px; height: 7px; border-radius: 9999px; background: #73a0a5"></span></div>
-<figcaption style="max-width: 172px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.08em; color: #41787d">2022.10　新北</span>
-<span style="font-size: 15px; line-height: 22px; font-weight: 500; color: #122729">三重公共服務園區暨周邊景觀整備計畫</span>
-<span style="font-size: 13px; line-height: 20px; color: #4a5d5f">CFD、熱舒適、實際量測</span>
-</figcaption>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center">
-<div style="width: 144px; height: 144px; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 1px #94b7bb; background: #f2f7f8"><img src="assets/project-04.jpg" alt="成功大學旺宏館" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block"></div>
-<div style="position: relative; width: 1px; height: 32px; margin: 8px 0; background: #73a0a5"><span style="position: absolute; left: -3px; bottom: -3px; width: 7px; height: 7px; border-radius: 9999px; background: #73a0a5"></span></div>
-<figcaption style="max-width: 172px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.08em; color: #41787d">2023.05　台南</span>
-<span style="font-size: 15px; line-height: 22px; font-weight: 500; color: #122729">成功大學旺宏館</span>
-<span style="font-size: 13px; line-height: 20px; color: #4a5d5f">綠建築標章 黃金級</span>
-</figcaption>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center">
-<div style="width: 144px; height: 144px; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 1px #94b7bb; background: #f2f7f8"><img src="assets/project-05.jpg" alt="和順安居社會住宅" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block"></div>
-<div style="position: relative; width: 1px; height: 32px; margin: 8px 0; background: #73a0a5"><span style="position: absolute; left: -3px; bottom: -3px; width: 7px; height: 7px; border-radius: 9999px; background: #73a0a5"></span></div>
-<figcaption style="max-width: 172px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.08em; color: #41787d">2024.11　台南</span>
-<span style="font-size: 15px; line-height: 22px; font-weight: 500; color: #122729">和順安居社會住宅</span>
-<span style="font-size: 13px; line-height: 20px; color: #4a5d5f">低蘊含碳建築認證 1+ 級</span>
-</figcaption>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center">
-<div style="width: 144px; height: 144px; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 1px #94b7bb; background: #f2f7f8"><img src="assets/project-06.jpg" alt="鐵路地下化園道設計" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block"></div>
-<div style="position: relative; width: 1px; height: 32px; margin: 8px 0; background: #73a0a5"><span style="position: absolute; left: -3px; bottom: -3px; width: 7px; height: 7px; border-radius: 9999px; background: #73a0a5"></span></div>
-<figcaption style="max-width: 172px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.08em; color: #41787d">2025.02　台南</span>
-<span style="font-size: 15px; line-height: 22px; font-weight: 500; color: #122729">鐵路地下化園道設計</span>
-<span style="font-size: 13px; line-height: 20px; color: #4a5d5f">環境模擬、都市風廊、CFD、熱舒適</span>
-</figcaption>
-</figure>
-
-</div>
-<div style="position: relative; height: 56px">
-<svg width="1200" height="56" viewBox="0 0 1200 56" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
-<line x1="0" y1="28" x2="416" y2="28" stroke="#73a0a5" stroke-width="1.5" stroke-dasharray="8 8"></line>
-<line x1="416" y1="28" x2="1192" y2="28" stroke="#73a0a5" stroke-width="1.5"></line>
-<path d="M1184 22l8 6-8 6" fill="none" stroke="#73a0a5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-<span style="position: absolute; left: 150px; top: 17px; padding: 0 12px; background: #ffffff; font-size: 13px; line-height: 22px; letter-spacing: 0.08em; color: #5f7274">SBED Lab, NCKU</span>
-<span style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; position: absolute; left: 600px; top: 17px; padding: 0 12px; background: #ffffff; font-size: 12px; line-height: 22px; font-weight: 500; letter-spacing: 0.24em; color: #41787d">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</span>
-</div>
-<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: 310px; padding-right: 98px; align-items: end">
-
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center">
-<figcaption style="max-width: 172px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.08em; color: #41787d">2015.01　台中</span>
-<span style="font-size: 15px; line-height: 22px; font-weight: 500; color: #122729">東海路思義教堂</span>
-<span style="font-size: 13px; line-height: 20px; color: #4a5d5f">CFD、熱環境改善</span>
-</figcaption>
-<div style="position: relative; width: 1px; height: 32px; margin: 8px 0; background: #73a0a5"><span style="position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 9999px; background: #73a0a5"></span></div>
-<div style="width: 144px; height: 144px; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 1px #94b7bb; background: #f2f7f8"><img src="assets/project-07.jpg" alt="東海路思義教堂" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block"></div>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center">
-<figcaption style="max-width: 172px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.08em; color: #41787d">2020.04　台南</span>
-<span style="font-size: 15px; line-height: 22px; font-weight: 500; color: #122729">組合式檢疫醫院 QurE</span>
-<span style="font-size: 13px; line-height: 20px; color: #4a5d5f">污染物模擬、感染控制</span>
-</figcaption>
-<div style="position: relative; width: 1px; height: 32px; margin: 8px 0; background: #73a0a5"><span style="position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 9999px; background: #73a0a5"></span></div>
-<div style="width: 144px; height: 144px; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 1px #94b7bb; background: #f2f7f8"><img src="assets/project-08.jpg" alt="組合式檢疫醫院 QurE" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block"></div>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center">
-<figcaption style="max-width: 172px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.08em; color: #41787d">2022.09　宜蘭</span>
-<span style="font-size: 15px; line-height: 22px; font-weight: 500; color: #122729">羅東鎮公所</span>
-<span style="font-size: 13px; line-height: 20px; color: #4a5d5f">環境模擬、低碳建築認證</span>
-</figcaption>
-<div style="position: relative; width: 1px; height: 32px; margin: 8px 0; background: #73a0a5"><span style="position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 9999px; background: #73a0a5"></span></div>
-<div style="width: 144px; height: 144px; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 1px #94b7bb; background: #f2f7f8"><img src="assets/project-09.jpg" alt="羅東鎮公所" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block"></div>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center">
-<figcaption style="max-width: 172px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.08em; color: #41787d">2023.04　台北</span>
-<span style="font-size: 15px; line-height: 22px; font-weight: 500; color: #122729">中華電信濱江 IDC</span>
-<span style="font-size: 13px; line-height: 20px; color: #4a5d5f">環境模擬、排熱分析</span>
-</figcaption>
-<div style="position: relative; width: 1px; height: 32px; margin: 8px 0; background: #73a0a5"><span style="position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 9999px; background: #73a0a5"></span></div>
-<div style="width: 144px; height: 144px; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 1px #94b7bb; background: #f2f7f8"><img src="assets/project-10.jpg" alt="中華電信濱江 IDC" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block"></div>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center">
-<figcaption style="max-width: 172px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.08em; color: #41787d">2024.03　高雄</span>
-<span style="font-size: 15px; line-height: 22px; font-weight: 500; color: #122729">佛光山人間天堂長期照護宿舍</span>
-<span style="font-size: 13px; line-height: 20px; color: #4a5d5f">永續設計、環境分析</span>
-</figcaption>
-<div style="position: relative; width: 1px; height: 32px; margin: 8px 0; background: #73a0a5"><span style="position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 9999px; background: #73a0a5"></span></div>
-<div style="width: 144px; height: 144px; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 1px #94b7bb; background: #f2f7f8"><img src="assets/project-11.jpg" alt="佛光山人間天堂長期照護宿舍" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block"></div>
-</figure>
-
-<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center">
-<figcaption style="max-width: 172px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.08em; color: #41787d">2024.11　宜蘭</span>
-<span style="font-size: 15px; line-height: 22px; font-weight: 500; color: #122729">張公圍綠色旅遊驛站</span>
-<span style="font-size: 13px; line-height: 20px; color: #4a5d5f">低蘊含碳建築認證 1+ 級</span>
-</figcaption>
-<div style="position: relative; width: 1px; height: 32px; margin: 8px 0; background: #73a0a5"><span style="position: absolute; left: -3px; top: -3px; width: 7px; height: 7px; border-radius: 9999px; background: #73a0a5"></span></div>
-<div style="width: 144px; height: 144px; border-radius: 9999px; overflow: hidden; box-shadow: 0 0 0 1px #94b7bb; background: #f2f7f8"><img src="assets/project-12.jpg" alt="張公圍綠色旅遊驛站" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block"></div>
-</figure>
-
-</div>
+<div class="wk-grid">
+<a class="wk-card wk-card--big" href="#page-works">
+<img src="assets/works-card-railway.jpg" alt="鐵路地下化園道設計" loading="lazy">
+<span class="wk-tags"><span class="wk-tag wk-tag--fill">2025.02</span><span class="wk-tag">台南</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">鐵路地下化園道設計</span><span class="wk-services">環境模擬、都市風廊、CFD、熱舒適</span></span>
+</a>
+<a class="wk-card" href="#page-works">
+<img src="assets/works-card-zhanggongwei.jpg" alt="張公圍綠色旅遊驛站" loading="lazy">
+<span class="wk-tags"><span class="wk-tag wk-tag--fill">2024.11</span><span class="wk-tag">宜蘭</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">張公圍綠色旅遊驛站</span><span class="wk-services">低蘊含碳建築認證 1+ 級</span></span>
+</a>
+<a class="wk-card" href="#page-works">
+<img src="assets/works-card-macronix.jpg" alt="成功大學旺宏館" loading="lazy">
+<span class="wk-tags"><span class="wk-tag wk-tag--fill">2023.05</span><span class="wk-tag">台南</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">成功大學旺宏館</span><span class="wk-services">綠建築標章 黃金級</span></span>
+</a>
+<a class="wk-card" href="#page-works">
+<img src="assets/works-card-sanchong.jpg" alt="三重公共服務園區暨周邊景觀整備計畫" loading="lazy">
+<span class="wk-tags"><span class="wk-tag wk-tag--fill">2022.10</span><span class="wk-tag">新北</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">三重公共服務園區暨周邊景觀整備計畫</span><span class="wk-services">CFD、熱舒適、實際量測</span></span>
+</a>
+<a class="wk-card" href="#page-works">
+<img src="assets/works-card-luodong.jpg" alt="羅東鎮公所" loading="lazy">
+<span class="wk-tags"><span class="wk-tag wk-tag--fill">2022.09</span><span class="wk-tag">宜蘭</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">羅東鎮公所</span><span class="wk-services">環境模擬、低碳建築認證</span></span>
+</a>
+<a class="wk-card wk-card--wide" href="#page-works">
+<img src="assets/works-card-heshun.jpg" alt="和順安居社會住宅" loading="lazy">
+<span class="wk-tags"><span class="wk-tag wk-tag--fill">2024.11</span><span class="wk-tag">台南</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">和順安居社會住宅</span><span class="wk-services">低蘊含碳建築認證 1+ 級</span></span>
+</a>
+<a class="wk-card wk-card--wide" href="#page-works">
+<img src="assets/works-card-foguangshan.jpg" alt="佛光山人間天堂長期照護宿舍" loading="lazy">
+<span class="wk-tags"><span class="wk-tag wk-tag--fill">2024.03</span><span class="wk-tag">高雄</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">佛光山人間天堂長期照護宿舍</span><span class="wk-services">永續設計、環境分析</span></span>
+</a>
+<a class="wk-card wk-card--wide" href="#page-works">
+<img src="assets/works-card-idc.jpg" alt="中華電信濱江 IDC" loading="lazy">
+<span class="wk-tags"><span class="wk-tag wk-tag--fill">2023.04</span><span class="wk-tag">台北</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">中華電信濱江 IDC</span><span class="wk-services">環境模擬、排熱分析</span></span>
+</a>
 </div>
 <a href="#page-works" style="align-self: center; font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0.04em; color: #224c50; padding: 11px 23px; border: 1px solid #224c50; border-radius: 2px">查看完整實績 →</a>
 </section>
@@ -2596,6 +2529,44 @@ a.factor:hover{color:inherit}
   window.addEventListener("resize", update);
   window.addEventListener("hashchange", update);
   update();
+})();
+</script>
+<script>
+// 首頁「以數據呈現設計效益」：數字捲到畫面中時，從 0 跑到實際數值（約 1.6 秒，越接近終點越慢）
+(function () {
+  var numbers = document.querySelectorAll(".count-up[data-value]");
+  if (!numbers.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var DURATION = 1600;
+  function format(value, decimals) { return value.toFixed(decimals); }
+  function run(element) {
+    var target = parseFloat(element.dataset.value);
+    var decimals = (element.dataset.value.split(".")[1] || "").length;
+    var startTime = null;
+    function step(now) {
+      if (startTime === null) startTime = now;
+      var progress = Math.min((now - startTime) / DURATION, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = format(target * eased, decimals);
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      run(entry.target);
+    });
+  }, { threshold: 0.6 });
+  Array.prototype.forEach.call(numbers, function (element) {
+    // 先量好最終數字的寬度並固定，再歸零；跑動時單位就不會左右晃
+    // 字型是等寬字（Geist Mono），寬度＝字數 × 1ch，再加上字距 0.02em
+    var length = element.dataset.value.length;
+    element.style.minWidth = "calc(" + length + "ch + " + (length * 0.02).toFixed(2) + "em)";
+    element.textContent = format(0, (element.dataset.value.split(".")[1] || "").length);
+    observer.observe(element);
+  });
 })();
 </script>
 </body>
