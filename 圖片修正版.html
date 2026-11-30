@@ -402,51 +402,26 @@ a.factor:hover{color:inherit}
 </nav>
 </header>
 
-<!-- 頁首主視覺 -->
-<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
-<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
-<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
-<circle cx="720" cy="2640" r="2200"></circle>
-<circle cx="720" cy="2640" r="2240"></circle>
-<circle cx="720" cy="2640" r="2280"></circle>
-<circle cx="720" cy="2640" r="2320"></circle>
-</g>
-<g>
-<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
-<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-</g>
-</svg>
-<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
-<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　關於我們</p>
+<!-- 頁首主視覺（版型 A 置中標題，2026-11-30 套用）：標題置中、下方短青線、一句說明，底部細線 -->
+<section style="box-sizing: border-box; padding: 72px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-bottom: 64px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">關於昊辰</h1>
-<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">以「永續共生、人本健康」為核心價值，將科學與設計美學深度融合。</p>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 8px 0; background: #224c50"></span>
+<p style="font-size: 18px; line-height: 32px; color: #4a5d5f; max-width: 720px; text-wrap: balance">以「永續共生、人本健康」為核心價值，將科學與設計美學深度融合。</p>
 </div>
 </section>
 
-<!-- 公司簡介（關於我們頁）：左文右圖，圖片高度對齊文字區塊，只裁圖左側空白背景 -->
-<section id="about" style="box-sizing: border-box; padding: 120px 0 120px 120px; background: #ffffff">
-<div style="display: grid; grid-template-columns: 600px minmax(0, 1fr); column-gap: 56px; align-items: stretch">
-<div style="display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">將科學與設計美學深度融合</h2>
+<!-- 公司簡介（關於我們頁，版型 A）：寬幅插圖（左側留白處放標題）＋兩欄文字 -->
+<section id="about" style="box-sizing: border-box; padding: 64px 120px 96px; background: #ffffff; display: flex; flex-direction: column; gap: 56px">
+<div style="position: relative; height: 380px">
+<img src="assets/airflow-sketch.jpg" alt="線稿建築與穿越其間的氣流、日照示意" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; mix-blend-mode: multiply">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">將科學與<br>設計美學深度融合</h2></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 24px">
-<p style="font-size: 18px; line-height: 32px; color: #122729">本公司以「永續共生、人本健康」為核心價值，致力於將科學與設計美學深度融合。我們以環境模擬與效能分析的方式，在不影響設計美學的基礎下，協助建築團隊在設計各階段視覺化並量化無形的環境因子，從而提供明確且可落實的設計優化策略。</p>
-<p style="font-size: 18px; line-height: 32px; color: #4a5d5f">從建築的室內外環境品質提升，到整體都市尺度的永續景觀規劃與行人熱舒適評估，我們皆以嚴謹的科學方法，深入探索並解決設計上的環境挑戰，期盼透過理論與實務的結合，實現真正的永續與舒適。</p>
-</div>
-</div>
-<div style="position: relative; min-height: 0"><img src="assets/airflow-sketch.jpg" alt="線稿建築與穿越其間的氣流、日照示意" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%); mask-image: linear-gradient(to right, transparent 0, #000 18%)"></div>
-</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; align-items: start"><p style="font-size: 18px; line-height: 32px; color: #122729">本公司以「永續共生、人本健康」為核心價值，致力於將科學與設計美學深度融合。我們以環境模擬與效能分析的方式，在不影響設計美學的基礎下，協助建築團隊在設計各階段視覺化並量化無形的環境因子，從而提供明確且可落實的設計優化策略。</p><p style="font-size: 18px; line-height: 32px; color: #4a5d5f">從建築的室內外環境品質提升，到整體都市尺度的永續景觀規劃與行人熱舒適評估，我們皆以嚴謹的科學方法，深入探索並解決設計上的環境挑戰，期盼透過理論與實務的結合，實現真正的永續與舒適。</p></div>
 </section>
 
-<section style="min-height: 531px; box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 48px">
+<section style="box-sizing: border-box; padding: 0 120px 96px; background: #ffffff">
+<div style="padding-top: 96px; border-top: 1px solid #d5dfe0; display: flex; flex-direction: column; gap: 48px">
 <header style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">四大專業領域</h2>
 </header>
@@ -455,6 +430,7 @@ a.factor:hover{color:inherit}
 <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50"><p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 300; letter-spacing: 0.1em; color: #224c50">地球永續</p><p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">節能減碳評估</p><ul style="margin: 16px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>永續建築設計手法</li><li>建築耗能模擬評估</li><li>建築生命週期碳排放</li><li>LEBR 低碳建築評估</li></ul></div>
 <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50"><p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 300; letter-spacing: 0.1em; color: #224c50">技術前瞻</p><p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">永續創新研發</p><ul style="margin: 16px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>永續建築設計</li><li>建築性能模擬</li><li>人工智慧技術應用</li><li>使用者經驗研究</li></ul></div>
 <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50"><p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 300; letter-spacing: 0.1em; color: #224c50">標章規範</p><p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">永續建築認證</p><ul style="margin: 16px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>建築外殼耗能評估</li><li>綠建築認證</li><li>BERS 建築能效標示</li><li>智慧建築認證</li></ul></div>
+</div>
 </div>
 </section>
 
@@ -615,31 +591,12 @@ a.factor:hover{color:inherit}
 </nav>
 </header>
 
-<!-- 頁首主視覺 -->
-<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
-<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
-<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
-<circle cx="720" cy="2640" r="2200"></circle>
-<circle cx="720" cy="2640" r="2240"></circle>
-<circle cx="720" cy="2640" r="2280"></circle>
-<circle cx="720" cy="2640" r="2320"></circle>
-</g>
-<g>
-<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
-<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-</g>
-</svg>
-<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
-<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　服務項目</p>
+<!-- 頁首主視覺（版型 A 置中標題，2026-11-30 套用）：標題置中、下方短青線、一句說明，底部細線 -->
+<section style="box-sizing: border-box; padding: 72px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-bottom: 64px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">建築環境模擬</h1>
-<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">都市風環境、建築微氣候、人體舒適與健康。以模擬與實測，把看不見的風、光、熱轉成設計可用的數據。</p>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 8px 0; background: #224c50"></span>
+<p style="font-size: 18px; line-height: 32px; color: #4a5d5f; max-width: 720px; text-wrap: balance">都市風環境、建築微氣候、人體舒適與健康。以模擬與實測，把看不見的風、光、熱轉成設計可用的數據。</p>
 </div>
 </section>
 
@@ -829,31 +786,12 @@ a.factor:hover{color:inherit}
 </nav>
 </header>
 
-<!-- 頁首主視覺 -->
-<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
-<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
-<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
-<circle cx="720" cy="2640" r="2200"></circle>
-<circle cx="720" cy="2640" r="2240"></circle>
-<circle cx="720" cy="2640" r="2280"></circle>
-<circle cx="720" cy="2640" r="2320"></circle>
-</g>
-<g>
-<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
-<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-</g>
-</svg>
-<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
-<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　服務項目</p>
+<!-- 頁首主視覺（版型 A 置中標題，2026-11-30 套用）：標題置中、下方短青線、一句說明，底部細線 -->
+<section style="box-sizing: border-box; padding: 72px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-bottom: 64px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">碳足跡與節能減碳</h1>
-<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">能源模擬、節能策略優化、低碳循環建材輔導。從建材生產到拆除廢棄，量化建築一生的碳排放。</p>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 8px 0; background: #224c50"></span>
+<p style="font-size: 18px; line-height: 32px; color: #4a5d5f; max-width: 720px; text-wrap: balance">能源模擬、節能策略優化、低碳循環建材輔導。從建材生產到拆除廢棄，量化建築一生的碳排放。</p>
 </div>
 </section>
 
@@ -984,31 +922,12 @@ a.factor:hover{color:inherit}
 </nav>
 </header>
 
-<!-- 頁首主視覺 -->
-<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
-<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
-<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
-<circle cx="720" cy="2640" r="2200"></circle>
-<circle cx="720" cy="2640" r="2240"></circle>
-<circle cx="720" cy="2640" r="2280"></circle>
-<circle cx="720" cy="2640" r="2320"></circle>
-</g>
-<g>
-<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
-<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-</g>
-</svg>
-<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
-<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　服務項目</p>
+<!-- 頁首主視覺（版型 A 置中標題，2026-11-30 套用）：標題置中、下方短青線、一句說明，底部細線 -->
+<section style="box-sizing: border-box; padding: 72px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-bottom: 64px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">永續標章與建築認證</h1>
-<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">綠建築、智慧建築、低蘊含碳、建築能效。協助建築團隊從規範檢討到送審，取得合適的標章等級。</p>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 8px 0; background: #224c50"></span>
+<p style="font-size: 18px; line-height: 32px; color: #4a5d5f; max-width: 720px; text-wrap: balance">綠建築、智慧建築、低蘊含碳、建築能效。協助建築團隊從規範檢討到送審，取得合適的標章等級。</p>
 </div>
 </section>
 
@@ -1121,31 +1040,12 @@ a.factor:hover{color:inherit}
 </nav>
 </header>
 
-<!-- 頁首主視覺 -->
-<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
-<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
-<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
-<circle cx="720" cy="2640" r="2200"></circle>
-<circle cx="720" cy="2640" r="2240"></circle>
-<circle cx="720" cy="2640" r="2280"></circle>
-<circle cx="720" cy="2640" r="2320"></circle>
-</g>
-<g>
-<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
-<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-</g>
-</svg>
-<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
-<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　顧問實績</p>
+<!-- 頁首主視覺（版型 A 置中標題，2026-11-30 套用）：標題置中、下方短青線、一句說明，底部細線 -->
+<section style="box-sizing: border-box; padding: 72px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-bottom: 64px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">顧問實績</h1>
-<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">自 2015 年起，我們在模擬分析、低碳建築與綠建築認證累積的專案經驗。</p>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 8px 0; background: #224c50"></span>
+<p style="font-size: 18px; line-height: 32px; color: #4a5d5f; max-width: 720px; text-wrap: balance">自 2015 年起，我們在模擬分析、低碳建築與綠建築認證累積的專案經驗。</p>
 </div>
 </section>
 
@@ -1662,31 +1562,12 @@ a.factor:hover{color:inherit}
 </nav>
 </header>
 
-<!-- 頁首主視覺 -->
-<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
-<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
-<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
-<circle cx="720" cy="2640" r="2200"></circle>
-<circle cx="720" cy="2640" r="2240"></circle>
-<circle cx="720" cy="2640" r="2280"></circle>
-<circle cx="720" cy="2640" r="2320"></circle>
-</g>
-<g>
-<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
-<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-</g>
-</svg>
-<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
-<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　聯絡我們</p>
+<!-- 頁首主視覺（版型 A 置中標題，2026-11-30 套用）：標題置中、下方短青線、一句說明，底部細線 -->
+<section style="box-sizing: border-box; padding: 72px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-bottom: 64px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">聯絡我們</h1>
-<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">告訴我們您的專案需求，我們將盡快與您聯繫。</p>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 8px 0; background: #224c50"></span>
+<p style="font-size: 18px; line-height: 32px; color: #4a5d5f; max-width: 720px; text-wrap: balance">告訴我們您的專案需求，我們將盡快與您聯繫。</p>
 </div>
 </section>
 
@@ -1779,31 +1660,12 @@ a.factor:hover{color:inherit}
 </nav>
 </header>
 
-<!-- 頁首主視覺 -->
-<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
-<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
-<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
-<circle cx="720" cy="2640" r="2200"></circle>
-<circle cx="720" cy="2640" r="2240"></circle>
-<circle cx="720" cy="2640" r="2280"></circle>
-<circle cx="720" cy="2640" r="2320"></circle>
-</g>
-<g>
-<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
-<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-</g>
-</svg>
-<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
-<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　問題Q&amp;A</p>
+<!-- 頁首主視覺（版型 A 置中標題，2026-11-30 套用）：標題置中、下方短青線、一句說明，底部細線 -->
+<section style="box-sizing: border-box; padding: 72px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-bottom: 64px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">常見問題</h1>
-<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">從模擬、實測到標章，用白話說明環境模擬是什麼，以及它能幫設計解決哪些問題。</p>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 8px 0; background: #224c50"></span>
+<p style="font-size: 18px; line-height: 32px; color: #4a5d5f; max-width: 720px; text-wrap: balance">從模擬、實測到標章，用白話說明環境模擬是什麼，以及它能幫設計解決哪些問題。</p>
 </div>
 </section>
 
@@ -1959,31 +1821,12 @@ a.factor:hover{color:inherit}
 </nav>
 </header>
 
-<!-- 頁首主視覺 -->
-<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
-<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
-<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
-<circle cx="720" cy="2640" r="2200"></circle>
-<circle cx="720" cy="2640" r="2240"></circle>
-<circle cx="720" cy="2640" r="2280"></circle>
-<circle cx="720" cy="2640" r="2320"></circle>
-</g>
-<g>
-<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
-<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-</g>
-</svg>
-<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
-<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　<a href="#analysis" style="color: #5f7274">建築環境分析</a>　/　音</p>
+<!-- 頁首主視覺（版型 A 置中標題，2026-11-30 套用）：標題置中、下方短青線、一句說明，底部細線 -->
+<section style="box-sizing: border-box; padding: 72px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-bottom: 64px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">音｜建築聲學</h1>
-<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">評估環境噪音與室內迴響，透過配置、隔音與吸音設計，營造安靜清晰的聲環境。</p>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 8px 0; background: #224c50"></span>
+<p style="font-size: 18px; line-height: 32px; color: #4a5d5f; max-width: 720px; text-wrap: balance">評估環境噪音與室內迴響，透過配置、隔音與吸音設計，營造安靜清晰的聲環境。</p>
 </div>
 </section>
 
@@ -2049,31 +1892,12 @@ a.factor:hover{color:inherit}
 </nav>
 </header>
 
-<!-- 頁首主視覺 -->
-<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
-<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
-<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
-<circle cx="720" cy="2640" r="2200"></circle>
-<circle cx="720" cy="2640" r="2240"></circle>
-<circle cx="720" cy="2640" r="2280"></circle>
-<circle cx="720" cy="2640" r="2320"></circle>
-</g>
-<g>
-<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
-<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-</g>
-</svg>
-<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
-<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　<a href="#analysis" style="color: #5f7274">建築環境分析</a>　/　光</p>
+<!-- 頁首主視覺（版型 A 置中標題，2026-11-30 套用）：標題置中、下方短青線、一句說明，底部細線 -->
+<section style="box-sizing: border-box; padding: 72px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-bottom: 64px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">光｜自然採光</h1>
-<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">模擬自然採光與眩光，調整開窗與遮陽，讓室內明亮舒適，同時減少照明用電。</p>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 8px 0; background: #224c50"></span>
+<p style="font-size: 18px; line-height: 32px; color: #4a5d5f; max-width: 720px; text-wrap: balance">模擬自然採光與眩光，調整開窗與遮陽，讓室內明亮舒適，同時減少照明用電。</p>
 </div>
 </section>
 
@@ -2139,31 +1963,12 @@ a.factor:hover{color:inherit}
 </nav>
 </header>
 
-<!-- 頁首主視覺 -->
-<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
-<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
-<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
-<circle cx="720" cy="2640" r="2200"></circle>
-<circle cx="720" cy="2640" r="2240"></circle>
-<circle cx="720" cy="2640" r="2280"></circle>
-<circle cx="720" cy="2640" r="2320"></circle>
-</g>
-<g>
-<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
-<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-</g>
-</svg>
-<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
-<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　<a href="#analysis" style="color: #5f7274">建築環境分析</a>　/　熱</p>
+<!-- 頁首主視覺（版型 A 置中標題，2026-11-30 套用）：標題置中、下方短青線、一句說明，底部細線 -->
+<section style="box-sizing: border-box; padding: 72px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-bottom: 64px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">熱｜熱負荷控制</h1>
-<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">計算日射得熱與熱負荷，評估人體熱舒適，降低過熱風險與空調耗能。</p>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 8px 0; background: #224c50"></span>
+<p style="font-size: 18px; line-height: 32px; color: #4a5d5f; max-width: 720px; text-wrap: balance">計算日射得熱與熱負荷，評估人體熱舒適，降低過熱風險與空調耗能。</p>
 </div>
 </section>
 
@@ -2229,31 +2034,12 @@ a.factor:hover{color:inherit}
 </nav>
 </header>
 
-<!-- 頁首主視覺 -->
-<section style="position: relative; height: 440px; overflow: hidden; background: linear-gradient(180deg, #ffffff 0%, #f2f7f8 60%, #dde8e9 100%)">
-<svg width="1440" height="440" viewBox="0 0 1440 440" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
-<g fill="none" stroke="#73a0a5" stroke-width="1" opacity="0.9">
-<circle cx="720" cy="2640" r="2200"></circle>
-<circle cx="720" cy="2640" r="2240"></circle>
-<circle cx="720" cy="2640" r="2280"></circle>
-<circle cx="720" cy="2640" r="2320"></circle>
-</g>
-<g>
-<circle cx="91.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-<circle cx="246.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="402.7" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="561.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="720.0" cy="360.0" r="5" fill="#41787d"></circle>
-<circle cx="879.0" cy="365.6" r="5" fill="#41787d"></circle>
-<circle cx="1037.3" cy="382.2" r="5" fill="#41787d"></circle>
-<circle cx="1194.0" cy="409.8" r="5" fill="#73a0a5"></circle>
-<circle cx="1348.5" cy="448.3" r="5" fill="#73a0a5"></circle>
-</g>
-</svg>
-<div style="position: relative; height: 320px; box-sizing: border-box; padding: 0 120px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
-<p style="font-size: 13px; line-height: 20px; color: #5f7274"><a href="#page-home" style="color: #5f7274">首頁</a>　/　<a href="#analysis" style="color: #5f7274">建築環境分析</a>　/　氣</p>
+<!-- 頁首主視覺（版型 A 置中標題，2026-11-30 套用）：標題置中、下方短青線、一句說明，底部細線 -->
+<section style="box-sizing: border-box; padding: 72px 120px 0; background: #ffffff">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-bottom: 64px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 48px; line-height: 60px; font-weight: 300; letter-spacing: 0.06em; color: #122729">氣｜通風換氣</h1>
-<p style="max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">以 CFD 模擬氣流與換氣效率，改善自然通風、排除污染，提升室內空氣品質。</p>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 8px 0; background: #224c50"></span>
+<p style="font-size: 18px; line-height: 32px; color: #4a5d5f; max-width: 720px; text-wrap: balance">以 CFD 模擬氣流與換氣效率，改善自然通風、排除污染，提升室內空氣品質。</p>
 </div>
 </section>
 
