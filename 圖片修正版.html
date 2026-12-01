@@ -61,10 +61,10 @@ body{overflow-x:hidden}
 .compare-slider .cs-label--base{right:12px}
 .compare-slider .cs-label--after{left:12px}
 .compare-slider .cs-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#224c50;outline:none}
-.compare-slider .cs-grip{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#224c50;box-shadow:0 2px 8px rgba(18,39,41,.25);transition:transform .2s}
-.compare-slider .cs-grip::before,.compare-slider .cs-grip::after{content:"";position:absolute;top:50%;width:0;height:0;margin-top:-5px;border:5px solid transparent}
-.compare-slider .cs-grip::before{left:8px;border-right-color:#f2f7f8}
-.compare-slider .cs-grip::after{right:8px;border-left-color:#f2f7f8}
+.compare-slider .cs-grip{position:absolute;top:50%;left:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#224c50;box-shadow:0 2px 8px rgba(18,39,41,.25);transition:transform .2s}
+.compare-slider .cs-grip::before,.compare-slider .cs-grip::after{content:"";position:absolute;top:50%;width:0;height:0;margin-top:-4px;border:4px solid transparent}
+.compare-slider .cs-grip::before{left:5px;border-right-color:#f2f7f8}
+.compare-slider .cs-grip::after{right:5px;border-left-color:#f2f7f8}
 .compare-slider:hover .cs-grip,.compare-slider .cs-handle:focus-visible .cs-grip{transform:scale(1.1)}
 .compare-slider .cs-handle:focus-visible .cs-grip{box-shadow:0 0 0 3px #ffffff,0 0 0 5px #73a0a5}
 </style>
@@ -674,21 +674,20 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<!-- 開場（2026-12-01）：左＝說明兩段（同字級同格式，上下排，第 1～5 欄）；右＝拖曳比較圖（第 6～12 欄）。
+<!-- 開場（2026-12-01）：左＝說明兩段（字級格式同「台灣的風環境」內文 16px／30px，上下排，第 1～5 欄）；右＝拖曳比較圖（第 6～12 欄）。
      比較圖：底圖＝純模型（sim-compare-base），把手往右拉，左側逐漸露出模擬結果（sim-compare-analysis） -->
 <section style="box-sizing: border-box; padding: 96px 120px 0; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
 <div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 16px">
-<p style="font-size: 18px; line-height: 34px; color: #4a5d5f; text-wrap: pretty">建築環境模擬是以電腦重現基地的微氣候條件，計算風、光、熱在建築內外的流動與分布，將環境情境轉化為可以比較、檢驗的數據與圖像，讓設計決策有所依據。</p>
-<p style="font-size: 18px; line-height: 34px; color: #4a5d5f; text-wrap: pretty">從方案發想、設計深化到完工驗證，環境模擬能在各個時刻提供客觀的判斷。愈早納入設計流程，愈能以較低的成本換得較大的改善。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">建築環境模擬是以電腦重現基地的微氣候條件，計算風、光、熱在建築內外的流動與分布，將環境情境轉化為可以比較、檢驗的數據與圖像，讓設計決策有所依據。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">從方案發想、設計深化到完工驗證，環境模擬能在各個時刻提供客觀的判斷。愈早納入設計流程，愈能以較低的成本換得較大的改善。</p>
 </div>
-<figure style="grid-column: 6 / span 7; margin: 0; display: flex; flex-direction: column; gap: 12px">
+<figure style="grid-column: 6 / span 7; margin: 0">
 <div class="compare-slider" style="--pos: 0%">
 <img src="assets/sim-compare-base.jpg" alt="基地地形與建築模型" draggable="false">
 <span class="cs-label cs-label--base" aria-hidden="true">3D設計模型</span>
 <div class="cs-after"><img src="assets/sim-compare-analysis.jpg" alt="同一基地的風場與日照路徑模擬結果" draggable="false"><span class="cs-label cs-label--after" aria-hidden="true">建築性能模擬</span></div>
 <div class="cs-handle" role="slider" tabindex="0" aria-label="拖曳比較建築模型與模擬結果" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="cs-grip" aria-hidden="true"></span></div>
 </div>
-<figcaption style="font-size: 13px; line-height: 20px; color: #41787d">拖曳把手，比較建築模型與風場、日照模擬結果</figcaption>
 </figure>
 </section>
 <section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
