@@ -54,7 +54,7 @@ body{overflow-x:hidden}
 .team-dialog .td-close:hover{background:#f2f7f8;color:#122729}
 @media (prefers-reduced-motion: reduce){.team-card img{transition:none}}
 /* 建築環境模擬頁開場：拖曳比較圖（2026-12-01） */
-.compare-slider{position:relative;aspect-ratio:16/9;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.compare-slider{position:relative;aspect-ratio:1431/808;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .compare-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .compare-slider .cs-after{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .compare-slider .cs-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#224c50;outline:none}
@@ -671,12 +671,12 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<!-- 開場（2026-12-01）：左＝說明兩段（上下排，第 1～5 欄）；右＝拖曳比較圖（第 6～12 欄）。
+<!-- 開場（2026-12-01）：左＝說明兩段（同字級同格式，上下排，第 1～5 欄）；右＝拖曳比較圖（第 6～12 欄）。
      比較圖：底圖＝純模型（sim-compare-base），把手往右拉，左側逐漸露出模擬結果（sim-compare-analysis） -->
 <section style="box-sizing: border-box; padding: 96px 120px 0; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
-<div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 16px">
 <p style="font-size: 18px; line-height: 34px; color: #4a5d5f; text-wrap: pretty">建築環境模擬是以電腦重現基地的微氣候條件，計算風、光、熱在建築內外的流動與分布，將環境情境轉化為可以比較、檢驗的數據與圖像，讓設計決策有所依據。</p>
-<p style="padding-left: 24px; border-left: 2px solid #73a0a5; font-size: 16px; line-height: 30px; color: #224c50; text-wrap: pretty">從方案發想、設計深化到完工驗證，環境模擬能在各個時刻提供客觀的判斷。愈早納入設計流程，愈能以較低的成本換得較大的改善。</p>
+<p style="font-size: 18px; line-height: 34px; color: #4a5d5f; text-wrap: pretty">從方案發想、設計深化到完工驗證，環境模擬能在各個時刻提供客觀的判斷。愈早納入設計流程，愈能以較低的成本換得較大的改善。</p>
 </div>
 <figure style="grid-column: 6 / span 7; margin: 0; display: flex; flex-direction: column; gap: 12px">
 <div class="compare-slider" style="--pos: 0%">
