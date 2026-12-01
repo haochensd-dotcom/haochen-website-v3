@@ -15,7 +15,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .on-night a:focus-visible{outline-color:#b5d1d5}
 p,h1,h2,h3{margin:0}
 .hc-list li::marker{color:#224c50}
-html,body{background:#f2f7f8}
+html,body{background:#ffffff}
 body{overflow-x:hidden}
 #site{width:1440px;margin:0 auto;background:#ffffff}
 .page > div{margin:0 auto}
@@ -67,6 +67,13 @@ body{overflow-x:hidden}
 .compare-slider .cs-grip::after{right:5px;border-left-color:#f2f7f8}
 .compare-slider:hover .cs-grip,.compare-slider .cs-handle:focus-visible .cs-grip{transform:scale(1.1)}
 .compare-slider .cs-handle:focus-visible .cs-grip{box-shadow:0 0 0 3px #ffffff,0 0 0 5px #73a0a5}
+/* 滿版底色（2026-12-01）：內容維持 1440px 版心，但每個區塊（頁首導覽列、各段落、頁尾）的底色往左右延伸到視窗邊緣。
+   做法：區塊左右各加一條「繼承區塊底色」的延伸帶（::before 往左、::after 往右），寬度＝--bleed（由版面縮放程式依視窗寬度計算），不蓋到區塊本身，所以半透明導覽列不會變深。首頁首屏影片本來就滿版，不處理。 */
+.page > div > :is(section,footer):not(#top){position:relative}
+.page > div > :is(section,footer,header.site-header):not(#top)::before,
+.page > div > :is(section,footer,header.site-header):not(#top)::after{content:"";position:absolute;top:0;bottom:0;width:calc(var(--bleed, 0px) + 1px);background:inherit;pointer-events:none}
+.page > div > :is(section,footer,header.site-header):not(#top)::before{right:100%}
+.page > div > :is(section,footer,header.site-header):not(#top)::after{left:100%}
 </style>
 <style>/* 首屏 F 版：沒有暗色疊色，文字靠陰影維持可讀性 */#top h1,#top p{text-shadow:0 2px 14px rgba(0,0,0,.5),0 0 2px rgba(0,0,0,.35)}</style>
 <style>/* 導覽列選單（首頁 .hero-nav、其他頁 .page-nav）：滑鼠移上去時，文字正下方出現 1px 細底線；其他頁的「目前頁面」底線常駐 */.hero-nav a,.page-nav a{position:relative}.hero-nav a::after,.page-nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:#f2f7f8;opacity:0;transition:opacity .2s}.page-nav a::after{background:#224c50}.hero-nav a:hover::after,.hero-nav a:focus-visible::after,.page-nav a:hover::after,.page-nav a:focus-visible::after,.page-nav a[aria-current="page"]::after{opacity:1}.page-nav a:hover{color:#224c50 !important}</style>
@@ -2577,6 +2584,8 @@ body{overflow-x:hidden}
     var heroH = inCanvasThumb ? 810 : Math.max(480, window.innerHeight / zoom);
     site.style.setProperty("--hero-h", heroH + "px");
     site.style.setProperty("--hero-w", Math.max(1440, w / zoom) + "px");
+    // 滿版底色：版心兩側各要延伸多寬（以縮放後的單位計），剛好填到視窗邊緣，不會多出橫向捲軸
+    site.style.setProperty("--bleed", Math.max(0, (w / zoom - 1440) / 2) + "px");
   }
   window.addEventListener("resize", fit);
   fit();
