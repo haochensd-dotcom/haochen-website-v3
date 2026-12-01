@@ -54,9 +54,12 @@ body{overflow-x:hidden}
 .team-dialog .td-close:hover{background:#f2f7f8;color:#122729}
 @media (prefers-reduced-motion: reduce){.team-card img{transition:none}}
 /* 建築環境模擬頁開場：拖曳比較圖（2026-12-01） */
-.compare-slider{position:relative;aspect-ratio:1431/808;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.compare-slider{position:relative;aspect-ratio:2146/1212;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .compare-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.compare-slider .cs-after{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare-slider .cs-after{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare-slider .cs-label{position:absolute;bottom:12px;padding:4px 10px;background:rgba(255,255,255,.88);font-size:13px;line-height:20px;font-weight:500;letter-spacing:.06em;color:#224c50;pointer-events:none;white-space:nowrap}
+.compare-slider .cs-label--base{right:12px}
+.compare-slider .cs-label--after{left:12px}
 .compare-slider .cs-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#224c50;outline:none}
 .compare-slider .cs-grip{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#224c50;box-shadow:0 2px 8px rgba(18,39,41,.25);transition:transform .2s}
 .compare-slider .cs-grip::before,.compare-slider .cs-grip::after{content:"";position:absolute;top:50%;width:0;height:0;margin-top:-5px;border:5px solid transparent}
@@ -681,7 +684,8 @@ body{overflow-x:hidden}
 <figure style="grid-column: 6 / span 7; margin: 0; display: flex; flex-direction: column; gap: 12px">
 <div class="compare-slider" style="--pos: 0%">
 <img src="assets/sim-compare-base.jpg" alt="基地地形與建築模型" draggable="false">
-<img class="cs-after" src="assets/sim-compare-analysis.jpg" alt="同一基地的風場與日照路徑模擬結果" draggable="false">
+<span class="cs-label cs-label--base" aria-hidden="true">3D設計模型</span>
+<div class="cs-after"><img src="assets/sim-compare-analysis.jpg" alt="同一基地的風場與日照路徑模擬結果" draggable="false"><span class="cs-label cs-label--after" aria-hidden="true">建築性能模擬</span></div>
 <div class="cs-handle" role="slider" tabindex="0" aria-label="拖曳比較建築模型與模擬結果" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="cs-grip" aria-hidden="true"></span></div>
 </div>
 <figcaption style="font-size: 13px; line-height: 20px; color: #41787d">拖曳把手，比較建築模型與風場、日照模擬結果</figcaption>
