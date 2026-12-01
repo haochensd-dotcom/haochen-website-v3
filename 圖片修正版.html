@@ -53,6 +53,17 @@ body{overflow-x:hidden}
 .team-dialog .td-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#5f7274;font-size:20px;line-height:44px;cursor:pointer}
 .team-dialog .td-close:hover{background:#f2f7f8;color:#122729}
 @media (prefers-reduced-motion: reduce){.team-card img{transition:none}}
+/* 建築環境模擬頁開場：拖曳比較圖（2026-12-01） */
+.compare-slider{position:relative;aspect-ratio:16/9;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.compare-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.compare-slider .cs-after{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare-slider .cs-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#224c50;outline:none}
+.compare-slider .cs-grip{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#224c50;box-shadow:0 2px 8px rgba(18,39,41,.25);transition:transform .2s}
+.compare-slider .cs-grip::before,.compare-slider .cs-grip::after{content:"";position:absolute;top:50%;width:0;height:0;margin-top:-5px;border:5px solid transparent}
+.compare-slider .cs-grip::before{left:8px;border-right-color:#f2f7f8}
+.compare-slider .cs-grip::after{right:8px;border-left-color:#f2f7f8}
+.compare-slider:hover .cs-grip,.compare-slider .cs-handle:focus-visible .cs-grip{transform:scale(1.1)}
+.compare-slider .cs-handle:focus-visible .cs-grip{box-shadow:0 0 0 3px #ffffff,0 0 0 5px #73a0a5}
 </style>
 <style>/* 首屏 F 版：沒有暗色疊色，文字靠陰影維持可讀性 */#top h1,#top p{text-shadow:0 2px 14px rgba(0,0,0,.5),0 0 2px rgba(0,0,0,.35)}</style>
 <style>/* 導覽列選單（首頁 .hero-nav、其他頁 .page-nav）：滑鼠移上去時，文字正下方出現 1px 細底線；其他頁的「目前頁面」底線常駐 */.hero-nav a,.page-nav a{position:relative}.hero-nav a::after,.page-nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:#f2f7f8;opacity:0;transition:opacity .2s}.page-nav a::after{background:#224c50}.hero-nav a:hover::after,.hero-nav a:focus-visible::after,.page-nav a:hover::after,.page-nav a:focus-visible::after,.page-nav a[aria-current="page"]::after{opacity:1}.page-nav a:hover{color:#224c50 !important}</style>
@@ -660,10 +671,21 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<!-- 開場說明（2026-12-01）：左＝定義；右＝重點提示（寬 510px，左側細線）；兩邊各兩行 -->
-<section style="box-sizing: border-box; padding: 96px 120px 0; background: #ffffff; display: grid; grid-template-columns: minmax(0, 1fr) 510px; column-gap: 24px; align-items: center">
+<!-- 開場（2026-12-01）：左＝說明兩段（上下排，第 1～5 欄）；右＝拖曳比較圖（第 6～12 欄）。
+     比較圖：底圖＝純模型（sim-compare-base），把手往右拉，左側逐漸露出模擬結果（sim-compare-analysis） -->
+<section style="box-sizing: border-box; padding: 96px 120px 0; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
+<div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 28px">
 <p style="font-size: 18px; line-height: 34px; color: #4a5d5f; text-wrap: pretty">建築環境模擬是以電腦重現基地的微氣候條件，計算風、光、熱在建築內外的流動與分布，將環境情境轉化為可以比較、檢驗的數據與圖像，讓設計決策有所依據。</p>
 <p style="padding-left: 24px; border-left: 2px solid #73a0a5; font-size: 16px; line-height: 30px; color: #224c50; text-wrap: pretty">從方案發想、設計深化到完工驗證，環境模擬能在各個時刻提供客觀的判斷。愈早納入設計流程，愈能以較低的成本換得較大的改善。</p>
+</div>
+<figure style="grid-column: 6 / span 7; margin: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="compare-slider" style="--pos: 0%">
+<img src="assets/sim-compare-base.jpg" alt="基地地形與建築模型" draggable="false">
+<img class="cs-after" src="assets/sim-compare-analysis.jpg" alt="同一基地的風場與日照路徑模擬結果" draggable="false">
+<div class="cs-handle" role="slider" tabindex="0" aria-label="拖曳比較建築模型與模擬結果" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="cs-grip" aria-hidden="true"></span></div>
+</div>
+<figcaption style="font-size: 13px; line-height: 20px; color: #41787d">拖曳把手，比較建築模型與風場、日照模擬結果</figcaption>
+</figure>
 </section>
 <section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
 <div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 8px">
@@ -2811,6 +2833,39 @@ body{overflow-x:hidden}
     Array.prototype.forEach.call(numbers, run);
   }, { rootMargin: "0px 0px -40% 0px", threshold: 0 });
   observer.observe(row);
+})();
+</script>
+<script>
+// 建築環境模擬頁開場：拖曳比較圖。滑鼠／手指按住圖片左右拖，或聚焦把手後按方向鍵
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".compare-slider"), function (slider) {
+    var handle = slider.querySelector(".cs-handle");
+    var dragging = false;
+    function setPosition(percent) {
+      percent = Math.max(0, Math.min(100, percent));
+      slider.style.setProperty("--pos", percent + "%");
+      handle.setAttribute("aria-valuenow", Math.round(percent));
+    }
+    function positionFromPointer(event) {
+      var box = slider.getBoundingClientRect();
+      setPosition((event.clientX - box.left) / box.width * 100);
+    }
+    slider.addEventListener("pointerdown", function (event) {
+      dragging = true;
+      slider.setPointerCapture(event.pointerId);
+      positionFromPointer(event);
+    });
+    slider.addEventListener("pointermove", function (event) { if (dragging) positionFromPointer(event); });
+    slider.addEventListener("pointerup", function () { dragging = false; });
+    slider.addEventListener("pointercancel", function () { dragging = false; });
+    handle.addEventListener("keydown", function (event) {
+      var now = parseFloat(handle.getAttribute("aria-valuenow"));
+      var step = { ArrowLeft: -5, ArrowRight: 5, Home: -100, End: 100 }[event.key];
+      if (step === undefined) return;
+      event.preventDefault();
+      setPosition(now + step);
+    });
+  });
 })();
 </script>
 </body>
