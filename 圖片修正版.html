@@ -74,6 +74,12 @@ body{overflow-x:hidden}
 .page > div > :is(section,footer,header.site-header):not(#top)::after{content:"";position:absolute;top:0;bottom:0;width:calc(var(--bleed, 0px) + 1px);background:inherit;pointer-events:none}
 .page > div > :is(section,footer,header.site-header):not(#top)::before{right:100%}
 .page > div > :is(section,footer,header.site-header):not(#top)::after{left:100%}
+/* 風花圖輪播（2026-12-02） */
+.wr-stage{position:relative;aspect-ratio:1600/879}
+.wr-stage img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.wr-stage img.is-prev{opacity:1;z-index:1;transition:none}
+.wr-stage img.is-active{opacity:1;z-index:2}
+@media (prefers-reduced-motion: reduce){.wr-stage img{transition:none}}
 </style>
 <style>/* 首屏 F 版：沒有暗色疊色，文字靠陰影維持可讀性 */#top h1,#top p{text-shadow:0 2px 14px rgba(0,0,0,.5),0 0 2px rgba(0,0,0,.35)}</style>
 <style>/* 導覽列選單（首頁 .hero-nav、其他頁 .page-nav）：滑鼠移上去時，文字正下方出現 1px 細底線；其他頁的「目前頁面」底線常駐 */.hero-nav a,.page-nav a{position:relative}.hero-nav a::after,.page-nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:#f2f7f8;opacity:0;transition:opacity .2s}.page-nav a::after{background:#224c50}.hero-nav a:hover::after,.hero-nav a:focus-visible::after,.page-nav a:hover::after,.page-nav a:focus-visible::after,.page-nav a[aria-current="page"]::after{opacity:1}.page-nav a:hover{color:#224c50 !important}</style>
@@ -709,7 +715,17 @@ body{overflow-x:hidden}
 </div>
 </div>
 <div style="grid-column: 6 / span 7">
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/taiwan-compare-satellite.jpg" alt="台灣衛星影像，與右側地形圖範圍相同" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">台灣衛星影像</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/taiwan-compare-terrain.jpg" alt="台灣地形圖，以顏色表示海拔高低，與左側衛星影像範圍相同" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">台灣地形圖｜資料來源：topographic-map.com</figcaption></figure></div>
+<!-- 風花圖輪播（2026-12-02）：全年（無箭頭→有箭頭）→夏季夜間（無箭頭→有箭頭），各 3 秒、12 秒循環。
+     圖出自 案例簡報/@202611_…整合版.pptx 第 103、104 頁（隱藏標題與風向箭頭群組後匯出，裁掉頁面細線與 LOGO，保留高程圖例） -->
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<div class="wr-stage">
+<img src="assets/sim-windrose-annual-plain.jpg" alt="桃園各地氣象站全年風花圖，中間為地形底圖" class="is-active" loading="lazy" draggable="false">
+<img src="assets/sim-windrose-annual-arrows.jpg" alt="桃園各地氣象站全年風花圖，中間地形圖加上主要風向箭頭" loading="lazy" draggable="false">
+<img src="assets/sim-windrose-summer-night-plain.jpg" alt="桃園各地氣象站夏季夜間風花圖，中間為地形底圖" loading="lazy" draggable="false">
+<img src="assets/sim-windrose-summer-night-arrows.jpg" alt="桃園各地氣象站夏季夜間風花圖，中間地形圖加上主要風向箭頭" loading="lazy" draggable="false">
+</div>
+<figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">桃園各地風環境｜各氣象站全年與夏季夜間風花圖</figcaption>
+</figure>
 </div>
 </section>
 <section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
@@ -2877,6 +2893,27 @@ body{overflow-x:hidden}
       event.preventDefault();
       setPosition(now + step);
     });
+  });
+})();
+</script>
+<script>
+// 「台灣的風環境」風花圖輪播：每 3 秒換下一張（共 4 張、12 秒一輪），新圖淡入蓋在上一張上面
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".wr-stage"), function (stage) {
+    var frames = stage.querySelectorAll("img");
+    if (frames.length < 2) return;
+    var INTERVAL = 3000;
+    var current = 0;
+    // 先把 4 張都載入，避免切換時才下載造成空白
+    Array.prototype.forEach.call(frames, function (img) { img.loading = "eager"; });
+    setInterval(function () {
+      var next = (current + 1) % frames.length;
+      Array.prototype.forEach.call(frames, function (img) { img.classList.remove("is-prev"); });
+      frames[current].classList.remove("is-active");
+      frames[current].classList.add("is-prev");
+      frames[next].classList.add("is-active");
+      current = next;
+    }, INTERVAL);
   });
 })();
 </script>
