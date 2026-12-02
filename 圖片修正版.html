@@ -690,7 +690,7 @@ body{overflow-x:hidden}
 
 <!-- 開場（2026-12-01）：左＝說明兩段（字級格式同「台灣的風環境」內文 16px／30px，上下排，第 1～5 欄）；右＝拖曳比較圖（第 6～12 欄）。
      比較圖：底圖＝純模型（sim-compare-base），把手往右拉，左側逐漸露出模擬結果（sim-compare-analysis） -->
-<section style="box-sizing: border-box; padding: 96px 120px 0; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
+<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
 <div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 16px">
 <p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">建築環境模擬是以電腦重現基地的微氣候條件，計算風、光、熱在建築內外的流動與分布，將環境情境轉化為可以比較、檢驗的數據與圖像，讓設計決策有所依據。</p>
 <p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">從方案發想、設計深化到完工驗證，環境模擬能在各個時刻提供客觀的判斷。愈早納入設計流程，愈能以較低的成本換得較大的改善。</p>
@@ -703,29 +703,6 @@ body{overflow-x:hidden}
 <div class="cs-handle" role="slider" tabindex="0" aria-label="拖曳比較建築模型與模擬結果" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="cs-grip" aria-hidden="true"></span></div>
 </div>
 </figure>
-</section>
-<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
-<div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">台灣的風環境</h2>
-<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">因地制宜，不能只看季風</p>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">談到台灣的風，大家最熟悉的是「冬天吹東北季風、夏天吹西南季風」，許多建築設計也以此作為通風規劃的依據。</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">但台灣地形高低起伏劇烈，中央山脈縱貫南北，盆地、河谷與海岸交錯。季風吹進島內後，會被山脈阻擋、沿著河谷轉向；沿海地區白天吹海風、夜晚吹陸風；基地周邊的建築、街道與植栽，也會讓風轉彎、加速或停滯。</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">因此，即使在同一座城市，不同地點、不同季節的實際風向也可能差很多。先釐清基地真正的風況，再搭配合宜的建築配置與開口設計，才能把這份潛力發揮出來。</p>
-</div>
-</div>
-<div style="grid-column: 6 / span 7; align-self: end">
-<!-- 風花圖輪播（2026-12-02）：全年（無箭頭→有箭頭）→夏季夜間（無箭頭→有箭頭），各 3 秒、12 秒循環。
-     圖出自 案例簡報/@202611_…整合版.pptx 第 103、104 頁（隱藏標題與風向箭頭群組後匯出；「全年／夏季夜間風花圖」改成兩行「桃園地區（換行）…風花圖」並移到右下角；夏季夜間箭頭改淡紅 #e47e62；裁掉頁面細線、LOGO 與高程圖例） -->
-<figure style="width: 95%; margin: 0 0 0 auto; position: relative; top: 36px">
-<div class="wr-stage">
-<img src="assets/sim-windrose-annual-plain.jpg" alt="桃園地區各氣象站全年風花圖，中間為地形底圖" class="is-active" loading="lazy" draggable="false">
-<img src="assets/sim-windrose-annual-arrows.jpg" alt="桃園地區各氣象站全年風花圖，中間地形圖加上主要風向箭頭" loading="lazy" draggable="false">
-<img src="assets/sim-windrose-summer-night-plain.jpg" alt="桃園地區各氣象站夏季夜間風花圖，中間為地形底圖" loading="lazy" draggable="false">
-<img src="assets/sim-windrose-summer-night-arrows.jpg" alt="桃園地區各氣象站夏季夜間風花圖，中間地形圖加上淡紅色主要風向箭頭" loading="lazy" draggable="false">
-</div>
-</figure>
-</div>
 </section>
 <section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 40px; align-items: stretch">
@@ -767,6 +744,31 @@ body{overflow-x:hidden}
 </div>
 <div style="grid-column: 6 / span 7">
 <!--v3:assets/sim-sun-light.jpg--><div class="v3-block" style="display: flex; flex-direction: column; gap: 24px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/sun-path-analysis.jpg" alt="基地全年太陽軌跡與日射分析" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">室外日照：全年太陽軌跡分析</figcaption></figure><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-base-case.jpg" alt="外殼熱輻射模擬－基準案" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">基準案　306 kWh/m²</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-louvers.jpg" alt="外殼熱輻射模擬－增加各層樓隔柵" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">增加各層樓隔柵　218 kWh/m²（−28.8%）</figcaption></figure></div></div>
+</div>
+</section>
+
+<!-- 2026-12-02 順序調整後接在「太陽日射與光環境」（白底）之後：上方留白 0，兩段間距 96px -->
+<section style="box-sizing: border-box; padding: 0 120px 96px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
+<div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">台灣的風環境</h2>
+<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">因地制宜，不能只看季風</p>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">談到台灣的風，大家最熟悉的是「冬天吹東北季風、夏天吹西南季風」，許多建築設計也以此作為通風規劃的依據。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">但台灣地形高低起伏劇烈，中央山脈縱貫南北，盆地、河谷與海岸交錯。季風吹進島內後，會被山脈阻擋、沿著河谷轉向；沿海地區白天吹海風、夜晚吹陸風；基地周邊的建築、街道與植栽，也會讓風轉彎、加速或停滯。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">因此，即使在同一座城市，不同地點、不同季節的實際風向也可能差很多。先釐清基地真正的風況，再搭配合宜的建築配置與開口設計，才能把這份潛力發揮出來。</p>
+</div>
+</div>
+<div style="grid-column: 6 / span 7; align-self: end">
+<!-- 風花圖輪播（2026-12-02）：全年（無箭頭→有箭頭）→夏季夜間（無箭頭→有箭頭），各 3 秒、12 秒循環。
+     圖出自 案例簡報/@202611_…整合版.pptx 第 103、104 頁（隱藏標題與風向箭頭群組後匯出；「全年／夏季夜間風花圖」改成兩行「桃園地區（換行）…風花圖」並移到右下角；夏季夜間箭頭改淡紅 #e47e62；裁掉頁面細線、LOGO 與高程圖例） -->
+<figure style="width: 95%; margin: 0 0 0 auto; position: relative; top: 36px">
+<div class="wr-stage">
+<img src="assets/sim-windrose-annual-plain.jpg" alt="桃園地區各氣象站全年風花圖，中間為地形底圖" class="is-active" loading="lazy" draggable="false">
+<img src="assets/sim-windrose-annual-arrows.jpg" alt="桃園地區各氣象站全年風花圖，中間地形圖加上主要風向箭頭" loading="lazy" draggable="false">
+<img src="assets/sim-windrose-summer-night-plain.jpg" alt="桃園地區各氣象站夏季夜間風花圖，中間為地形底圖" loading="lazy" draggable="false">
+<img src="assets/sim-windrose-summer-night-arrows.jpg" alt="桃園地區各氣象站夏季夜間風花圖，中間地形圖加上淡紅色主要風向箭頭" loading="lazy" draggable="false">
+</div>
+</figure>
 </div>
 </section>
 
