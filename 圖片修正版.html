@@ -371,7 +371,7 @@ body{overflow-x:hidden}
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 32px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
 <p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50"><span class="stat-num">−<span class="count-up" data-value="28.8">28.8</span></span><span style="margin-left: 4px; font-size: 24px">%</span></p>
 <p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">外殼耗能</p>
-<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">增加各層樓隔柵，單位面積耗能由基準案 306 降至 218 kWh/m²</p>
+<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">增加各層樓格柵，單位面積耗能由基準案 306 降至 218 kWh/m²</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 32px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
 <p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50"><span class="stat-num">+<span class="count-up" data-value="50">50</span></span><span style="margin-left: 4px; font-size: 24px">%</span></p>
@@ -731,11 +731,11 @@ body{overflow-x:hidden}
 <p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">進一步模擬外殼接收的日射量（kWh/m²，即每平方公尺外牆、屋頂累積接收多少太陽熱能），就能量化比較不同遮陽設計的效果。</p>
 </div>
 <!-- 2026-12-04 外殼日射模擬兩張圖從右欄移到內文下方並排 -->
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 32px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-base-case.jpg" alt="外殼熱輻射模擬－基準案" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274"><span style="white-space: nowrap">基準案</span>　<span style="white-space: nowrap">306 kWh/m²</span></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-louvers.jpg" alt="外殼熱輻射模擬－增加各層樓隔柵" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274"><span style="white-space: nowrap">增加各層樓隔柵</span>　<span style="white-space: nowrap">218 kWh/m²（−28.8%）</span></figcaption></figure></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 32px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-base-case.jpg" alt="外殼熱輻射模擬－基準案" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274"><span style="white-space: nowrap">基準案</span>　<span style="white-space: nowrap">306 kWh/m²</span></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-louvers.jpg" alt="外殼熱輻射模擬－增加各層樓格柵" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274"><span style="white-space: nowrap">增加各層樓格柵</span>　<span style="white-space: nowrap">218 kWh/m²（−28.8%）</span></figcaption></figure></div>
 </div>
-<!-- 2026-12-04 太陽軌跡圖上緣對齊左側內文第一行字的上緣（內文段落距欄頂 100px＋行高上半部 7px）；圖寬縮為 6 欄，高度不變，從左側（只有周邊建物）裁掉 -->
-<div style="grid-column: 7 / span 6; padding-top: 107px">
-<!--v3:assets/sim-sun-light.jpg--><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/sun-path-analysis.jpg" alt="基地全年太陽軌跡與日射分析" loading="lazy" style="width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: right center; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">室外日照：全年太陽軌跡分析</figcaption></figure>
+<!-- 2026-12-04 太陽軌跡圖上緣對齊左側內文第一行字的上緣（內文段落距欄頂 100px＋行高上半部 7px）；下緣對齊左側兩張外殼圖下緣（圖框撐滿整列高度）；圖放大填滿後左右兩側都裁掉周邊建物，太陽軌跡完整保留 -->
+<div style="grid-column: 7 / span 6; align-self: stretch; padding-top: 107px; display: flex; flex-direction: column">
+<!--v3:assets/sim-sun-light.jpg--><figure style="flex: 1; margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="position: relative; flex: 1; min-height: 0; overflow: hidden"><img src="assets/v3/sun-path-analysis.jpg" alt="基地全年太陽軌跡與日射分析" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 51% center; display: block"></div><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">室外日照：全年太陽軌跡分析</figcaption></figure>
 </div>
 </section>
 
