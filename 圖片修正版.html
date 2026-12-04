@@ -228,6 +228,23 @@ body{overflow-x:hidden}
 @keyframes hs-glow{0%,30%,100%{opacity:0;transform:scale(.5)}10%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.hs-core,.hs-glow{animation:none}}
 </style>
+<style>
+/* 建築環境模擬頁「不同尺度風環境」分類卡（2026-12-04）：滑過（或鍵盤聚焦到連結）時圖片微微放大，同首頁音光熱氣 */
+.ws-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.ws-card{display:flex;flex-direction:column;gap:48px}
+.ws-fig{margin:0;display:flex;flex-direction:column;gap:8px}
+.ws-frame{aspect-ratio:553/442;overflow:hidden}
+.ws-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ws-frame--white{mix-blend-mode:multiply}
+.ws-fig figcaption{font-size:13px;line-height:20px;color:#5f7274;text-align:right}
+.ws-body{flex:1;display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid #224c50}
+.ws-body h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:18px;line-height:28px;font-weight:500;color:#122729}
+.ws-body p{font-size:15px;line-height:26px;color:#4a5d5f;text-wrap:pretty}
+.ws-link{align-self:flex-start;margin-top:auto;padding-top:4px;font-size:14px;line-height:22px;font-weight:500;letter-spacing:0.04em;color:#224c50;border-bottom:1px solid #73a0a5;transition:border-color .3s ease}
+.ws-link:hover,.ws-link:focus-visible{border-bottom-color:#224c50}
+.ws-card:hover .ws-frame img,.ws-card:focus-within .ws-frame img{transform:scale(1.04)}
+@media (prefers-reduced-motion: reduce){.ws-frame img{transition:none}}
+</style>
 </head>
 <body>
 <div id="site">
@@ -396,7 +413,7 @@ body{overflow-x:hidden}
 <header style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">顧問實績</h2>
 </header>
-<!-- 11 案：上排左大卡＋右 2×2（檢疫醫院、東海教堂／和順、中油桃廠），下排 3 張一排、共 2 排（三重、台中、沙崙／雲林、台中商銀、待定方案）；每張連到自己的案例頁 #page-case-xxx。沒有圖的卡片先顯示「圖片待補」 -->
+<!-- 13 案：上排左大卡＋右 2×2（檢疫醫院、東海教堂／和順、中油桃廠），下排 4 張一排、共 2 排（三重、台中、澎湖、平面風速／沙崙、雲林、台中商銀、待定方案；2026-12-04 加入澎湖、平面風速）；每張連到自己的案例頁 #page-case-xxx。沒有圖的卡片先顯示「圖片待補」 -->
 <div class="wk-grid">
 <a class="wk-card wk-card--big" href="#page-case-railway">
 <img src="assets/works-card-railway.jpg" alt="鐵路地下化園道設計" loading="lazy">
@@ -423,32 +440,42 @@ body{overflow-x:hidden}
 <span class="wk-tags"></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">中油桃廠南門新建行政暨多功能綜合大樓</span></span>
 </a>
-<a class="wk-card wk-card--wide" href="#page-case-sanchong">
+<a class="wk-card" href="#page-case-sanchong">
 <img src="assets/works-card-sanchong.jpg" alt="三重公共服務園區" loading="lazy">
 <span class="wk-tags"><span class="wk-tag wk-tag--fill">2022.10</span><span class="wk-tag">新北</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">三重公共服務園區</span><span class="wk-services">CFD、熱舒適、實際量測</span></span>
 </a>
-<a class="wk-card wk-card--wide" href="#page-case-taichung">
+<a class="wk-card" href="#page-case-taichung">
 <img src="assets/works-card-taichung.jpg" alt="台中大車站計畫" loading="lazy">
 <span class="wk-tags"><span class="wk-tag wk-tag--fill">2021</span><span class="wk-tag">台中</span><span class="wk-tag">團隊參與</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">台中大車站計畫</span><span class="wk-services">通風換氣效能分析、行車污染物模擬</span></span>
 </a>
-<a class="wk-card wk-card--wide wk-card--empty" href="#page-case-shalun">
+<a class="wk-card" href="#page-case-penghu">
+<img src="assets/works-card-penghu.jpg" alt="澎湖北海遊客中心競圖" loading="lazy">
+<span class="wk-tags"><span class="wk-tag wk-tag--fill">2020</span><span class="wk-tag">澎湖</span><span class="wk-tag">團隊參與</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">澎湖北海遊客中心競圖</span><span class="wk-services">風環境模擬、室內通風</span></span>
+</a>
+<a class="wk-card" href="#page-case-planwind">
+<img src="assets/v3/wind-indoor-plan.jpg" alt="室內平面風速分布模擬" loading="lazy" style="object-position: center 45%">
+<span class="wk-tags"></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">平面風速分析（案名待補）</span><span class="wk-services">室內平面風速分布模擬</span></span>
+</a>
+<a class="wk-card wk-card--empty" href="#page-case-shalun">
 <span class="wk-ph">圖片待補</span>
 <span class="wk-tags"><span class="wk-tag wk-tag--fill">2023</span><span class="wk-tag">台南</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">沙崙智慧綠能循環住宅</span><span class="wk-services">低蘊含碳建築認證 1+ 級</span></span>
 </a>
-<a class="wk-card wk-card--wide wk-card--empty" href="#page-case-yunlin">
+<a class="wk-card wk-card--empty" href="#page-case-yunlin">
 <span class="wk-ph">圖片待補</span>
 <span class="wk-tags"><span class="wk-tag wk-tag--fill">2024</span><span class="wk-tag">雲林</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">雲林環保局大樓</span><span class="wk-services">綠建築標章 鑽石級（進行中）</span></span>
 </a>
-<a class="wk-card wk-card--wide wk-card--empty" href="#page-case-tcbank">
+<a class="wk-card wk-card--empty" href="#page-case-tcbank">
 <span class="wk-ph">圖片待補</span>
 <span class="wk-tags"></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">台中商銀</span></span>
 </a>
-<a class="wk-card wk-card--wide wk-card--empty" href="#page-case-tbd">
+<a class="wk-card wk-card--empty" href="#page-case-tbd">
 <span class="wk-ph">圖片待補</span>
 <span class="wk-tags"></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">待定方案</span></span>
@@ -784,24 +811,36 @@ body{overflow-x:hidden}
 
 <!-- 2026-12-04 接在同色（淡青灰）的「台灣的風環境」之後：上方留白 0 -->
 <section style="box-sizing: border-box; padding: 0 120px 96px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
-<header style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">不同尺度風環境</h2>
-<p style="margin-top: 8px; max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">掌握氣流走向，提升通風效益</p>
-<p style="max-width: 760px; font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">風的課題有大有小：大到整個街區的氣流走向，小到一間病房裡的空氣流動。尺度不同，關心的問題與模擬方式也不同。</p>
-</header>
-<!--v3:assets/sim-wind-scales.jpg--><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/wind-site-scale.png" alt="基地周邊風環境模擬" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">基地周邊風環境分析</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/wind-indoor-plan.jpg" alt="室內平面風速分布模擬：以顏色與箭頭呈現各房間的風速與氣流方向" loading="lazy" style="width: 100%; aspect-ratio: 553 / 442; object-fit: cover; object-position: center 45%; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">室內平面風速分布</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/wind-negative-pressure-ward.png" alt="負壓病房氣流可視化模擬" loading="lazy" style="width: 100%; height: auto; display: block; mix-blend-mode: multiply"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">負壓病房氣流可視化</figcaption></figure></div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #224c50">
-<h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 18px; line-height: 28px; font-weight: 500; color: #122729">基地周邊風環境分析</h3>
-<p style="font-size: 15px; line-height: 26px; color: #4a5d5f; text-wrap: pretty">建築量體會擋風，也可能在轉角處形成強風。模擬基地周邊的風場，可以檢討量體配置與植栽位置，讓廣場與人行空間維持舒適的風速。</p>
+<!-- 2026-12-04 標題區改成與其他段落相同的格式（寬 6 欄＝588px）；下方 3 張分類卡滑過時圖片微微放大（同首頁音光熱氣），並各自連到案例頁 -->
+<div style="width: 588px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">不同尺度風環境</h2>
+<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">掌握氣流走向，提升通風效益</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">風的課題有大有小：大到整個街區的氣流走向，小到一間病房裡的空氣流動。<span style="white-space: nowrap">尺度不同</span>，關心的問題與模擬方式也不同。</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #224c50">
-<h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 18px; line-height: 28px; font-weight: 500; color: #122729">室內平面風速分布</h3>
-<p style="font-size: 15px; line-height: 26px; color: #4a5d5f; text-wrap: pretty">有窗不代表會通風。風要有進有出才流得動，隔間位置、開窗形式與導風設計，決定室內是否有一條「風的路徑」把熱氣帶走。</p>
+<!--v3:assets/sim-wind-scales.jpg--><div class="ws-grid">
+<div class="ws-card">
+<figure class="ws-fig"><div class="ws-frame"><img src="assets/v3/wind-site-scale.png" alt="基地周邊風環境模擬" loading="lazy"></div><figcaption>基地周邊風環境分析</figcaption></figure>
+<div class="ws-body">
+<h3>基地周邊風環境分析</h3>
+<p>建築量體會擋風，也可能在轉角處形成強風。模擬基地<span style="white-space: nowrap">周邊</span>的風場，可以檢討量體配置與植栽位置，讓廣場與<span style="white-space: nowrap">人行空間</span>維持舒適的風速。</p>
+<a class="ws-link" href="#page-case-penghu">了解詳細案例 →</a>
 </div>
-<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #224c50">
-<h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 18px; line-height: 28px; font-weight: 500; color: #122729">負壓病房氣流可視化</h3>
-<p style="font-size: 15px; line-height: 26px; color: #4a5d5f; text-wrap: pretty">負壓病房要讓空氣從乾淨的區域流向病床，再由排氣口排出，避免病毒外洩。氣流模擬能看見通風設備配置下的實際流向，找出換氣死角，確保污染物有效排除。</p>
+</div>
+<div class="ws-card">
+<figure class="ws-fig"><div class="ws-frame"><img src="assets/v3/wind-indoor-plan.jpg" alt="室內平面風速分布模擬：以顏色與箭頭呈現各房間的風速與氣流方向" loading="lazy" style="object-position: center 45%"></div><figcaption>室內平面風速分布</figcaption></figure>
+<div class="ws-body">
+<h3>室內平面風速分布</h3>
+<p>有窗不代表會通風。風要有進有出才流得動，隔間位置、開窗形式與導風設計，決定室內是否有一條「風的路徑」把熱氣帶走。</p>
+<a class="ws-link" href="#page-case-planwind">了解詳細案例 →</a>
+</div>
+</div>
+<div class="ws-card">
+<figure class="ws-fig"><div class="ws-frame ws-frame--white"><img src="assets/v3/wind-negative-pressure-ward.png" alt="汙染物排除可視化模擬：負壓病房內氣流由潔淨區流向排氣口" loading="lazy" style="object-fit: contain"></div><figcaption>汙染物排除可視化</figcaption></figure>
+<div class="ws-body">
+<h3>汙染物排除可視化</h3>
+<p>負壓病房要讓空氣從乾淨的區域流向病床，再由排氣口<span style="white-space: nowrap">排出</span>，避免病毒外洩。氣流模擬能看見通風設備配置下的實際流向，找出換氣死角，確保污染物有效排除。</p>
+<a class="ws-link" href="#page-case-qure">了解詳細案例 →</a>
+</div>
 </div>
 </div>
 </section>
@@ -1692,7 +1731,7 @@ body{overflow-x:hidden}
 <div class="cs-intro">
 <figure class="cs-hero"><img src="assets/v3/qure-prototype.jpg" alt="QurE 組合式緊急部署檢疫醫院原型屋"></figure>
 <div class="cs-side">
-<dl class="cs-info"><dt>時間</dt><dd>2020.04</dd><dt>地點</dt><dd>台南</dd><dt>委託單位</dt><dd>成功大學＆九典聯合建築師事務所</dd><dt>服務項目</dt><dd>負壓病房氣流模擬、感染控制研究</dd><dt>參與方式</dt><dd>團隊參與（公司成立前，團隊成員於成大 SBED Lab 時期參與）</dd></dl>
+<dl class="cs-info"><dt>時間</dt><dd>2020.04</dd><dt>地點</dt><dd>台南</dd><dt>委託單位</dt><dd>成功大學＆九典聯合建築師事務所</dd><dt>服務項目</dt><dd>負壓病房氣流模擬、感染控制研究</dd><dt>參與方式</dt><dd>團隊參與（公司成立前，團隊成員於成大 SBED Lab <span style="white-space: nowrap">時期參與）</span></dd></dl>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
 <ul class="hc-list cs-points"><li>換氣設備細節擬定（吹出角度／風速風量／導向氣流）</li><li>感染控制與負壓設計：病房 −27.51 Pa、前室 −25.26 Pa</li><li>守護醫護人員健康</li></ul>
@@ -1763,7 +1802,7 @@ body{overflow-x:hidden}
 <div class="cs-intro">
 <figure class="cs-hero"><img src="assets/works-card-luce.jpg" alt="東海路思義教堂熱環境改善"></figure>
 <div class="cs-side">
-<dl class="cs-info"><dt>時間</dt><dd>2015.01</dd><dt>地點</dt><dd>台中</dd><dt>委託單位</dt><dd>東海大學</dd><dt>服務項目</dt><dd>環境模擬、人體熱舒適、現場實測</dd><dt>參與方式</dt><dd>團隊參與（公司成立前，團隊成員於成大 SBED Lab 時期參與）</dd></dl>
+<dl class="cs-info"><dt>時間</dt><dd>2015.01</dd><dt>地點</dt><dd>台中</dd><dt>委託單位</dt><dd>東海大學</dd><dt>服務項目</dt><dd>環境模擬、人體熱舒適、現場實測</dd><dt>參與方式</dt><dd>團隊參與（公司成立前，團隊成員於成大 SBED Lab <span style="white-space: nowrap">時期參與）</span></dd></dl>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
 <ul class="hc-list cs-points"><li>恢復陳其寬建築師原始設計</li><li>浮力通風與風力通風結合</li><li>室內熱負荷模擬分析</li><li>空調設備出風量及角度建議</li><li>熱顯像儀表面溫度量測</li></ul>
@@ -2046,7 +2085,7 @@ body{overflow-x:hidden}
 <div class="cs-intro">
 <figure class="cs-hero"><img src="assets/works-card-taichung.jpg" alt="台中大車站計畫"></figure>
 <div class="cs-side">
-<dl class="cs-info"><dt>時間</dt><dd>2021</dd><dt>地點</dt><dd>台中</dd><dt>委託單位</dt><dd>吳嘉栩建築師事務所</dd><dt>服務項目</dt><dd>通風換氣效能分析、行車污染物模擬</dd><dt>參與方式</dt><dd>團隊參與（公司成立前，團隊成員於成大 SBED Lab 時期參與）</dd></dl>
+<dl class="cs-info"><dt>時間</dt><dd>2021</dd><dt>地點</dt><dd>台中</dd><dt>委託單位</dt><dd>吳嘉栩建築師事務所</dd><dt>服務項目</dt><dd>通風換氣效能分析、行車污染物模擬</dd><dt>參與方式</dt><dd>團隊參與（公司成立前，團隊成員於成大 SBED Lab <span style="white-space: nowrap">時期參與）</span></dd></dl>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
 <ul class="hc-list cs-points"><li>以 CFD 模擬基地周邊風環境，並分析地面層與 2 樓平台的照度分布</li><li>模擬 1F 大客車停靠區、B1 機車與 B2 汽車停車空間的風速與一氧化碳分布</li><li>地下室排風設計效益分析，避免污染物堆積</li><li>評估智慧感測器設置位置</li></ul>
@@ -2063,6 +2102,148 @@ body{overflow-x:hidden}
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
 <nav class="cs-pager" aria-label="案例切換">
 <a href="#page-case-sanchong" class="cs-pager-prev"><span>← 上一個案例</span>三重公共服務園區</a>
+<a href="#page-works" class="cs-pager-all">所有實績</a>
+<a href="#page-case-penghu" class="cs-pager-next"><span>下一個案例 →</span>澎湖北海遊客中心競圖</a>
+</nav>
+</section>
+
+<!-- 頁尾 -->
+<footer class="on-night" style="box-sizing: border-box; padding: 32px 120px 18px; background: #1b4347; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 28px; font-weight: 300; letter-spacing: 0.3em; color: #f2f7f8">昊辰永續設計</p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.24em; color: #b7b7b7">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</p>
+</div>
+<div style="grid-column: 6 / span 4; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 20px; color: #b7b7b7">
+<p>台北市萬華區西寧南路105號9樓之5</p>
+<p>TEL：<a href="tel:0222920890" style="color: #b7b7b7">02-22920890</a></p>
+<p>MAIL：<a href="mailto:haochensd@gmail.com" style="color: #b7b7b7">haochensd@gmail.com</a></p>
+</div>
+<div style="grid-column: 10 / span 3; justify-self: end; align-self: start; position: relative; top: -4px; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 20px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
+</div>
+<div style="padding-top: 14px; border-top: 1px solid rgba(183, 183, 183, 0.3); font-size: 11px; line-height: 16px; color: #b7b7b7">© 2026 昊辰永續設計顧問有限公司</div>
+</footer>
+
+</div>
+</div>
+<div class="page" id="page-case-penghu" data-page="case-penghu" hidden>
+<div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
+<!-- 導覽列 -->
+<header class="site-header" style="height: 56px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between">
+<a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal-header.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 33px; width: 142px; display: block"></a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
+</nav>
+</header>
+
+<!-- 案例頁（2026-12-04 新增）：澎湖北海遊客中心競圖。資料與圖出自 案例簡報/@202611_…整合版.pptx 第 121、122 頁 -->
+<section style="box-sizing: border-box; padding: 40px 120px 0; background: #ffffff; position: relative">
+<svg class="hs-path" width="285" height="120" viewBox="0 0 285 120" aria-hidden="true"><g fill="none" stroke="url(#hsLine)" stroke-width="1"><circle cx="335" cy="731.1" r="696.9"></circle></g><g class="hs-sun" style="--i: 0"><circle class="hs-glow" cx="67.4" cy="87.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="67.4" cy="87.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 1"><circle class="hs-glow" cx="138.0" cy="62.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="138.0" cy="62.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 2"><circle class="hs-glow" cx="210.8" cy="45.4" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="210.8" cy="45.4" r="5.5"></circle></g></svg>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 36px; border-bottom: 1px solid #d5dfe0">
+<h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 44px; line-height: 56px; font-weight: 300; letter-spacing: 0.06em; color: #122729; text-wrap: balance">澎湖北海遊客中心競圖</h1>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 4px 0; background: #224c50"></span>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f; max-width: 760px; text-wrap: balance">因應澎湖強風的風環境模擬與室內通風設計，作品獲 2020 英國 WAN Awards 銀獎。</p>
+</div>
+</section>
+
+<section style="box-sizing: border-box; padding: 64px 120px 96px; background: #ffffff">
+<div class="cs-intro">
+<figure class="cs-hero"><img src="assets/works-card-penghu.jpg" alt="澎湖北海遊客中心競圖效果圖"></figure>
+<div class="cs-side">
+<dl class="cs-info"><dt>時間</dt><dd>2020</dd><dt>地點</dt><dd>澎湖</dd><dt>委託單位</dt><dd>潘冀聯合建築師事務所</dd><dt>服務項目</dt><dd>風環境模擬、室內通風</dd><dt>獲獎</dt><dd>2020 英國 WAN Awards 銀獎</dd><dt>參與方式</dt><dd>團隊參與（公司成立前，團隊成員於成大 SBED Lab <span style="white-space: nowrap">時期參與）</span></dd></dl>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
+<ul class="hc-list cs-points"><li>分析澎湖全年與各季節風況，提出應對強風的設計策略</li><li>模擬基地周邊風場，營造舒適的戶外活動廣場</li><li>塔樓傾斜設計，引導氣流、提升室內換氣效益</li></ul>
+</div>
+</div>
+</div>
+</section>
+
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 40px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">分析成果</h2>
+<div class="cs-gallery"><figure class="cs-fig cs-fig--wide"><img src="assets/case-penghu-windrose.jpg" alt="澎湖全年與冷季、熱季、涼季風花圖，以北北東風為主" loading="lazy"><figcaption>基地氣候分析：全年與各季節風花圖</figcaption></figure><figure class="cs-fig"><img src="assets/case-penghu.jpg" alt="塔樓剖面風速、室內平面風速與基地周邊風場模擬結果，附風速色階" loading="lazy"><figcaption>風環境模擬：塔樓剖面、室內平面與基地周邊風速分布</figcaption></figure><figure class="cs-fig"><img src="assets/case-penghu-tower.jpg" alt="塔樓傾斜設計示意：氣流由室內經塔樓向上排出" loading="lazy"><figcaption>塔樓傾斜設計，引導氣流提升室內換氣</figcaption></figure></div>
+</section>
+
+<section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
+<nav class="cs-pager" aria-label="案例切換">
+<a href="#page-case-taichung" class="cs-pager-prev"><span>← 上一個案例</span>台中大車站計畫</a>
+<a href="#page-works" class="cs-pager-all">所有實績</a>
+<a href="#page-case-planwind" class="cs-pager-next"><span>下一個案例 →</span>平面風速分析（案名待補）</a>
+</nav>
+</section>
+
+<!-- 頁尾 -->
+<footer class="on-night" style="box-sizing: border-box; padding: 32px 120px 18px; background: #1b4347; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 28px; font-weight: 300; letter-spacing: 0.3em; color: #f2f7f8">昊辰永續設計</p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.24em; color: #b7b7b7">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</p>
+</div>
+<div style="grid-column: 6 / span 4; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 20px; color: #b7b7b7">
+<p>台北市萬華區西寧南路105號9樓之5</p>
+<p>TEL：<a href="tel:0222920890" style="color: #b7b7b7">02-22920890</a></p>
+<p>MAIL：<a href="mailto:haochensd@gmail.com" style="color: #b7b7b7">haochensd@gmail.com</a></p>
+</div>
+<div style="grid-column: 10 / span 3; justify-self: end; align-self: start; position: relative; top: -4px; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 20px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
+</div>
+<div style="padding-top: 14px; border-top: 1px solid rgba(183, 183, 183, 0.3); font-size: 11px; line-height: 16px; color: #b7b7b7">© 2026 昊辰永續設計顧問有限公司</div>
+</footer>
+
+</div>
+</div>
+<div class="page" id="page-case-planwind" data-page="case-planwind" hidden>
+<div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
+<!-- 導覽列 -->
+<header class="site-header" style="height: 56px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between">
+<a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal-header.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 33px; width: 142px; display: block"></a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
+</nav>
+</header>
+
+<!-- 案例頁（2026-12-04 新增）：平面風速分析。案名與資料待使用者提供；目前只有建築環境模擬頁那張室內平面風速分布圖 -->
+<section style="box-sizing: border-box; padding: 40px 120px 0; background: #ffffff; position: relative">
+<svg class="hs-path" width="285" height="120" viewBox="0 0 285 120" aria-hidden="true"><g fill="none" stroke="url(#hsLine)" stroke-width="1"><circle cx="335" cy="731.1" r="696.9"></circle></g><g class="hs-sun" style="--i: 0"><circle class="hs-glow" cx="67.4" cy="87.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="67.4" cy="87.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 1"><circle class="hs-glow" cx="138.0" cy="62.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="138.0" cy="62.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 2"><circle class="hs-glow" cx="210.8" cy="45.4" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="210.8" cy="45.4" r="5.5"></circle></g></svg>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 36px; border-bottom: 1px solid #d5dfe0">
+<h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 44px; line-height: 56px; font-weight: 300; letter-spacing: 0.06em; color: #122729; text-wrap: balance">平面風速分析（案名待補）</h1>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 4px 0; background: #224c50"></span>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f; max-width: 760px; text-wrap: balance">以 CFD 模擬室內平面的風速與氣流方向，檢討隔間、開窗與導風設計。</p>
+</div>
+</section>
+
+<section style="box-sizing: border-box; padding: 64px 120px 96px; background: #ffffff">
+<div class="cs-intro">
+<figure class="cs-hero"><img src="assets/v3/wind-indoor-plan.jpg" alt="室內平面風速分布模擬：以顏色與箭頭呈現各房間的風速與氣流方向" style="object-position: center 45%"></figure>
+<div class="cs-side">
+<dl class="cs-info"><dt>時間</dt><dd><span class="cs-pending">待補</span></dd><dt>地點</dt><dd><span class="cs-pending">待補</span></dd><dt>委託單位</dt><dd><span class="cs-pending">待補</span></dd><dt>服務項目</dt><dd>室內平面風速分布模擬</dd></dl>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
+<div class="v3-ph" style="min-height: 120px">待補｜案例說明與成果數據</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 40px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">分析成果</h2>
+<div class="cs-gallery"><div class="v3-ph cs-fig cs-fig--wide" style="aspect-ratio: 3 / 1">待補圖片｜分析成果</div></div>
+</section>
+
+<section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
+<nav class="cs-pager" aria-label="案例切換">
+<a href="#page-case-penghu" class="cs-pager-prev"><span>← 上一個案例</span>澎湖北海遊客中心競圖</a>
 <a href="#page-works" class="cs-pager-all">所有實績</a>
 <a href="#page-case-shalun" class="cs-pager-next"><span>下一個案例 →</span>沙崙智慧綠能循環住宅</a>
 </nav>
@@ -2132,7 +2313,7 @@ body{overflow-x:hidden}
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
 <nav class="cs-pager" aria-label="案例切換">
-<a href="#page-case-taichung" class="cs-pager-prev"><span>← 上一個案例</span>台中大車站計畫</a>
+<a href="#page-case-planwind" class="cs-pager-prev"><span>← 上一個案例</span>平面風速分析（案名待補）</a>
 <a href="#page-works" class="cs-pager-all">所有實績</a>
 <a href="#page-case-yunlin" class="cs-pager-next"><span>下一個案例 →</span>雲林環保局大樓</a>
 </nav>
