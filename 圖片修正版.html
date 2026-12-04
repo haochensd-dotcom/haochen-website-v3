@@ -76,7 +76,7 @@ body{overflow-x:hidden}
 .page > div > :is(section,footer,header.site-header):not(#top)::before{right:100%}
 .page > div > :is(section,footer,header.site-header):not(#top)::after{left:100%}
 /* 風花圖輪播（2026-12-02） */
-.wr-stage{position:relative;aspect-ratio:1600/929}
+.wr-stage{position:relative;aspect-ratio:1600/929;mix-blend-mode:multiply;isolation:isolate}/* 2026-12-04 所在區塊改淡青灰底，白底圖用 multiply 融入 */
 .wr-stage img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s ease;pointer-events:none}
 .wr-stage img.is-prev{opacity:1;z-index:1;transition:none}
 .wr-stage img.is-active{opacity:1;z-index:2}
@@ -723,11 +723,12 @@ body{overflow-x:hidden}
 
 <section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
 <div style="grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">太陽日射與光環境</h2>
-<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">量體配置布局，健康節能並重</p>
+<!-- 2026-12-04 太陽日射拆成兩段：本段只講日射熱（熱輻射），採光／眩光移到下一段「自然採光與光環境」 -->
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">太陽日射與熱環境</h2>
+<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">量體配置與遮陽，降低日射熱負荷</p>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">陽光是免費的照明，也是台灣建築夏季主要的熱來源之一。適度的日光讓室內<span style="white-space: nowrap">明亮</span>、有益身心；但直射在屋頂、外牆與窗戶上的日射熱，會讓室內升溫、<span style="white-space: nowrap">冷氣耗電</span>增加。</p><!-- 2026-12-04 依使用者：不手動分行，自然換行，但「明亮」「冷氣耗電」綁住不拆開 -->
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">透過全年太陽軌跡分析，可以掌握太陽在不同季節、不同時刻的位置，檢討量體<span style="white-space: nowrap">配置</span>是否遮擋了戶外空間的日照，或讓某些立面曬得特別兇。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">陽光是台灣建築夏季主要的熱來源之一。直射在屋頂、外牆與窗戶上的日射熱，<span style="white-space: nowrap">會讓</span>室內升溫、冷氣耗電增加，也讓戶外廣場與步道曬得難以停留。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">透過全年太陽軌跡分析，可以掌握太陽在不同季節、不同時刻的位置，找出哪些<span style="white-space: nowrap">立面</span>、哪些時段日曬最強，檢討量體配置是否讓特定立面或戶外空間長時間曝曬。</p>
 <p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">進一步模擬外殼接收的日射量（kWh/m²，即每平方公尺外牆、屋頂累積接收多少太陽熱能），就能量化比較不同遮陽設計的效果。</p>
 </div>
 <!-- 2026-12-04 外殼日射模擬兩張圖從右欄移到內文下方並排 -->
@@ -739,8 +740,25 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<!-- 2026-12-02 順序調整後接在「太陽日射與光環境」（白底）之後：上方留白 0，兩段間距 96px -->
-<section style="box-sizing: border-box; padding: 0 120px 96px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
+<!-- 2026-12-04 新增：自然採光與光環境（文字為草稿，待使用者提供圖片與修改內容）。接在「太陽日射與熱環境」（白底）之後：上方留白 0，兩段間距 96px -->
+<section style="box-sizing: border-box; padding: 0 120px 96px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<div style="grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 8px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">自然採光與光環境</h2>
+<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">引入日光，明亮舒適不刺眼</p>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">日光是最好的照明。適度的自然採光讓室內明亮、有益身心，也能減少白天開燈的用電。但光線並非越多越好：窗邊過亮、室內深處過暗，或陽光直射造成的眩光，都會影響閱讀、辦公與使用電腦的舒適度。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">透過採光模擬，可以計算室內各處的照度（lux）與日光分布，檢討工作桌面是否<span style="white-space: nowrap">達到</span>合適的亮度，並評估一年之中有多少時間只靠自然光就足夠。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">再進一步分析眩光發生的位置與時段，搭配開窗大小、遮陽板、百葉與室內配置的調整，就能在引入充足日光的同時避免刺眼，打造舒適又節能的室內光環境。</p>
+</div>
+</div>
+<!-- 圖片佔位框：使用者提供採光／眩光模擬圖後換掉 -->
+<div style="grid-column: 7 / span 6; padding-top: 87px; padding-left: 24px">
+<div style="aspect-ratio: 4 / 3; border: 1px dashed #73a0a5; background: #f2f7f8; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 20px; color: #5f7274">圖片待提供（室內採光、眩光模擬）</div>
+</div>
+</section>
+
+<!-- 2026-12-04 改淡青灰底（與「不同尺度風環境」同色），接在白底的「自然採光與光環境」之後：上下留白 96px -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
 <div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">台灣的風環境</h2>
 <p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">因地制宜，不能只看季風</p>
@@ -764,7 +782,8 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
+<!-- 2026-12-04 接在同色（淡青灰）的「台灣的風環境」之後：上方留白 0 -->
+<section style="box-sizing: border-box; padding: 0 120px 96px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
 <header style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">不同尺度風環境</h2>
 <p style="margin-top: 8px; max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">掌握氣流走向，提升通風效益</p>
