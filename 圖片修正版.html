@@ -722,20 +722,20 @@ body{overflow-x:hidden}
 </section>
 
 <section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
-<div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">太陽日射與光環境</h2>
 <p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">量體配置布局，健康節能並重</p>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">陽光是免費的照明，也是台灣建築夏季主要的熱來源之一。適度的日光讓室內明亮、有益身心；但直射在屋頂、外牆與窗戶上的日射熱，會讓室內升溫、冷氣耗電增加。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">陽光是免費的照明，也是台灣建築夏季主要的熱來源之一。適度的日光讓室內明亮、有益身心；但直射在屋頂、外牆與窗戶上的日射熱，會讓室內升溫、冷氣<span style="white-space: nowrap">耗電增加。</span></p>
 <p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">透過全年太陽軌跡分析，可以掌握太陽在不同季節、不同時刻的位置，檢討量體配置是否遮擋了戶外空間的日照，或讓某些立面曬得特別兇。</p>
 <p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">進一步模擬外殼接收的日射量（kWh/m²，即每平方公尺外牆、屋頂累積接收多少太陽熱能），就能量化比較不同遮陽設計的效果。</p>
 </div>
 <!-- 2026-12-04 外殼日射模擬兩張圖從右欄移到內文下方並排 -->
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 32px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-base-case.jpg" alt="外殼熱輻射模擬－基準案" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274"><span style="white-space: nowrap">基準案</span>　<span style="white-space: nowrap">306 kWh/m²</span></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-louvers.jpg" alt="外殼熱輻射模擬－增加各層樓隔柵" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274"><span style="white-space: nowrap">增加各層樓隔柵</span>　<span style="white-space: nowrap">218 kWh/m²（−28.8%）</span></figcaption></figure></div>
 </div>
-<!-- 2026-12-04 太陽軌跡圖上緣對齊左側內文第一行字的上緣（內文段落距欄頂 100px＋行高上半部 7px） -->
-<div style="grid-column: 6 / span 7; padding-top: 107px">
-<!--v3:assets/sim-sun-light.jpg--><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/sun-path-analysis.jpg" alt="基地全年太陽軌跡與日射分析" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">室外日照：全年太陽軌跡分析</figcaption></figure>
+<!-- 2026-12-04 太陽軌跡圖上緣對齊左側內文第一行字的上緣（內文段落距欄頂 100px＋行高上半部 7px）；圖寬縮為 6 欄，高度不變，從左側（只有周邊建物）裁掉 -->
+<div style="grid-column: 7 / span 6; padding-top: 107px">
+<!--v3:assets/sim-sun-light.jpg--><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/sun-path-analysis.jpg" alt="基地全年太陽軌跡與日射分析" loading="lazy" style="width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: right center; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">室外日照：全年太陽軌跡分析</figcaption></figure>
 </div>
 </section>
 
