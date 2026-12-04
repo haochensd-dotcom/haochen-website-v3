@@ -413,7 +413,7 @@ body{overflow-x:hidden}
 <header style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">顧問實績</h2>
 </header>
-<!-- 12 案＋2 格預留：上排左大卡＋右 2×2（檢疫醫院、東海教堂／和順、中油桃廠），下排 3 張一排、共 3 排（三重、台中、沙崙／雲林、台中商銀、待定方案／澎湖競圖＋2 格預留給之後補的競圖案）。平面風速頁不放首頁（2026-12-04 使用者調整），由建築環境模擬頁連入；每張連到自己的案例頁 #page-case-xxx。沒有圖的卡片先顯示「圖片待補」 -->
+<!-- 12 案＋2 格預留：上排左大卡＋右 2×2（檢疫醫院、東海教堂／和順、中油桃廠），下排 3 張一排、共 3 排（三重、台中、沙崙／雲林、台中商銀、平面風速／澎湖競圖＋2 格預留給之後補的競圖案）。2026-12-04 依使用者：平面風速換掉「待定方案」（待定方案頁仍在檔案中，但首頁與案例切換都不再連到它）；每張連到自己的案例頁 #page-case-xxx。沒有圖的卡片先顯示「圖片待補」 -->
 <div class="wk-grid">
 <a class="wk-card wk-card--big" href="#page-case-railway">
 <img src="assets/works-card-railway.jpg" alt="鐵路地下化園道設計" loading="lazy">
@@ -465,10 +465,10 @@ body{overflow-x:hidden}
 <span class="wk-tags"></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">台中商銀</span></span>
 </a>
-<a class="wk-card wk-card--wide wk-card--empty" href="#page-case-tbd">
-<span class="wk-ph">圖片待補</span>
+<a class="wk-card wk-card--wide" href="#page-case-planwind">
+<img src="assets/v3/wind-indoor-plan.jpg" alt="室內平面風速分布模擬" loading="lazy" style="object-position: center 45%">
 <span class="wk-tags"></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-<span class="wk-text"><span class="wk-name">待定方案</span></span>
+<span class="wk-text"><span class="wk-name">平面風速分析（案名待補）</span><span class="wk-services">室內平面風速分布模擬</span></span>
 </a>
 <a class="wk-card wk-card--wide" href="#page-case-penghu">
 <img src="assets/works-card-penghu.jpg" alt="澎湖北海遊客中心競圖" loading="lazy">
@@ -1681,7 +1681,7 @@ body{overflow-x:hidden}
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
 <nav class="cs-pager" aria-label="案例切換">
-<a href="#page-case-planwind" class="cs-pager-prev"><span>← 上一個案例</span>平面風速分析（案名待補）</a>
+<a href="#page-case-penghu" class="cs-pager-prev"><span>← 上一個案例</span>澎湖北海遊客中心競圖</a>
 <a href="#page-works" class="cs-pager-all">所有實績</a>
 <a href="#page-case-qure" class="cs-pager-next"><span>下一個案例 →</span>組合式檢疫醫院 QurE</a>
 </nav>
@@ -2177,9 +2177,9 @@ body{overflow-x:hidden}
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
 <nav class="cs-pager" aria-label="案例切換">
-<a href="#page-case-tbd" class="cs-pager-prev"><span>← 上一個案例</span>待定方案</a>
+<a href="#page-case-planwind" class="cs-pager-prev"><span>← 上一個案例</span>平面風速分析（案名待補）</a>
 <a href="#page-works" class="cs-pager-all">所有實績</a>
-<a href="#page-case-planwind" class="cs-pager-next"><span>下一個案例 →</span>平面風速分析（案名待補）</a>
+<a href="#page-case-railway" class="cs-pager-next"><span>下一個案例 →</span>鐵路地下化園道設計</a>
 </nav>
 </section>
 
@@ -2248,9 +2248,9 @@ body{overflow-x:hidden}
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
 <nav class="cs-pager" aria-label="案例切換">
-<a href="#page-case-penghu" class="cs-pager-prev"><span>← 上一個案例</span>澎湖北海遊客中心競圖</a>
+<a href="#page-case-tcbank" class="cs-pager-prev"><span>← 上一個案例</span>台中商銀</a>
 <a href="#page-works" class="cs-pager-all">所有實績</a>
-<a href="#page-case-railway" class="cs-pager-next"><span>下一個案例 →</span>鐵路地下化園道設計</a>
+<a href="#page-case-penghu" class="cs-pager-next"><span>下一個案例 →</span>澎湖北海遊客中心競圖</a>
 </nav>
 </section>
 
@@ -2460,7 +2460,7 @@ body{overflow-x:hidden}
 <nav class="cs-pager" aria-label="案例切換">
 <a href="#page-case-yunlin" class="cs-pager-prev"><span>← 上一個案例</span>雲林環保局大樓</a>
 <a href="#page-works" class="cs-pager-all">所有實績</a>
-<a href="#page-case-tbd" class="cs-pager-next"><span>下一個案例 →</span>待定方案</a>
+<a href="#page-case-planwind" class="cs-pager-next"><span>下一個案例 →</span>平面風速分析（案名待補）</a>
 </nav>
 </section>
 
