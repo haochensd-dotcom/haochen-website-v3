@@ -789,21 +789,22 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<!-- 2026-12-04 改淡青灰底（與「不同尺度風環境」同色），接在白底的「自然採光與光環境」之後：上下留白 96px -->
-<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
+<!-- 2026-12-04 改淡青灰底（與「不同尺度風環境」同色），接在白底的「自然採光與光環境」之後：上下留白 96px。
+     同日風花圖改成上緣對齊左側內文第一行字的上緣（右欄上方留 107px），左右欄都靠上 -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
 <div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">台灣的風環境</h2>
 <p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">因地制宜，不能只看季風</p>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">談到台灣的風，大家最熟悉的是「冬天吹東北季風、夏天吹西南季風」，許多建築設計也以此作為通風規劃的依據。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">談到台灣的風場，大家最熟悉的是「冬天吹東北季風、夏天吹<span style="white-space: nowrap">西南季風</span>」，許多建築設計也以此作為通風規劃的依據。</p>
 <p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">但台灣地形高低起伏劇烈，中央山脈縱貫南北，盆地、河谷與海岸交錯。季風吹進島內後，會被山脈阻擋、沿著河谷轉向；沿海地區白天吹海風、夜晚吹陸風；基地周邊的建築、街道與植栽，也會讓風轉彎、加速或停滯。</p>
 <p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">因此，即使在同一座城市，不同地點、不同季節的實際風向也可能差很多。先釐清基地真正的風況，再搭配合宜的建築配置與開口設計，才能把這份潛力發揮出來。</p>
 </div>
 </div>
-<div style="grid-column: 6 / span 7; align-self: end">
+<div style="grid-column: 6 / span 7; padding-top: 107px">
 <!-- 風花圖輪播（2026-12-02）：全年（無箭頭→有箭頭）→夏季夜間（無箭頭→有箭頭），各 3 秒、12 秒循環。
      圖出自 案例簡報/@202611_…整合版.pptx 第 103、104 頁（隱藏標題與風向箭頭群組後匯出；「全年／夏季夜間風花圖」改成兩行「桃園地區（換行）…風花圖」並移到右下角；夏季夜間箭頭改淡紅 #e47e62；裁掉頁面細線、LOGO 與高程圖例） -->
-<figure style="width: 95%; margin: 0 0 0 auto; position: relative; top: 36px">
+<figure style="width: 95%; margin: 0 0 0 auto">
 <div class="wr-stage">
 <img src="assets/sim-windrose-annual-plain.jpg" alt="桃園地區各氣象站全年風花圖，中間為地形底圖" class="is-active" loading="lazy" draggable="false">
 <img src="assets/sim-windrose-annual-arrows.jpg?v=20261204" alt="桃園地區各氣象站全年風花圖，中間地形圖加上主要風向箭頭" loading="lazy" draggable="false">
@@ -814,36 +815,36 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<!-- 2026-12-04 接在同色（淡青灰）的「台灣的風環境」之後：上方留白 0 -->
+<!-- 2026-12-04 接在同色（淡青灰）的「台灣的風環境」之後：上方留白 0（風花圖不再往下超出，兩段間距＝上一段下方留白 96px） -->
 <section style="box-sizing: border-box; padding: 0 120px 96px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
 <!-- 2026-12-04 標題區改成與其他段落相同的格式（寬 6 欄＝588px）；下方 3 張分類卡滑過時圖片微微放大（同首頁音光熱氣），並各自連到案例頁 -->
 <div style="width: 588px; display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">不同尺度風環境</h2>
 <p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">掌握氣流走向，提升通風效益</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">風的課題有大有小：大到整個街區的氣流走向，小到一間病房裡的空氣流動。<span style="white-space: nowrap">尺度不同</span>，關心的問題與模擬方式也不同。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">風對建築的影響，會隨著尺度而不同。在基地尺度，建築量體與周邊地形決定戶外的風速與風向；在建築內部，隔間與開窗決定室內能否順暢通風；到了<span style="white-space: nowrap">單一空間</span>，氣流的走向更關係到汙染物能否有效排除。不同尺度的課題，需要搭配不同的模擬方法與評估方式。</p>
 </div>
 <!--v3:assets/sim-wind-scales.jpg--><div class="ws-grid">
 <div class="ws-card">
-<figure class="ws-fig"><div class="ws-frame"><img src="assets/v3/wind-site-scale.png" alt="基地周邊風環境模擬" loading="lazy"></div><figcaption>基地周邊風環境分析</figcaption></figure>
+<figure class="ws-fig"><div class="ws-frame"><img src="assets/v3/wind-site-scale.png" alt="基地周邊風環境模擬" loading="lazy"></div><figcaption>環境風場分析</figcaption></figure>
 <div class="ws-body">
 <h3>基地周邊風環境分析</h3>
-<p>建築量體會擋風，也可能在轉角處形成強風。模擬基地<span style="white-space: nowrap">周邊</span>的風場，可以檢討量體配置與植栽位置，讓廣場與<span style="white-space: nowrap">人行空間</span>維持舒適的風速。</p>
+<p>建築量體會改變周邊的風：可能擋住通風，也可能在轉角或棟距之間形成強風。模擬基地周邊的風場，可以檢討<span style="white-space: nowrap">量體配置</span>、開放空間與植栽位置，讓廣場與人行空間維持<span style="white-space: nowrap">舒適</span>的風速。</p>
 <a class="ws-link" href="#page-case-penghu">了解詳細案例 →</a>
 </div>
 </div>
 <div class="ws-card">
 <figure class="ws-fig"><div class="ws-frame"><img src="assets/v3/wind-indoor-plan.jpg" alt="室內平面風速分布模擬：以顏色與箭頭呈現各房間的風速與氣流方向" loading="lazy" style="object-position: center 45%"></div><figcaption>室內平面風速分布</figcaption></figure>
 <div class="ws-body">
-<h3>室內平面風速分布</h3>
-<p>有窗不代表會通風。風要有進有出才流得動，隔間位置、開窗形式與導風設計，決定室內是否有一條「風的路徑」把熱氣帶走。</p>
+<h3>通風效益評估</h3>
+<p>有窗不代表會通風。風要有進有出才流得動；模擬<span style="white-space: nowrap">室內平面</span>的風速分布，可以評估隔間位置、開窗形式與<span style="white-space: nowrap">導風設計</span>的通風效益，讓室內形成一條把熱氣帶走的<span style="white-space: nowrap">「風的路徑」。</span></p>
 <a class="ws-link" href="#page-case-planwind">了解詳細案例 →</a>
 </div>
 </div>
 <div class="ws-card">
-<figure class="ws-fig"><div class="ws-frame ws-frame--white"><img src="assets/v3/wind-negative-pressure-ward.png" alt="汙染物排除可視化模擬：負壓病房內氣流由潔淨區流向排氣口" loading="lazy" style="object-fit: contain"></div><figcaption>汙染物排除可視化</figcaption></figure>
+<figure class="ws-fig"><div class="ws-frame ws-frame--white"><img src="assets/v3/wind-negative-pressure-ward.png" alt="汙染物排除可視化模擬：負壓病房內氣流由潔淨區流向排氣口" loading="lazy" style="object-fit: contain"></div><figcaption>負壓病房氣流可視化</figcaption></figure>
 <div class="ws-body">
 <h3>汙染物排除可視化</h3>
-<p>負壓病房要讓空氣從乾淨的區域流向病床，再由排氣口<span style="white-space: nowrap">排出</span>，避免病毒外洩。氣流模擬能看見通風設備配置下的實際流向，找出換氣死角，確保汙染物有效排除。</p>
+<p>在負壓病房、實驗室這類需要控制空氣品質的空間，氣流的方向比風量更關鍵。模擬可以看見空氣如何從<span style="white-space: nowrap">潔淨區</span><span style="white-space: nowrap">流向</span>排氣口，找出換氣死角，確保汙染物<span style="white-space: nowrap">有效排除</span>、<span style="white-space: nowrap">不會外洩</span>。</p>
 <a class="ws-link" href="#page-case-qure">了解詳細案例 →</a>
 </div>
 </div>
