@@ -733,8 +733,8 @@ body{overflow-x:hidden}
 <!-- 2026-12-04 外殼日射模擬兩張圖從右欄移到內文下方並排 -->
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 32px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-base-case.jpg" alt="外殼熱輻射模擬－基準案" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274"><span style="white-space: nowrap">基準案</span>　<span style="white-space: nowrap">306 kWh/m²</span></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-louvers.jpg" alt="外殼熱輻射模擬－增加各層樓格柵" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274"><span style="white-space: nowrap">增加各層樓格柵</span>　<span style="white-space: nowrap">218 kWh/m²（−28.8%）</span></figcaption></figure></div>
 </div>
-<!-- 2026-12-04 太陽軌跡圖上緣對齊左側內文第一行字的上緣（內文段落距欄頂 100px＋行高上半部 7px）；下緣對齊左側兩張外殼圖下緣（圖框撐滿整列高度）；圖放大填滿後左右兩側都裁掉周邊建物，太陽軌跡完整保留；左側內縮 24px，與外殼圖間距 48px -->
-<div style="grid-column: 7 / span 6; align-self: stretch; padding-top: 107px; padding-left: 24px; display: flex; flex-direction: column">
+<!-- 2026-12-04 太陽軌跡圖上緣原本對齊左側內文第一行字的上緣（107px），依使用者再往上加高 20px（87px）；下緣對齊左側兩張外殼圖下緣（圖框撐滿整列高度）；圖放大填滿後左右兩側都裁掉周邊建物，太陽軌跡完整保留；左側內縮 24px，與外殼圖間距 48px -->
+<div style="grid-column: 7 / span 6; align-self: stretch; padding-top: 87px; padding-left: 24px; display: flex; flex-direction: column">
 <!--v3:assets/sim-sun-light.jpg--><figure style="flex: 1; margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="position: relative; flex: 1; min-height: 0; overflow: hidden"><img src="assets/v3/sun-path-analysis.jpg" alt="基地全年太陽軌跡與日射分析" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55.5% center; display: block"></div><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">室外日照：全年太陽軌跡分析</figcaption></figure>
 </div>
 </section>
