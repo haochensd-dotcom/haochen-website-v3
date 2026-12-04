@@ -231,8 +231,8 @@ body{overflow-x:hidden}
 <style>
 /* 建築環境模擬頁「不同尺度風環境」分類卡（2026-12-04）：滑過（或鍵盤聚焦到連結）時圖片微微放大，同首頁音光熱氣 */
 .ws-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
-.ws-card{display:flex;flex-direction:column;gap:48px}
-.ws-fig{margin:0;display:flex;flex-direction:column;gap:8px}
+.ws-card{display:flex;flex-direction:column;gap:24px}/* 2026-12-04 圖與底線間距 48→24px */
+.ws-fig{margin:24px 0 0;display:flex;flex-direction:column;gap:8px}/* 2026-12-04 圖下移 24px，底線位置不變 */
 .ws-frame{aspect-ratio:553/442;overflow:hidden}
 .ws-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .ws-frame--white{mix-blend-mode:multiply}
@@ -821,7 +821,7 @@ body{overflow-x:hidden}
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">不同尺度風環境</h2>
 <p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">掌握氣流走向，提升通風效益</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">風對建築的影響，會隨著尺度而不同。在基地尺度，建築量體與周邊地形決定整個場域的風速與風向；在建築尺度，隔間與開口位置決定室內能否順暢通風；到了<span style="white-space: nowrap">單一空間</span>，氣流走向與空間物件配置則關係到空氣循環、汙染物能否有效排除。不同尺度的課題，需要搭配不同的模擬方法與評估方式。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">風對建築的影響，會隨著尺度而不同。在基地尺度，建築量體與周邊地形決定整個場域的風速與風向；在建築尺度，隔間與開口位置決定室內能否順暢通風；<span style="white-space: nowrap">到了單一空間</span>，氣流走向與空間物件配置則關係到空氣循環、汙染物能否有效排除。不同尺度的課題，需要搭配不同的模擬方法與評估方式。</p>
 </div>
 <!--v3:assets/sim-wind-scales.jpg--><div class="ws-grid">
 <div class="ws-card">
