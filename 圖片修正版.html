@@ -626,6 +626,10 @@ body{overflow-x:hidden}
 /* 三張大圖統一 450×360（5:4）：基地原圖即 5:4；空間左右各裁約 8px 白邊；建築用 5:4 裁切圖 */
 .sm-scale-panel .ws-frame{height:360px;aspect-ratio:auto}
 .sm-scale-panel .ws-frame img{object-fit:cover !important}
+/* 空間尺度圖縮成 85%（382.5×306），上下各補 27px，切換分頁時整塊高度不跳動；圖說仍貼齊圖片右下角 */
+#sm-scale-panel-2 .ws-frame,#sm-scale-panel-2 figcaption{width:382.5px}
+#sm-scale-panel-2 .ws-frame{height:306px}
+#sm-scale-panel-2 figure{padding:27px 0}
 /* 人體熱舒適：大圖縮成原本 85%（792→673px），右側數字卡填滿其餘寬度 */
 .sm-thermal-row{display:grid;grid-template-columns:673px minmax(0,1fr);column-gap:48px;align-items:center}
 .sm-thermal-row .sm-hdesc{text-wrap:nowrap}
