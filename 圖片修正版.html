@@ -459,6 +459,64 @@ body{overflow-x:hidden}
 .sm-pet-marker i{width:0;height:0;border:6px solid transparent;border-top:7px solid #122729;border-bottom:0}
 @media (prefers-reduced-motion: reduce){.sm-bar i{transform:none;transition:none}.sm-cell,.sm-pet-marker{transition:none}}
 </style>
+<style>
+/* 建築環境模擬頁重新排版（2026-12-09）：淡入、流程、溫度圖切換、尺度分頁、案例 */
+.sm-rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.sm-rv.is-in{opacity:1;transform:none}
+.sm-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative}
+.sm-steps::before{content:"";position:absolute;left:24px;right:calc(20% - 4px);top:23px;height:1px;background:#73a0a5;transform-origin:left;transform:scaleX(0);transition:transform 1.6s ease}
+.sm-steps.is-in::before{transform:scaleX(1)}
+.sm-steps > li{position:relative;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i) * .25s + .1s)}
+.sm-steps.is-in > li{opacity:1;transform:none}
+.sm-step-no{width:48px;height:48px;box-sizing:border-box;border-radius:50%;border:1px solid #224c50;background:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:16px;color:#224c50;margin-bottom:8px;transition:background-color .3s ease,color .3s ease}
+.sm-steps > li:hover .sm-step-no{background:#224c50;color:#f2f7f8}
+.sm-steps h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:18px;line-height:28px;font-weight:500;color:#122729}
+.sm-steps p{font-size:14px;line-height:22px;color:#4a5d5f;text-wrap:pretty}
+.sm-heat{position:relative;aspect-ratio:1929/530;mix-blend-mode:multiply}
+.sm-heat img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s ease}
+.sm-heat img.is-on{opacity:1}
+.sm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sm-stat{display:flex;flex-direction:column;gap:4px;padding:18px 20px;background:#ffffff;border-radius:6px}
+.sm-stat .sm-num{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:34px;line-height:42px;font-weight:300;color:#224c50}
+.sm-stat .sm-num small{margin-left:4px;font-size:16px}
+.sm-stat p{font-size:13px;line-height:20px;color:#4a5d5f}
+.sm-photo{margin:0;display:flex;flex-direction:column;gap:8px}
+.sm-photo div{overflow:hidden;border-radius:6px;aspect-ratio:3/2}
+.sm-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 62%;transition:transform .6s ease}
+.sm-photo:hover img{transform:scale(1.04)}
+.sm-cap{font-size:13px;line-height:20px;color:#5f7274}
+.sm-metric{display:flex;flex-direction:column;gap:20px;padding:28px;background:#f2f7f8;border-radius:6px}
+.sm-metric h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:30px;font-weight:500;color:#122729}
+.sm-metric .sm-big{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:56px;line-height:64px;font-weight:300;color:#224c50}
+.sm-metric .sm-big small{margin-left:6px;font-size:22px}
+.sm-day2{display:flex;flex-direction:column;gap:16px;padding:28px;background:#ffffff;border-radius:6px}
+.sm-day2 .sm-plan{border-color:#e6eeef}
+.sm-scale-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sm-scale-tab{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;column-gap:16px;padding:12px;background:#ffffff;border:1px solid #d5dfe0;border-radius:6px;transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+.sm-scale-tab:hover{border-color:#73a0a5;transform:translateY(-2px)}
+.sm-scale-tab[aria-selected="true"]{border-color:#224c50;box-shadow:inset 0 -3px 0 #224c50}
+.sm-scale-tab:focus-visible{outline:2px solid #41787d;outline-offset:2px}
+.sm-scale-tab img{width:72px;height:54px;object-fit:cover;display:block;border-radius:3px;background:#ffffff}
+.sm-scale-tab b{display:block;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:18px;font-weight:400;letter-spacing:.06em;color:#41787d}
+.sm-scale-tab span{display:block;font-size:16px;line-height:24px;font-weight:500;color:#122729}
+.sm-scale-panel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;padding:32px;background:#ffffff;border-radius:6px;animation:ct-fade .5s ease}
+.sm-scale-panel[hidden]{display:none}
+.sm-scale-panel figure{grid-column:1 / span 7;margin:0;display:flex;flex-direction:column;gap:8px}
+.sm-scale-panel .ws-frame{aspect-ratio:4/3}.sm-scale-panel .ws-frame img{object-fit:contain !important;object-position:center !important}/* 模擬圖有圖例與數值，放大顯示時不裁切 */
+.sm-scale-panel .sm-scale-text{grid-column:8 / span 5;display:flex;flex-direction:column;gap:14px}
+.sm-scale-panel h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:24px;line-height:36px;font-weight:500;color:#122729}
+.sm-scale-panel p{font-size:16px;line-height:30px;color:#4a5d5f;text-wrap:pretty}
+.sm-thermal-stats{display:flex;flex-direction:column;gap:16px}
+.sm-cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.sm-case{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}
+.sm-case-img{overflow:hidden;border-radius:6px;aspect-ratio:4/3}
+.sm-case-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.sm-case:hover .sm-case-img img,.sm-case:focus-visible .sm-case-img img{transform:scale(1.05)}
+.sm-case-tag{font-size:12px;line-height:18px;color:#41787d;letter-spacing:.04em}
+.sm-case h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:17px;line-height:26px;font-weight:500;color:#122729;text-wrap:pretty}
+.sm-case-link{font-size:14px;line-height:22px;font-weight:500;color:#224c50}
+@media (prefers-reduced-motion: reduce){.sm-rv,.sm-steps > li{opacity:1;transform:none;transition:none}.sm-steps::before{transform:none;transition:none}.sm-heat img{transition:none}}
+</style>
 </head>
 <body>
 <div id="site">
@@ -950,89 +1008,70 @@ body{overflow-x:hidden}
 </div>
 </figure>
 </section>
+<!-- 2026-12-09 重新排版：模擬分析流程五步驟（捲到時依序出現） -->
+<section style="box-sizing: border-box; padding: 0 120px 96px; background: #ffffff">
+<ol class="sm-steps" data-sm-reveal aria-label="模擬分析流程"><li style="--i: 0"><span class="sm-step-no">01</span><h3>氣候資料</h3><p>氣象站長期逐時資料，必要時架設移動式氣象站實地量測。</p></li><li style="--i: 1"><span class="sm-step-no">02</span><h3>3D 建模</h3><p>建立基地地形、建築量體與周邊<span style="white-space: nowrap">環境</span>的分析模型。</p></li><li style="--i: 2"><span class="sm-step-no">03</span><h3>模擬分析</h3><p>以 CFD、日照、採光與能源模擬<span style="white-space: nowrap">計算</span>風、光、熱分布。</p></li><li style="--i: 3"><span class="sm-step-no">04</span><h3>方案比較</h3><p>以量化指標比較設計方案，<span style="white-space: nowrap">提出優化策略。</span></p></li><li style="--i: 4"><span class="sm-step-no">05</span><h3>實測驗證</h3><p>完工後回到現場量測，驗證設計成效。</p></li></ol>
+</section>
 <!-- 2026-12-09 頁內導覽：黏在網站導覽列下方；捲動時標示目前段落，點選平滑捲動到該段 -->
-<nav class="sm-nav" aria-label="本頁段落"><div class="sm-nav-inner"><span class="sm-nav-label">本頁內容</span><button type="button" data-sm-go="site">基地環境</button><button type="button" data-sm-go="solar">太陽日射</button><button type="button" data-sm-go="daylight">自然採光</button><button type="button" data-sm-go="wind">風環境</button><button type="button" data-sm-go="thermal">人體熱舒適</button></div></nav>
-<section data-sm-target="site" style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
-<div style="display: grid; grid-template-columns: 750px minmax(0, 1fr); column-gap: 48px; align-items: stretch">
-<div style="display: flex; flex-direction: column; gap: 40px">
-<div style="width: 750px; display: flex; flex-direction: column; gap: 8px"><!-- 2026-12-04 文字寬度與下方溫度圖同為 750px -->
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">基地環境分析</h2>
-<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">環境數據精準解析，看見基地潛能</p>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">模擬的第一步，是建立貼近基地現況的邊界條件。我們以基地周邊氣象站的長期逐時觀測資料作為<span style="white-space: nowrap">輸入參數</span>，必要時架設移動式氣象站進行實地量測、校正模擬參數，使分析結果能反映基地真實的<span style="white-space: nowrap">環境情境。</span></p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">透過對資料的專業判讀，進一步解析出這些氣象資料背後的涵義。以「全年逐時溫度圖」為例，圖中呈現一年 8,760 小時的氣溫分布：橫軸是月份、縱軸是一天中的時刻，台北市 6 至 9 月白天氣溫多高於 30°C，即為設計上需優先因應的過熱期，也是遮陽、通風與空調策略的檢討重點。</p>
+<nav class="sm-nav" aria-label="本頁段落"><div class="sm-nav-inner"><span class="sm-nav-label">本頁內容</span><button type="button" data-sm-go="site">基地環境</button><button type="button" data-sm-go="solar">太陽日射</button><button type="button" data-sm-go="daylight">自然採光</button><button type="button" data-sm-go="wind">風環境</button><button type="button" data-sm-go="thermal">人體熱舒適</button><button type="button" data-sm-go="cases">應用案例</button></div></nav>
+<section data-sm-target="site" style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; align-items: start">
+<div style="grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 32px">
+<div class="sm-rv" data-sm-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">基地環境分析</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">環境數據精準解析，看見基地潛能</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">模擬的第一步，是建立貼近基地現況的邊界條件。我們以基地<span style="white-space: nowrap">周邊</span>氣象站的長期逐時觀測資料作為<span style="white-space: nowrap">輸入參數</span>，必要時架設移動式<span style="white-space: nowrap">氣象站</span>進行實地量測、校正模擬參數，使分析結果能反映基地真實的<span style="white-space: nowrap">環境情境。</span></p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">透過對資料的專業判讀，進一步解析出這些氣象資料背後的涵義。以「全年逐時溫度圖」為例，圖中呈現一年 8,760 小時的氣溫分布：<span style="white-space: nowrap">橫軸</span>是月份、縱軸是一天中的時刻，台北市 6 至 9 月白天氣溫多高於 30°C，即為設計上需優先因應的過熱期，也是遮陽、通風與空調<span style="white-space: nowrap">策略</span>的檢討重點。</p></div></div>
+<figure class="sm-photo sm-rv" data-sm-reveal style="--d: .1s"><div><img src="assets/v3/site-weather-station.jpg" alt="架設於頂樓的移動式氣象站" loading="lazy"></div><figcaption class="sm-cap">基地現場量測：移動式氣象站</figcaption></figure>
 </div>
+<div class="sm-rv" data-sm-reveal style="grid-column: 7 / span 6; padding-top: 107px; display: flex; flex-direction: column; gap: 16px; --d: .15s">
+<div class="sm-toggle" role="group" aria-label="切換溫度圖"><button type="button" data-heat="all" aria-pressed="true">全年逐時溫度</button><button type="button" data-heat="hot" aria-pressed="false">只看高溫時段</button></div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div class="sm-heat"><img src="assets/sim-temp-heatmap-all.png" alt="台北全年逐時溫度圖：橫軸為月份、縱軸為一天的時刻，顏色越紅越熱" class="is-on" data-heat-img="all" loading="lazy"><img src="assets/sim-temp-heatmap-hot.png" alt="同一張溫度圖只留下高溫時段，集中在 6 至 9 月白天" data-heat-img="hot" loading="lazy"></div><figcaption class="sm-cap">台北市全年逐時溫度圖</figcaption></figure>
+<div class="sm-stats">
+<div class="sm-stat"><p class="sm-num"><span data-sm-count="8760">8,760</span></p><p>全年逐時資料（小時）</p></div>
+<div class="sm-stat"><p class="sm-num">6–9<small>月</small></p><p>白天氣溫多高於 30°C 的過熱期</p></div>
+<div class="sm-stat"><p class="sm-num"><span data-sm-count="30">30</span><small>°C</small></p><p>過熱時段的判讀門檻</p></div>
 </div>
-<!-- 2026-12-04 改用台北（CODiS 466920）全年逐時溫度圖：上＝全年全部時段，下＝只留高溫時段；原圖下方的資料說明文字已裁掉；寬 750px（與上方文字同寬） --><figure style="width: 750px; margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; flex-direction: column; gap: 16px"><img src="assets/sim-temp-heatmap-all.png" alt="台北全年逐時溫度圖：橫軸為月份、縱軸為一天的時刻，顏色越紅越熱" loading="lazy" style="width: 100%; height: auto; display: block; mix-blend-mode: multiply"><img src="assets/sim-temp-heatmap-hot.png" alt="同一張溫度圖只留下高溫時段，集中在 6 至 9 月白天" loading="lazy" style="width: 100%; height: auto; display: block; mix-blend-mode: multiply"></div><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">台北市全年溫度圖</figcaption></figure>
-</div>
-<!-- 2026-12-04 照片上緣對齊左側內文第一行字的上緣（下移 107px）；照片欄寬 402px（與左欄間距 48px），等比放大填滿，上方維持原本裁掉的比例、多出的從下緣裁掉 --><figure style="margin: 107px 0 0; display: flex; flex-direction: column; gap: 8px"><div style="position: relative; flex: 1; min-height: 0; overflow: hidden"><img src="assets/v3/site-weather-station.jpg" alt="架設於頂樓的移動式氣象站" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 66%; display: block"></div><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">基地現場量測</figcaption></figure>
 </div>
 </section>
 
-<section data-sm-target="solar" style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
-<div style="grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 8px">
-<!-- 2026-12-04 太陽日射拆成兩段：本段只講日射熱（熱輻射），採光／眩光移到下一段「自然採光與光環境」 -->
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">太陽日射與熱環境</h2>
-<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">量體配置與遮陽，降低日射熱負荷</p>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">日射是台灣建築夏季最主要的熱負荷來源之一。直射於屋頂、外牆與開窗的日射熱，會增加室內得熱與空調耗能，也使戶外廣場與步道的體感溫度升高。</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">透過全年太陽軌跡分析，可掌握不同季節、時刻的太陽方位與高度角，找出日射最強的立面與時段，檢討量體配置與開窗方位是否造成特定立面或戶外空間長時間曝曬。</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">進一步模擬外殼的累積日射量（kWh/m²，即每平方公尺外牆、屋頂接收的太陽能量），即可量化比較不同遮陽設計的減量效果，作為外殼節能與建築能效評估的依據。</p>
+<section data-sm-target="solar" style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 64px; align-items: start">
+<div style="grid-column: 1 / span 5">
+<div class="sm-rv" data-sm-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">太陽日射與熱環境</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">量體配置與遮陽，降低日射熱負荷</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">日射是台灣建築夏季最主要的熱負荷來源之一。直射於屋頂、外牆與開窗的日射熱，會增加室內得熱與空調耗能，也使戶外廣場與步道的體感溫度升高。</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">透過全年太陽軌跡分析，可掌握不同季節、時刻的太陽方位與<span style="white-space: nowrap">高度角</span>，找出日射最強的立面與時段，檢討量體配置與開窗方位是否造成特定立面或戶外空間長時間曝曬。</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">進一步模擬外殼的累積日射量（kWh/m²，即每平方公尺外牆、屋頂接收的太陽能量），即可量化比較不同遮陽設計的減量效果，作為<span style="white-space: nowrap">外殼節能</span>與建築能效評估的依據。</p></div></div>
 </div>
-<!-- 2026-12-04 外殼日射模擬兩張圖從右欄移到內文下方並排 -->
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 32px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-base-case.jpg" alt="外殼熱輻射模擬－基準案" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption class="sm-bar-cap" data-sm-reveal><span class="sm-bar-text"><span>基準案</span><span><b data-sm-count="306">306</b> kWh/m²</span></span><span class="sm-bar"><i style="--w: 100%; --c: #c8553d"></i></span></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-louvers.jpg" alt="外殼熱輻射模擬－增加各層樓格柵" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption class="sm-bar-cap" data-sm-reveal><span class="sm-bar-text"><span style="white-space: nowrap">增加各層樓格柵<span class="sm-badge">−28.8%</span></span><span><b data-sm-count="218">218</b> kWh/m²</span></span><span class="sm-bar"><i style="--w: 71.2%; --c: #224c50"></i></span></figcaption></figure></div>
+<figure class="sm-rv" data-sm-reveal style="grid-column: 7 / span 6; padding-top: 107px; margin: 0; display: flex; flex-direction: column; gap: 8px; --d: .15s"><div class="sm-photo"><div style="aspect-ratio: 1600 / 854; border-radius: 0"><img src="assets/v3/sun-path-analysis.jpg" alt="基地全年太陽軌跡與日射分析" loading="lazy" style="object-position: center"></div></div><figcaption class="sm-cap">室外日照：全年太陽軌跡分析</figcaption></figure>
+<!-- 外殼日射：拖曳比較基準案與加設格柵（兩張圖同視角），右側比例條與減量百分比 -->
+<div class="sm-rv" data-sm-reveal style="grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 8px">
+<div class="compare-slider" style="--pos: 50%; aspect-ratio: 1600 / 937">
+<img src="assets/v3/envelope-base-case.jpg" alt="外殼熱輻射模擬－基準案" draggable="false">
+<span class="cs-label cs-label--base" aria-hidden="true">基準案</span>
+<div class="cs-after"><img src="assets/v3/envelope-louvers.jpg" alt="外殼熱輻射模擬－增加各層樓格柵" draggable="false"><span class="cs-label cs-label--after" aria-hidden="true">增加各層樓格柵</span></div>
+<div class="cs-handle" role="slider" tabindex="0" aria-label="拖曳比較基準案與增加格柵後的外殼日射量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="cs-grip" aria-hidden="true"></span></div>
 </div>
-<!-- 2026-12-04 太陽軌跡圖上緣原本對齊左側內文第一行字的上緣（107px），依使用者再往上加高 20px（87px）；下緣對齊左側兩張外殼圖下緣（圖框撐滿整列高度）；圖放大填滿後左右兩側都裁掉周邊建物，太陽軌跡完整保留；左側內縮 24px，與外殼圖間距 48px -->
-<div style="grid-column: 7 / span 6; align-self: stretch; padding-top: 87px; padding-left: 24px; display: flex; flex-direction: column">
-<!--v3:assets/sim-sun-light.jpg--><figure style="flex: 1; margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="position: relative; flex: 1; min-height: 0; overflow: hidden"><img src="assets/v3/sun-path-analysis.jpg" alt="基地全年太陽軌跡與日射分析" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55.5% center; display: block"></div><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">室外日照：全年太陽軌跡分析</figcaption></figure>
+<p class="sm-cap">左右拖曳比較：外殼熱輻射模擬，顏色越紅代表接收的日射量越高</p>
+</div>
+<div class="sm-metric sm-rv" data-sm-reveal style="grid-column: 8 / span 5; --d: .15s">
+<h3>外殼累積日射量</h3>
+<p class="sm-big">−<span data-sm-count="28.8">28.8</span><small>%</small></p>
+<div class="sm-bar-cap"><span class="sm-bar-text"><span>基準案</span><span><b data-sm-count="306">306</b> kWh/m²</span></span><span class="sm-bar"><i style="--w: 100%; --c: #c8553d"></i></span></div>
+<div class="sm-bar-cap"><span class="sm-bar-text"><span>增加各層樓格柵</span><span><b data-sm-count="218">218</b> kWh/m²</span></span><span class="sm-bar"><i style="--w: 71.2%; --c: #224c50"></i></span></div>
 </div>
 </section>
 
-<!-- 2026-12-04 新增：自然採光與光環境（文字為草稿，待使用者提供圖片與修改內容）。接在「太陽日射與熱環境」（白底）之後：上方留白 0，兩段間距 96px -->
-<section data-sm-target="daylight" style="box-sizing: border-box; padding: 0 120px 96px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
-<div style="grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">自然採光與光環境</h2>
-<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">引入日光，明亮舒適不刺眼</p>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">適度的自然採光能提升室內視覺品質，並減少白天的照明用電；但採光不均、窗邊過亮或直射日光造成的眩光，都會影響閱讀、辦公與螢幕作業的舒適度。</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">採光模擬可計算室內照度（lux）分布與全年動態採光指標。例如空間日光自主率（sDA，Spatial Daylight Autonomy），評估全年使用時段中，有多少比例的<span style="white-space: nowrap">樓地板面積</span>能單靠自然光達到 300 lux；年日照曝露量（ASE，<span style="white-space: nowrap">Annual Sunlight Exposure</span>）則檢討直射日光過量、容易造成眩光與過熱的區域。</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">再依分析結果找出日光不足與直射過量的位置與時段，搭配開窗尺寸、遮陽板、<span style="white-space: nowrap">百葉</span>與室內配置的調整，在引入充足日光的同時控制眩光，兼顧舒適與節能。</p>
+<!-- 採光模擬圖（使用者提供後）可放在右欄 sDA／ASE 示意上方 -->
+<section data-sm-target="daylight" style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<div style="grid-column: 1 / span 5">
+<div class="sm-rv" data-sm-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">自然採光與光環境</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">引入日光，明亮舒適不刺眼</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">適度的自然採光能提升室內視覺品質，並減少白天的照明用電；但<span style="white-space: nowrap">採光不均</span>、窗邊過亮或直射日光造成的眩光，都會影響閱讀、辦公與<span style="white-space: nowrap">螢幕作業</span>的舒適度。</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">採光模擬可計算室內照度（lux）分布與全年動態採光指標。例如<span style="white-space: nowrap">空間日光自主率</span>（sDA，Spatial Daylight Autonomy），評估全年<span style="white-space: nowrap">使用</span>時段中，有多少比例的<span style="white-space: nowrap">樓地板面積</span>能單靠自然光達到 300 lux；<span style="white-space: nowrap">年日照曝露量</span>（ASE，<span style="white-space: nowrap">Annual Sunlight Exposure</span>）則檢討直射日光<span style="white-space: nowrap">過量</span>、容易造成眩光與過熱的區域。</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">再依分析結果找出日光不足與直射過量的位置與時段，搭配<span style="white-space: nowrap">開窗尺寸</span>、遮陽板、<span style="white-space: nowrap">百葉</span>與室內配置的調整，在引入充足日光的同時控制<span style="white-space: nowrap">眩光</span>，兼顧舒適與節能。</p></div></div>
 </div>
-</div>
-<!-- 圖片佔位框：使用者提供採光／眩光模擬圖後換掉 -->
-<div style="grid-column: 7 / span 6; padding-top: 87px; padding-left: 24px">
-<div style="aspect-ratio: 4 / 3; border: 1px dashed #73a0a5; background: #f2f7f8; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 20px; color: #5f7274">圖片待提供（室內採光、眩光模擬）</div>
-</div>
-<!-- 2026-12-09 採光指標示意：切換 sDA／ASE，平面格點依距窗遠近亮起（示意圖，非實際案例） -->
-<div class="sm-day" data-sm-reveal>
-<div class="sm-day-text">
-<h3>動態採光指標：sDA 與 ASE</h3>
+<div class="sm-day2 sm-rv" data-sm-reveal style="grid-column: 7 / span 6; margin-top: 107px; --d: .15s">
 <div class="sm-toggle" role="group" aria-label="切換採光指標"><button type="button" data-day="sda" aria-pressed="true">sDA 空間日光自主率</button><button type="button" data-day="ase" aria-pressed="false">ASE 年日照曝露量</button></div>
-<p id="sm-day-desc">全年使用時段中，有 50% 以上時間能單靠自然光達到 <span style="white-space: nowrap">300 lux</span> 的<span style="white-space: nowrap">樓地板面積</span>比例（sDA300/50%）。比例越高，代表<span style="white-space: nowrap">越多空間白天不需開燈。</span></p>
-<div class="sm-day-result"><b id="sm-day-value">55%</b><span id="sm-day-note">LEED v4 採光得分門檻：至少 55% 的常用樓地板面積</span></div>
-</div>
-<div class="sm-plan-wrap">
 <div class="sm-plan" data-mode="sda" aria-hidden="true"><span class="sm-cell is-sda" style="--x: 0"></span><span class="sm-cell is-sda" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span><span class="sm-cell is-sda is-ase" style="--x: 0"></span><span class="sm-cell is-sda is-ase" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell is-sda" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span><span class="sm-cell is-sda is-ase" style="--x: 0"></span><span class="sm-cell is-sda is-ase" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell is-sda" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span><span class="sm-cell is-sda is-ase" style="--x: 0"></span><span class="sm-cell is-sda is-ase" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell is-sda" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span><span class="sm-cell is-sda is-ase" style="--x: 0"></span><span class="sm-cell is-sda is-ase" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell is-sda" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span><span class="sm-cell is-sda is-ase" style="--x: 0"></span><span class="sm-cell is-sda is-ase" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell is-sda" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span><span class="sm-cell is-sda" style="--x: 0"></span><span class="sm-cell is-sda" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span></div>
 <div class="sm-plan-legend"><span>← 靠窗</span><span>示意平面（非實際案例）</span><span>室內深處 →</span></div>
-</div>
+<div class="sm-day-result"><b id="sm-day-value">55%</b><span id="sm-day-note">LEED v4 採光得分門檻：至少 55% 的常用樓地板面積</span></div>
+<p id="sm-day-desc" style="font-size: 15px; line-height: 26px; color: #4a5d5f; text-wrap: pretty">全年使用時段中，有 50% 以上時間能單靠自然光達到 <span style="white-space: nowrap">300 lux</span> 的<span style="white-space: nowrap">樓地板面積比例</span>（sDA300/50%）。比例越高，代表<span style="white-space: nowrap">越多空間白天不需開燈。</span></p>
 </div>
 </section>
 
-<!-- 2026-12-04 改淡青灰底（與「不同尺度風環境」同色），接在白底的「自然採光與光環境」之後：上下留白 96px。
-     同日風花圖改成上緣對齊左側內文第一行字的上緣（右欄上方留 107px），左右欄都靠上 -->
-<section data-sm-target="wind" style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
-<div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">台灣的風環境</h2>
-<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">因地制宜，不能只看季風</p>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">台灣的盛行風向一般以「冬季東北季風、夏季西南季風」概括，這也是許多建築通風規劃常用的依據。</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">然而台灣地形起伏劇烈，中央山脈縱貫南北，盆地、河谷與海岸地形交錯。季風進入島內後，受山脈阻擋並沿河谷轉向；<span style="white-space: nowrap">沿海</span><span style="white-space: nowrap">地區</span>另有日間海風、夜間陸風的局部環流；基地周邊的<span style="white-space: nowrap">建築</span>、<span style="white-space: nowrap">街廓</span>與植栽，也會使氣流偏轉、加速或滯留。</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">因此，即使位於同一座城市，不同地點、不同季節的實際風向仍可能有明顯差異。應先以鄰近測站的逐時資料與風花圖釐清基地實際的風況，再據以檢討建築配置與開口設計，才能有效發揮<span style="white-space: nowrap">自然通風</span>的潛力。</p>
+<section data-sm-target="wind" style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<div style="grid-column: 1 / span 5; padding-right: 24px">
+<div class="sm-rv" data-sm-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">台灣的風環境</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">因地制宜，不能只看季風</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">台灣的盛行風向一般以「冬季東北季風、夏季西南季風」概括，這也是許多建築通風規劃常用的依據。</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">然而台灣地形起伏劇烈，中央山脈縱貫南北，盆地、河谷與海岸地形交錯。季風進入島內後，受山脈阻擋並沿河谷轉向；<span style="white-space: nowrap">沿海</span><span style="white-space: nowrap">地區</span>另有日間海風、夜間陸風的局部環流；基地周邊的<span style="white-space: nowrap">建築</span>、<span style="white-space: nowrap">街廓</span>與植栽，也會使氣流偏轉、加速或滯留。</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">因此，即使位於同一座城市，不同地點、不同季節的實際風向仍可能有明顯差異。應先以鄰近測站的逐時資料與風花圖釐清基地實際的風況，再據以檢討建築配置與開口設計，才能有效發揮<span style="white-space: nowrap">自然通風</span>的潛力。</p></div></div>
 </div>
-</div>
-<div style="grid-column: 6 / span 7; padding-top: 95px"><!-- 2026-12-04 依使用者再上移 12px，視覺上與內文齊平 -->
-<!-- 風花圖輪播（2026-12-02）：全年（無箭頭→有箭頭）→夏季夜間（無箭頭→有箭頭），各 3 秒、12 秒循環。
-     圖出自 案例簡報/@202611_…整合版.pptx 第 103、104 頁（隱藏標題與風向箭頭群組後匯出；「全年／夏季夜間風花圖」改成兩行「桃園地區（換行）…風花圖」並移到右下角；夏季夜間箭頭改淡紅 #e47e62；裁掉頁面細線、LOGO 與高程圖例） -->
+<div class="sm-rv" data-sm-reveal style="grid-column: 6 / span 7; padding-top: 95px; --d: .15s">
 <figure style="width: 95%; margin: 0 0 0 auto">
 <div class="wr-stage">
 <img src="assets/sim-windrose-annual-plain.jpg" alt="桃園地區各氣象站全年風花圖，中間為地形底圖" class="is-active" loading="lazy" draggable="false">
@@ -1045,62 +1084,26 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<!-- 2026-12-04 接在同色（淡青灰）的「台灣的風環境」之後：上方留白 0（風花圖不再往下超出，兩段間距＝上一段下方留白 96px） -->
-<section style="box-sizing: border-box; padding: 0 120px 96px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
-<!-- 2026-12-04 標題區改成與其他段落相同的格式；同日依使用者把文字區加寬到整個版心（1200px，與下方 3 張卡同寬），避免太早換行；下方 3 張分類卡滑過時圖片微微放大（同首頁音光熱氣），並各自連到案例頁 -->
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">不同尺度風環境</h2>
-<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">掌握氣流走向，提升通風效益</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">風環境課題隨尺度而異：在基地尺度，建築量體與周邊地形決定整體場域的風速與風向；在建築尺度，隔間與開口配置決定室內能否形成有效的通風路徑；<span style="white-space: nowrap">在單一空間尺度</span>，氣流組織與設備、家具配置則影響換氣效率與汙染物排除。不同尺度的課題，需搭配相應的模擬方法與評估指標。</p>
-</div>
-<!--v3:assets/sim-wind-scales.jpg--><div class="ws-grid">
-<div class="ws-card">
-<figure class="ws-fig"><div class="ws-frame"><img src="assets/v3/wind-site-scale.png" alt="基地周邊風環境模擬" loading="lazy"></div><figcaption>環境風場分析</figcaption></figure>
-<div class="ws-body">
-<h3>基地周邊風環境分析</h3>
-<p>建築量體會改變周邊風場，可能形成通風阻礙，也可能在建築轉角或棟距間產生強風。透過基地尺度的 CFD 模擬，可檢討量體配置、開放空間與植栽位置，確保廣場與人行空間維持舒適且安全的風速。</p>
-<a class="ws-link" href="#page-case-penghu">了解詳細案例 →</a>
-</div>
-</div>
-<div class="ws-card">
-<figure class="ws-fig"><div class="ws-frame"><img src="assets/v3/wind-indoor-plan.jpg" alt="室內平面風速分布模擬：以顏色與箭頭呈現各房間的風速與氣流方向" loading="lazy" style="object-position: center 45%"></div><figcaption>室內平面風速分布</figcaption></figure>
-<div class="ws-body">
-<h3>通風效益評估</h3>
-<p>有開窗不代表能有效通風，必須形成進風與出風的路徑，氣流才能貫穿室內。模擬室內平面的風速分布，可評估<span style="white-space: nowrap">隔間</span>配置、開窗形式與導風設計的通風效益，建立帶走<span style="white-space: nowrap">室內熱量</span>的「風的路徑」。</p>
-<a class="ws-link" href="#page-case-planwind">了解詳細案例 →</a>
-</div>
-</div>
-<div class="ws-card">
-<figure class="ws-fig"><div class="ws-frame ws-frame--white"><img src="assets/v3/wind-negative-pressure-ward.png" alt="汙染物排除可視化模擬：負壓病房內氣流由潔淨區流向排氣口" loading="lazy" style="object-fit: contain"></div><figcaption>負壓病房氣流可視化</figcaption></figure>
-<div class="ws-body">
-<h3>汙染物排除可視化</h3>
-<p>在負壓病房等需要控制空氣品質的空間，氣流的方向比<span style="white-space: nowrap">風量</span>更關鍵。模擬可以看見空氣如何從潔淨區流向<span style="white-space: nowrap">排氣口</span>，找出換氣死角，確保汙染物有效排除。</p>
-<a class="ws-link" href="#page-case-qure">了解詳細案例 →</a>
-</div>
-</div>
+<!-- 不同尺度風環境：三張卡改成尺度分頁（點選切換，可用方向鍵） -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 40px">
+<div class="sm-rv" data-sm-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">不同尺度風環境</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">掌握氣流走向，提升通風效益</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">風環境課題隨尺度而異：在基地尺度，建築量體與周邊地形決定整體場域的風速與風向；在建築尺度，隔間與開口配置決定室內能否形成有效的通風路徑；<span style="white-space: nowrap">在單一空間尺度</span>，氣流組織與設備、家具配置則影響換氣效率與汙染物排除。不同尺度的課題，需搭配相應的模擬方法與評估指標。</p></div></div>
+<div class="sm-rv" data-sm-reveal style="display: flex; flex-direction: column; gap: 16px; --d: .1s">
+<div class="sm-scale-tabs" role="tablist" aria-label="風環境尺度"><button type="button" role="tab" class="sm-scale-tab" id="sm-scale-tab-0" aria-controls="sm-scale-panel-0" aria-selected="true" tabindex="0"><img alt="" src="assets/v3/wind-site-scale.png"><span><b>SITE</b><span>基地尺度</span></span></button><button type="button" role="tab" class="sm-scale-tab" id="sm-scale-tab-1" aria-controls="sm-scale-panel-1" aria-selected="false" tabindex="-1"><img alt="" src="assets/v3/wind-indoor-plan.jpg"><span><b>BUILDING</b><span>建築尺度</span></span></button><button type="button" role="tab" class="sm-scale-tab" id="sm-scale-tab-2" aria-controls="sm-scale-panel-2" aria-selected="false" tabindex="-1"><img alt="" src="assets/v3/wind-negative-pressure-ward.png"><span><b>ROOM</b><span>空間尺度</span></span></button></div>
+<div class="sm-scale-panel" role="tabpanel" id="sm-scale-panel-0" aria-labelledby="sm-scale-tab-0"><figure><div class="ws-frame"><img src="assets/v3/wind-site-scale.png" alt="基地周邊風環境模擬" loading="lazy"></div><figcaption class="sm-cap">環境風場分析</figcaption></figure><div class="sm-scale-text"><p class="sm-case-tag">基地尺度</p><h3>基地周邊風環境分析</h3><p>建築量體會改變周邊風場，可能形成通風阻礙，也可能在建築<span style="white-space: nowrap">轉角</span>或棟距間產生強風。透過基地尺度的 CFD 模擬，可檢討<span style="white-space: nowrap">量體配置</span>、開放空間與植栽位置，確保廣場與人行空間維持舒適且安全的風速。</p><a class="ws-link" href="#page-case-penghu">了解詳細案例 →</a></div></div><div class="sm-scale-panel" role="tabpanel" id="sm-scale-panel-1" aria-labelledby="sm-scale-tab-1" hidden><figure><div class="ws-frame"><img src="assets/v3/wind-indoor-plan.jpg" alt="室內平面風速分布模擬：以顏色與箭頭呈現各房間的風速與氣流方向" loading="lazy" style="object-position: center 45%"></div><figcaption class="sm-cap">室內平面風速分布</figcaption></figure><div class="sm-scale-text"><p class="sm-case-tag">建築尺度</p><h3>通風效益評估</h3><p>有開窗不代表能有效通風，必須形成進風與出風的路徑，氣流才能貫穿室內。模擬室內平面的風速分布，可評估<span style="white-space: nowrap">隔間</span>配置、開窗形式與導風設計的通風效益，建立帶走<span style="white-space: nowrap">室內熱量</span>的「風的路徑」。</p><a class="ws-link" href="#page-case-planwind">了解詳細案例 →</a></div></div><div class="sm-scale-panel" role="tabpanel" id="sm-scale-panel-2" aria-labelledby="sm-scale-tab-2" hidden><figure><div class="ws-frame ws-frame--white"><img src="assets/v3/wind-negative-pressure-ward.png" alt="汙染物排除可視化模擬：負壓病房內氣流由潔淨區流向排氣口" loading="lazy" style="object-fit: contain"></div><figcaption class="sm-cap">負壓病房氣流可視化</figcaption></figure><div class="sm-scale-text"><p class="sm-case-tag">空間尺度</p><h3>汙染物排除可視化</h3><p>在負壓病房等需要控制空氣品質的空間，氣流的方向比<span style="white-space: nowrap">風量</span><span style="white-space: nowrap">更關鍵。</span>模擬可以看見空氣如何從潔淨區流向<span style="white-space: nowrap">排氣口</span>，找出<span style="white-space: nowrap">換氣死角</span>，確保汙染物有效排除。</p><a class="ws-link" href="#page-case-qure">了解詳細案例 →</a></div></div>
 </div>
 </section>
 
-<!-- 2026-12-09 「都市尺度－人體熱舒適」改名「人體熱舒適」，改寫成科普說明（標題格式同本頁其他段落，下方兩欄沿用「不同尺度風環境」的卡片樣式）；
-     原本的三重案細節（實測與模擬比較、改善前後實測比對）移到三重案例頁 -->
 <section data-sm-target="thermal" style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">人體熱舒適</h2>
-<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從體感出發，打造涼爽宜人的戶外空間</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">同樣是 34°C，烈日下的硬鋪面廣場與有風的樹蔭下，體感可能相差甚遠：人體的冷熱感受除了氣溫，還受風速、平均輻射溫度、濕度，以及衣著量與代謝量影響。<br>在高溫高濕的台灣，戶外空間的熱舒適度，直接影響人們在廣場停留與街道步行的意願。</p>
-</div>
-<figure class="ws-fig" style="margin: 0"><img src="assets/v3/urban-thermal-map.jpg" alt="戶外體感溫度（PET）分布模擬：以顏色呈現公園、廣場與街道的體感溫度，越紅越熱" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption>戶外體感溫度（PET）分布模擬</figcaption></figure>
-<div class="ws-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
-<div class="ws-body">
-<h3>以體感溫度評估舒適度</h3>
-<p>我們以生理等效溫度（PET，Physiological Equivalent Temperature）評估戶外熱舒適，將氣溫、風速、平均輻射溫度與濕度整合為單一體感指標。透過模擬可找出廣場、人行道與公園的高溫熱區，在設計階段比較各方案的降溫效益，完工後再以現場實測驗證。</p>
-</div>
-<div class="ws-body">
-<h3>從景觀設計改善微氣候</h3>
-<p>常見策略包括：移除阻擋風廊的矮牆與花台、以透水綠地取代蓄熱的硬鋪面、於<span style="white-space: nowrap">人員停留處</span>配置遮蔭喬木。以三重公共服務園區為例，景觀改善完工後實測，部分點位的體感溫度降低 5.6°C。</p>
-<a class="ws-link" href="#page-case-sanchong">了解詳細案例 →</a>
+<div class="sm-rv" data-sm-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">人體熱舒適</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從體感出發，打造涼爽宜人的戶外空間</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">同樣是 34°C，烈日下的硬鋪面廣場與有風的樹蔭下，體感可能相差甚遠：人體的冷熱感受除了氣溫，還受風速、平均輻射溫度、濕度，以及衣著量與代謝量影響。<br>在高溫高濕的台灣，戶外空間的熱舒適度，直接影響人們在廣場停留與街道步行的意願。</p></div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
+<div class="sm-rv" data-sm-reveal style="grid-column: 1 / span 8"><figure class="ws-fig" style="margin: 0"><img src="assets/v3/urban-thermal-map.jpg" alt="戶外體感溫度（PET）分布模擬：以顏色呈現公園、廣場與街道的體感溫度，越紅越熱" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption>戶外體感溫度（PET）分布模擬</figcaption></figure></div>
+<div class="sm-thermal-stats sm-rv" data-sm-reveal style="grid-column: 9 / span 4; --d: .15s">
+<p class="sm-case-tag">案例：三重公共服務園區（2022 → 2025 實測）</p>
+<div class="sm-stat" style="background: #f2f7f8"><p class="sm-num">−<span data-sm-count="5.6">5.6</span><small>°C</small></p><p>體感溫度最高降低（P.03　49.9 → 44.3°C）</p></div>
+<div class="sm-stat" style="background: #f2f7f8"><p class="sm-num">+<span data-sm-count="99">99</span><small>%</small></p><p>風速最高提升（P.14　0.80 → 1.58 m/s）</p></div>
 </div>
 </div>
+<div class="ws-grid sm-rv" data-sm-reveal style="grid-template-columns: repeat(2, minmax(0, 1fr))"><div class="ws-body"><h3>以體感溫度評估舒適度</h3><p>我們以生理等效溫度（PET，Physiological Equivalent Temperature）評估戶外熱舒適，將氣溫、風速、平均輻射溫度與濕度整合為單一體感指標。透過模擬可找出廣場、人行道與公園的高溫熱區，在設計階段比較各方案的降溫效益，完工後再以現場實測驗證。</p></div><div class="ws-body"><h3>從景觀設計改善微氣候</h3><p>常見策略包括：移除阻擋風廊的矮牆與花台、以透水綠地取代蓄熱的硬鋪面、於<span style="white-space: nowrap">人員停留處</span>配置遮蔭喬木。以三重公共服務園區為例，景觀改善完工後實測，部分點位的體感溫度降低 5.6°C。</p><a class="ws-link" href="#page-case-sanchong">了解詳細案例 →</a></div></div>
 <!-- 2026-12-09 PET 熱感受分級尺：分級門檻取自公司簡報引用的 Lin, T.P. (2015) CRACS；標記可切換三重案 P.03 改善前後的體感溫度 -->
 <div class="sm-pet" data-sm-reveal>
 <div class="sm-pet-head">
@@ -1115,6 +1118,14 @@ body{overflow-x:hidden}
 <p style="font-size: 13px; line-height: 20px; color: #5f7274">分級來源：Lin, T.P. (2015). Customized rating assessment of climate suitability (CRACS)。PET 單位為 °C。</p>
 </div>
 </section>
+
+
+<!-- 模擬應用案例：四張案例卡，滑過圖片放大 -->
+<section data-sm-target="cases" style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 40px">
+<div class="sm-rv" data-sm-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">模擬應用案例</h2><p style="font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從基地、建築到單一空間的實際專案</p></div>
+<div class="sm-cases"><a class="sm-case sm-rv" data-sm-reveal style="--d: 0.0s" href="#page-case-sanchong"><span class="sm-case-img"><img src="assets/works-card-sanchong.jpg" alt="新北市三重公共服務園區暨周邊景觀整備計畫" loading="lazy"></span><span class="sm-case-tag">人體熱舒適｜實地量測</span><h3>新北市三重公共服務園區暨周邊景觀整備計畫</h3><span class="sm-case-link">了解詳細案例 →</span></a><a class="sm-case sm-rv" data-sm-reveal style="--d: 0.1s" href="#page-case-penghu"><span class="sm-case-img"><img src="assets/works-card-penghu.jpg" alt="澎湖北海遊客中心競圖" loading="lazy"></span><span class="sm-case-tag">基地風環境</span><h3>澎湖北海遊客中心競圖</h3><span class="sm-case-link">了解詳細案例 →</span></a><a class="sm-case sm-rv" data-sm-reveal style="--d: 0.2s" href="#page-case-taichung"><span class="sm-case-img"><img src="assets/works-card-taichung.jpg" alt="台中大車站計畫" loading="lazy"></span><span class="sm-case-tag">通風換氣｜汙染物擴散</span><h3>台中大車站計畫</h3><span class="sm-case-link">了解詳細案例 →</span></a><a class="sm-case sm-rv" data-sm-reveal style="--d: 0.3s" href="#page-case-qure"><span class="sm-case-img"><img src="assets/v3/qure-prototype.jpg" alt="QurE 組合式緊急部署檢疫醫院原型屋" loading="lazy"></span><span class="sm-case-tag">負壓氣流｜防疫空間</span><h3>QurE 組合式緊急部署檢疫醫院原型屋</h3><span class="sm-case-link">了解詳細案例 →</span></a></div>
+</section>
+
 
 <!-- 頁尾 -->
 <footer class="on-night" style="box-sizing: border-box; padding: 32px 120px 18px; background: #1b4347; display: flex; flex-direction: column; gap: 12px">
@@ -3390,12 +3401,12 @@ body{overflow-x:hidden}
   function countUp(root) {
     Array.prototype.forEach.call(root.querySelectorAll("[data-sm-count]"), function (el) {
       var target = parseFloat(el.dataset.smCount);
-      if (reduceMotion) { el.textContent = target; return; }
+      if (reduceMotion) { el.textContent = target.toLocaleString('en-US'); return; }
       var start = null;
       function step(now) {
         if (start === null) start = now;
         var p = Math.min((now - start) / 1200, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        var decimals = (el.dataset.smCount.split('.')[1] || '').length; el.textContent = (target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
@@ -3419,7 +3430,7 @@ body{overflow-x:hidden}
   // 3. 採光指標：sDA／ASE 切換
   var plan = page.querySelector(".sm-plan");
   var DAY = {
-    sda: { desc: "全年使用時段中，有 50% 以上時間能單靠自然光達到 <span style='white-space: nowrap'>300 lux</span> 的<span style='white-space: nowrap'>樓地板面積</span>比例（sDA300/50%）。比例越高，代表<span style='white-space: nowrap'>越多空間白天不需開燈。</span>",
+    sda: { desc: "全年使用時段中，有 50% 以上時間能單靠自然光達到 <span style='white-space: nowrap'>300 lux</span> 的<span style='white-space: nowrap'>樓地板面積比例</span>（sDA300/50%）。比例越高，代表<span style='white-space: nowrap'>越多空間白天不需開燈。</span>",
            value: "55%", note: "LEED v4 採光得分門檻：至少 55% 的常用樓地板面積" },
     ase: { desc: "全年直射日光照度超過 1,000 lux 達 250 小時以上的樓地板面積比例（ASE1000,250h）。比例過高代表直射過量，容易產生眩光與過熱，需以遮陽或百葉改善。",
            value: "10%", note: "LEED v4 要求：不超過常用樓地板面積的 10%" }
@@ -3613,6 +3624,38 @@ body{overflow-x:hidden}
         b.setAttribute("aria-pressed", on ? "true" : "false");
         document.getElementById("cb-strategy-" + b.dataset.strategy).hidden = !on;
       });
+    });
+  });
+})();
+</script>
+<script>
+// 建築環境模擬頁（2026-12-09 重新排版）：溫度圖切換、風環境尺度分頁
+(function () {
+  var page = document.getElementById("page-simulation");
+  if (!page) return;
+  Array.prototype.forEach.call(page.querySelectorAll("[data-heat]"), function (button, _, all) {
+    button.addEventListener("click", function () {
+      Array.prototype.forEach.call(all, function (b) { b.setAttribute("aria-pressed", b === button ? "true" : "false"); });
+      Array.prototype.forEach.call(page.querySelectorAll("[data-heat-img]"), function (img) { img.classList.toggle("is-on", img.dataset.heatImg === button.dataset.heat); });
+    });
+  });
+  var tabs = page.querySelectorAll(".sm-scale-tab");
+  function select(index, focus) {
+    Array.prototype.forEach.call(tabs, function (tab, i) {
+      var on = i === index;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tabs[index].focus();
+  }
+  Array.prototype.forEach.call(tabs, function (tab, i) {
+    tab.addEventListener("click", function () { select(i, false); });
+    tab.addEventListener("keydown", function (event) {
+      var move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!move) return;
+      event.preventDefault();
+      select((i + move + tabs.length) % tabs.length, true);
     });
   });
 })();
