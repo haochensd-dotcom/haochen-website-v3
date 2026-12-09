@@ -676,19 +676,15 @@ body{overflow-x:hidden}
 [data-ix-lift].ix-done > *:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(18,39,41,.10);border-color:#73a0a5 !important}
 .ix-services > a img{transition:transform .6s ease}
 .ix-services > a:hover img{transform:scale(1.04)}
-/* 四大專業領域：上緣線由左往右畫出、清單逐條出現；滑過時該欄線條加粗變亮青、大字變亮青，其他欄變淡 */
+/* 四大專業領域：上緣線由左往右畫出、清單逐條出現；動畫跑完後固定，沒有滑過效果（使用者 2026-12-09 指定） */
 .ix-fields > *{position:relative;border-top-color:transparent !important}
-.ix-fields > *::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:#224c50;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.6,.05,.2,1),height .3s ease,top .3s ease,background-color .3s ease;transition-delay:calc(var(--ix-d,0s) + .2s)}
+.ix-fields > *::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:#224c50;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.6,.05,.2,1);transition-delay:calc(var(--ix-d,0s) + .2s)}
 .ix-fields.is-in > *::before,html:not(.ix-on) .ix-fields > *::before{transform:scaleX(1)}
 .ix-fields.ix-done > *::before{transition-delay:0s}
-.ix-fields > * > p:first-child{transition:color .3s ease}
 .ix-fields li{transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--ix-d,0s) + .6s + var(--li,0) * .1s)}
 .ix-fields li:nth-child(2){--li:1}.ix-fields li:nth-child(3){--li:2}.ix-fields li:nth-child(4){--li:3}
 .ix-on .ix-fields:not(.is-in) li{opacity:0;transform:translateX(-8px)}
 .ix-fields.ix-done li{transition-delay:0s}
-.ix-fields.ix-done > *:hover::before{height:3px;top:-2px;background:#009999}
-.ix-fields.ix-done > *:hover > p:first-child{color:#009999}
-.ix-fields.ix-done:hover > *:not(:hover){opacity:.5}
 /* 團隊成員：滑過照片右下角出現「＋」（提示可點開介紹），姓名變品牌色 */
 .team-card .team-photo{position:relative}
 .team-card .team-photo::after{content:"+";position:absolute;right:12px;bottom:12px;width:32px;height:32px;border-radius:50%;background:#224c50;color:#f2f7f8;font-size:20px;line-height:31px;text-align:center;opacity:0;transform:scale(.6);transition:opacity .3s ease,transform .3s ease}
