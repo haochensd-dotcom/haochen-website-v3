@@ -623,11 +623,37 @@ body{overflow-x:hidden}
 .sm-sol-meta{font-size:13px;line-height:20px;color:#5f7274;white-space:nowrap}
 .sm-sol-meta b{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:15px;font-weight:500;color:#224c50}
 .sm-sol-meta em{margin-left:6px;font-style:normal;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;color:#c8553d}
-.sm-bar i#sm-solar-bar{transition:transform 1s cubic-bezier(.2,.7,.2,1) .2s,width .6s ease}
 .sm-dl{display:flex;flex-direction:column;gap:12px;padding:0;background:transparent}
 .sm-dl-frames img{mix-blend-mode:multiply}
 .sm-wr-ctrl button{flex-direction:column-reverse}
 @media (prefers-reduced-motion: reduce){.vcompare .cs-grip{transition:none}}
+/* 第五輪（2026-12-09）：流程改四步、現場量測區格式與三欄對齊、日射三方案數值同時顯示 */
+.sm-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sm-steps::before{right:calc(25% - 3px)}
+.sm-field-head{gap:8px;max-width:none}
+.sm-field-head .sm-field-sub{margin-bottom:16px;font-size:16px;line-height:28px;font-weight:500;color:#224c50}
+.sm-field-head p:not(.sm-field-sub){max-width:760px;font-size:16px;line-height:30px;color:#4a5d5f}
+/* 三欄依網格佔 3／4／5 欄，列＝標題／圖片／數據（subgrid），圖片上下緣對齊；卡片不再有白底 */
+.sm-field-grid{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:24px;row-gap:0}
+.sm-field-card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:12px;padding:0;background:transparent;border-radius:0}
+.sm-field-photo{grid-column:span 3}
+.sm-field-ground{grid-column:span 4}
+.sm-field-veg{grid-column:span 5}
+.sm-field-photo .sm-zoom{grid-row:2 / span 2;flex:none;height:100%}
+.sm-field-ground .sm-ir-grid{contain:size;height:100%;grid-template-rows:1fr 1fr}
+.sm-field-ground .sm-ir-grid .sm-zoom{aspect-ratio:auto;height:100%}
+.sm-field-ground .sm-ir-grid figure{min-height:0}
+.sm-veg-imgs{display:flex;flex-direction:column;gap:6px}
+.sm-veg-model{aspect-ratio:1400 / 466}
+.sm-veg-model img{mix-blend-mode:multiply}
+.sm-field-card h4{margin:0}
+.sm-field-ground .sm-chips{align-self:start}
+.sm-chips span{background:transparent;padding:4px 10px}
+.sm-sol-row .sm-bar i{--c:#9fb9bb;transition:transform 1s cubic-bezier(.2,.7,.2,1) .2s,background-color .3s ease}
+.sm-sol-row .sm-bar-text > span:first-child{transition:color .3s ease}
+.sm-sol-row.is-active .sm-bar i{--c:#224c50}
+.sm-sol-row.is-active .sm-bar-text > span:first-child{color:#122729;font-weight:500}
+.sm-sol-row:not(.is-active) b{color:#5f7274}
 </style>
 </head>
 <body>
@@ -1112,7 +1138,7 @@ body{overflow-x:hidden}
 <p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">從規劃配置、設計深化到完工驗證，模擬分析可在各階段提供客觀判斷；越早納入設計流程，越能以較低成本取得較大的性能改善。</p>
 </div>
 <figure class="sm-rv" data-sm-reveal style="grid-column: 6 / span 7; margin: 0; --d: .2s">
-<div class="vcompare" data-sm-sweep style="--pos: 0%">
+<div class="vcompare" data-sm-sweep data-sm-sweep-end="50" style="--pos: 0%">
 <img src="assets/sim-compare-base.jpg" alt="基地地形與建築模型" draggable="false">
 <span class="cs-label cs-label--base" aria-hidden="true">3D設計模型</span>
 <div class="cs-after"><img src="assets/sim-compare-analysis.jpg" alt="同一基地的風場與日照路徑模擬結果" draggable="false"><span class="cs-label cs-label--after" aria-hidden="true">建築性能模擬</span></div>
@@ -1120,9 +1146,9 @@ body{overflow-x:hidden}
 </div>
 </figure>
 </section>
-<!-- 2026-12-09 重新排版：模擬分析流程五步驟（捲到時依序出現） -->
+<!-- 2026-12-09 重新排版：模擬分析流程四步驟（捲到時依序出現；同日依使用者移除「3D 建模」） -->
 <section style="box-sizing: border-box; padding: 0 120px 96px; background: #ffffff">
-<ol class="sm-steps" data-sm-reveal aria-label="模擬分析流程"><li style="--i: 0"><span class="sm-step-no">01</span><h3>氣候資料</h3><p>氣象站長期逐時資料，必要時架設移動式氣象站實地量測。</p></li><li style="--i: 1"><span class="sm-step-no">02</span><h3>3D 建模</h3><p>建立基地地形、建築量體與周邊<span style="white-space: nowrap">環境</span>的分析模型。</p></li><li style="--i: 2"><span class="sm-step-no">03</span><h3>模擬分析</h3><p>以 CFD、日照、採光與能源模擬<span style="white-space: nowrap">計算</span>風、光、熱分布。</p></li><li style="--i: 3"><span class="sm-step-no">04</span><h3>方案比較</h3><p>以量化指標比較設計方案，<span style="white-space: nowrap">提出優化策略。</span></p></li><li style="--i: 4"><span class="sm-step-no">05</span><h3>實測驗證</h3><p>完工後回到現場量測，驗證設計成效。</p></li></ol>
+<ol class="sm-steps" data-sm-reveal aria-label="模擬分析流程"><li style="--i: 0"><span class="sm-step-no">01</span><h3>氣候資料</h3><p>氣象站長期逐時資料，必要時架設移動式氣象站實地量測。</p></li><li style="--i: 1"><span class="sm-step-no">02</span><h3>模擬分析</h3><p>以 CFD、日照、採光與能源模擬<span style="white-space: nowrap">計算</span>風、光、熱分布。</p></li><li style="--i: 2"><span class="sm-step-no">03</span><h3>方案比較</h3><p>以量化指標比較設計方案，<span style="white-space: nowrap">提出優化策略。</span></p></li><li style="--i: 3"><span class="sm-step-no">04</span><h3>實測驗證</h3><p>完工後回到現場量測，驗證設計成效。</p></li></ol>
 </section>
 <!-- 2026-12-09 頁內導覽：黏在網站導覽列下方；捲動時標示目前段落，點選平滑捲動到該段 -->
 <nav class="sm-nav" aria-label="本頁段落"><div class="sm-nav-inner"><span class="sm-nav-label">本頁內容</span><button type="button" data-sm-go="site">基地環境</button><button type="button" data-sm-go="solar">太陽日射</button><button type="button" data-sm-go="daylight">自然採光</button><button type="button" data-sm-go="wind">風環境</button><button type="button" data-sm-go="thermal">人體熱舒適</button></div></nav>
@@ -1144,11 +1170,11 @@ body{overflow-x:hidden}
 <div class="sm-field-head"><p class="sm-field-sub">現場量測與模擬設定</p><p>在基地架設移動式氣象站，並以紅外線熱像儀實測地表與樹冠溫度，將實測結果轉為植栽與地表的模擬邊界條件，讓模擬更貼近基地真實的熱環境。</p></div>
 <div class="sm-field-grid">
 <div class="sm-field-card sm-field-photo">
-<h4>移動式氣象站<span>現場氣象量測</span></h4>
+<h4>移動式氣象站</h4>
 <div class="sm-zoom"><img src="assets/v3/site-weather-station.jpg" alt="架設於頂樓的移動式氣象站，量測溫度、濕度、風速、風向與日射量" loading="lazy"></div>
 </div>
-<div class="sm-field-card">
-<h4>地表設定<span>表面溫度</span></h4>
+<div class="sm-field-card sm-field-ground">
+<h4>地表設定</h4>
 <div class="sm-ir-grid">
 <figure><div class="sm-zoom"><img src="assets/v3/sanchong-ir-paving-photo.jpg" alt="硬鋪面現場照片" loading="lazy"></div></figure>
 <figure><div class="sm-zoom"><img src="assets/v3/sanchong-ir-paving-thermal.jpg" alt="硬鋪面紅外線熱影像" loading="lazy"></div></figure>
@@ -1157,14 +1183,13 @@ body{overflow-x:hidden}
 </div>
 <div class="sm-chips"><span style="--c: #c8553d">日照鋪面 <b>54.5°C</b></span><span style="--c: #4a78a8">陰影鋪面 <b>39.0°C</b></span><span style="--c: #d9a53a">日照草地 <b>37.0°C</b></span><span style="--c: #5f9a4f">陰影草地 <b>34.5°C</b></span></div>
 </div>
-<div class="sm-field-card">
-<h4>植栽設定<span>熱通量／蒸散量</span></h4>
-<div class="sm-zoom" style="aspect-ratio: 1400 / 466"><img src="assets/v3/site-veg-model.jpg" alt="植栽模型：依葉密度分成三種樹種設定" loading="lazy"></div>
-<div class="sm-ir-grid" style="grid-template-rows: auto"><figure><div class="sm-zoom"><img src="assets/v3/site-veg-photo.jpg" alt="樹冠現場照片" loading="lazy"></div></figure><figure><div class="sm-zoom"><img src="assets/v3/site-veg-thermal.jpg" alt="樹冠紅外線熱影像" loading="lazy"></div></figure></div>
+<div class="sm-field-card sm-field-veg">
+<h4>植栽設定</h4>
+<div class="sm-veg-imgs"><div class="sm-zoom sm-veg-model"><img src="assets/v3/site-veg-model.jpg" alt="植栽模型：依葉密度分成三種樹種設定" loading="lazy"></div>
+<div class="sm-ir-grid"><figure><div class="sm-zoom"><img src="assets/v3/site-veg-photo.jpg" alt="樹冠現場照片" loading="lazy"></div></figure><figure><div class="sm-zoom"><img src="assets/v3/site-veg-thermal.jpg" alt="樹冠紅外線熱影像" loading="lazy"></div></figure></div></div>
 <table class="sm-veg"><thead><tr><th></th><th>葉密度</th><th>LAI</th><th>熱通量<br>W/m³</th><th>蒸散量<br>g/hr·m³</th><th>代表樹種</th></tr></thead><tbody><tr><td>樹種 A</td><td>低</td><td>1.0</td><td>−50</td><td>72.3</td><td>大王椰子</td></tr><tr><td>樹種 B</td><td>中</td><td>2.5</td><td>−125</td><td>180.7</td><td>黑板樹</td></tr><tr><td>樹種 C</td><td>高</td><td>5.0</td><td>−250</td><td>361.4</td><td>垂榕、菩提樹</td></tr></tbody></table>
 </div>
 </div>
-<p class="sm-cap">案例：新北市三重公共服務園區暨周邊景觀整備計畫</p>
 </div>
 </section>
 
@@ -1186,10 +1211,11 @@ body{overflow-x:hidden}
 <div class="sm-solar-side">
 <div class="sm-solar-big"><span>外殼累積日射量減少</span><b id="sm-solar-pct">−28.8%</b></div>
 <div class="sm-bar-cap"><span class="sm-bar-text"><span>基準案</span><span><b data-sm-count="306">306</b> kWh/m²</span></span><span class="sm-bar"><i style="--w: 100%; --c: #c8553d"></i></span></div>
-<div class="sm-bar-cap"><span class="sm-bar-text"><span id="sm-solar-name">增加各層樓格柵</span><span><b id="sm-solar-value">218</b> kWh/m²</span></span><span class="sm-bar"><i id="sm-solar-bar" style="--w: 71.2%; --c: #224c50"></i></span></div>
+<div class="sm-bar-cap sm-sol-row" data-sol-row="增加屋頂遮陽"><span class="sm-bar-text"><span>增加屋頂遮陽</span><span><b data-sm-count="268">268</b> kWh/m²</span></span><span class="sm-bar"><i style="--w: 87.6%"></i></span></div>
+<div class="sm-bar-cap sm-sol-row" data-sol-row="增加水平遮陽"><span class="sm-bar-text"><span>增加水平遮陽</span><span><b data-sm-count="241">241</b> kWh/m²</span></span><span class="sm-bar"><i style="--w: 78.8%"></i></span></div>
+<div class="sm-bar-cap sm-sol-row is-active" data-sol-row="增加各層樓格柵"><span class="sm-bar-text"><span>增加各層樓格柵</span><span><b data-sm-count="218">218</b> kWh/m²</span></span><span class="sm-bar"><i style="--w: 71.2%"></i></span></div>
 </div>
 </div>
-<p class="sm-cap">案例：宜蘭羅東鎮公所｜顏色越紅代表外殼接收的日射量越高，拖曳拉桿與基準案比較</p>
 </div>
 </section>
 
@@ -1238,8 +1264,8 @@ body{overflow-x:hidden}
 <div class="sm-rv" data-sm-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">人體熱舒適</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從體感出發，打造涼爽宜人的戶外空間</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">同樣是 34°C，烈日下的硬鋪面廣場與有風的樹蔭下，體感可能相差甚遠：人體的冷熱感受除了氣溫，還受風速、平均輻射溫度、濕度，以及衣著量與代謝量影響。<br>在高溫高濕的台灣，戶外空間的熱舒適度，直接影響人們在廣場停留與街道步行的意願。</p></div>
 <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
 <div class="sm-rv" data-sm-reveal style="grid-column: 1 / span 8">
-<!-- 2026-12-09 簡報第 94 頁：航拍（量測點位，裁掉右上圖例）與 PET 模擬交替淡入淡出；兩圖以操場位置對位（模擬圖依操場範圍縮放平移） -->
-<figure class="sm-xfade" style="margin: 0"><div class="sm-xfade-stage"><img src="assets/v3/thermal-aerial-v2.jpg" alt="三重公共服務園區航拍圖，標示現場量測點位" class="is-on" loading="lazy"><img src="assets/v3/thermal-pet-sim-v2.jpg" alt="同一範圍的戶外體感溫度（PET）模擬，越紅越熱" loading="lazy"><span class="sm-xfade-label" data-xf-label="0">現況航拍｜實測點位</span><span class="sm-xfade-label" data-xf-label="1">PET 模擬分析</span><img src="assets/v3/thermal-pet-legend.png" alt="PET 色階：藍色低於 31°C、紅色高於 46°C" class="sm-xfade-legend"></div><figcaption class="sm-cap">新北市三重公共服務園區：航拍現況與戶外體感溫度（PET）模擬</figcaption></figure>
+<!-- 2026-12-09 簡報第 94 頁：航拍（完整原圖，含右上圖例，不裁切不放大）與 PET 模擬交替淡入淡出；PET 圖依航拍範圍從原圖裁出對位（thermal-pet-sim-v3） -->
+<figure class="sm-xfade" style="margin: 0"><div class="sm-xfade-stage"><img src="assets/v3/thermal-aerial.jpg" alt="三重公共服務園區航拍圖，標示現場量測點位" class="is-on" loading="lazy"><img src="assets/v3/thermal-pet-sim-v3.jpg" alt="同一範圍的戶外體感溫度（PET）模擬，越紅越熱" loading="lazy"><span class="sm-xfade-label" data-xf-label="0">現況航拍｜實測點位</span><span class="sm-xfade-label" data-xf-label="1">PET 模擬分析</span><img src="assets/v3/thermal-pet-legend.png" alt="PET 色階：藍色低於 31°C、紅色高於 46°C" class="sm-xfade-legend"></div><figcaption class="sm-cap">新北市三重公共服務園區：航拍現況與戶外體感溫度（PET）模擬</figcaption></figure>
 </div>
 <div class="sm-thermal-stats sm-rv" data-sm-reveal style="grid-column: 9 / span 4; --d: .15s">
 <p class="sm-case-tag">案例：三重公共服務園區（2022 → 2025 實測）</p>
@@ -3806,8 +3832,10 @@ body{overflow-x:hidden}
     sweep.addEventListener("pointerdown", function () { stopped = true; });
     var handle = sweep.querySelector(".cs-handle");
     onceVisible(sweep, function () {
-      if (reduceMotion) { sweep.style.setProperty("--pos", "50%"); return; }
-      var keys = [[0, 0], [1400, 85], [2400, 50]];
+      if (reduceMotion) { sweep.style.setProperty("--pos", (sweep.dataset.smSweepEnd || "50") + "%"); return; }
+      // 由下往上掃到 85%，再回到停止位置（data-sm-sweep-end，使用者指定）
+      var endPos = parseFloat(sweep.dataset.smSweepEnd || "50");
+      var keys = [[0, 0], [1400, 85], [2400, endPos]];
       var start = null;
       function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
       function step(now) {
@@ -3834,10 +3862,11 @@ body{overflow-x:hidden}
       Array.prototype.forEach.call(tabsSol, function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
       after.src = tab.dataset.src;
       document.getElementById("sm-solar-label").textContent = tab.dataset.label;
-      document.getElementById("sm-solar-name").textContent = tab.dataset.label;
-      document.getElementById("sm-solar-value").textContent = tab.dataset.value;
       document.getElementById("sm-solar-pct").textContent = tab.dataset.pct;
-      document.getElementById("sm-solar-bar").style.width = (Number(tab.dataset.value) / 306 * 100).toFixed(1) + "%";
+      // 三個方案的數值一直顯示，只標亮目前選的那一列
+      Array.prototype.forEach.call(page.querySelectorAll("[data-sol-row]"), function (row) {
+        row.classList.toggle("is-active", row.dataset.solRow === tab.dataset.label);
+      });
     });
   });
 
