@@ -900,8 +900,8 @@ body{overflow-x:hidden}
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">基地環境分析</h2>
 <p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">環境數據精準解析，看見基地潛能</p>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">模擬的第一步，是建立貼近基地現況的邊界條件。我們以中央氣象署測站的長期逐時觀測資料（溫度、<span style="white-space: nowrap">濕度</span>、風向風速、日射量）作為輸入，必要時架設移動式氣象站進行實地量測、校正模擬參數，使分析<span style="white-space: nowrap">結果</span>能反映基地真實的環境情境。</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">氣象資料需經專業判讀，才能轉化為設計條件。以全年逐時溫度圖為例，圖中呈現一年 8,760 小時的氣溫分布：橫軸為月份、縱軸為一天中的時刻，顏色越紅代表越熱。台北市 6 至 9 月白天氣溫多高於 30°C，<span style="white-space: nowrap">即為</span>設計上需優先因應的過熱期，也是遮陽、通風與空調策略的檢討重點。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">模擬的第一步，是建立貼近基地現況的邊界條件。我們以基地周邊氣象站的長期逐時觀測資料作為<span style="white-space: nowrap">輸入參數</span>，必要時架設移動式氣象站進行實地量測、校正模擬參數，使分析結果能反映基地真實的<span style="white-space: nowrap">環境情境。</span></p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">透過對資料的專業判讀，進一步解析出這些氣象資料背後的涵義。以「全年逐時溫度圖」為例，圖中呈現一年 8,760 小時的氣溫分布：橫軸是月份、縱軸是一天中的時刻，台北市 6 至 9 月白天氣溫多高於 30°C，即為設計上需優先因應的過熱期，也是遮陽、通風與空調策略的檢討重點。</p>
 </div>
 </div>
 <!-- 2026-12-04 改用台北（CODiS 466920）全年逐時溫度圖：上＝全年全部時段，下＝只留高溫時段；原圖下方的資料說明文字已裁掉；寬 750px（與上方文字同寬） --><figure style="width: 750px; margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; flex-direction: column; gap: 16px"><img src="assets/sim-temp-heatmap-all.png" alt="台北全年逐時溫度圖：橫軸為月份、縱軸為一天的時刻，顏色越紅越熱" loading="lazy" style="width: 100%; height: auto; display: block; mix-blend-mode: multiply"><img src="assets/sim-temp-heatmap-hot.png" alt="同一張溫度圖只留下高溫時段，集中在 6 至 9 月白天" loading="lazy" style="width: 100%; height: auto; display: block; mix-blend-mode: multiply"></div><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">台北市全年溫度圖</figcaption></figure>
@@ -936,8 +936,8 @@ body{overflow-x:hidden}
 <p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">引入日光，明亮舒適不刺眼</p>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">適度的自然採光能提升室內視覺品質，並減少白天的照明用電；但採光不均、窗邊過亮或直射日光造成的眩光，都會影響閱讀、辦公與螢幕作業的舒適度。</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">採光模擬可計算室內照度（lux）分布與全年動態採光指標，例如有效日光照度（UDI）與日光自主率（DA），評估工作面是否達到適當照度，以及一年中可單靠<span style="white-space: nowrap">自然光</span>滿足需求的時數比例。</p>
-<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">再透過眩光分析（如日光眩光機率 DGP）找出眩光發生的位置與時段，搭配<span style="white-space: nowrap">開窗尺寸</span>、遮陽板、百葉與室內配置的調整，在引入充足日光的同時控制眩光，<span style="white-space: nowrap">兼顧</span>舒適與節能。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">採光模擬可計算室內照度（lux）分布與全年動態採光指標。例如空間日光自主率（sDA，Spatial Daylight Autonomy），評估全年使用時段中，有多少比例的<span style="white-space: nowrap">樓地板面積</span>能單靠自然光達到 300 lux；年日照曝露量（ASE，<span style="white-space: nowrap">Annual Sunlight Exposure</span>）則檢討直射日光過量、容易造成眩光與過熱的區域。</p>
+<p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">再依分析結果找出日光不足與直射過量的位置與時段，搭配開窗尺寸、遮陽板、<span style="white-space: nowrap">百葉</span>與室內配置的調整，在引入充足日光的同時控制眩光，兼顧舒適與節能。</p>
 </div>
 </div>
 <!-- 圖片佔位框：使用者提供採光／眩光模擬圖後換掉 -->
