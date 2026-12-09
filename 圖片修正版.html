@@ -623,7 +623,8 @@ body{overflow-x:hidden}
 /* 不同尺度風環境：三個尺度的圖都固定 450×450 框（完整顯示不裁切；建築尺度改用以建築為中心的裁切圖），圖說同寬貼齊右下角 */
 .sm-scale-panel figure{align-items:center}
 .sm-scale-panel .ws-frame,.sm-scale-panel figcaption{width:450px;max-width:100%}
-.sm-scale-panel .ws-frame{height:450px;aspect-ratio:auto}
+.sm-scale-panel .ws-frame{height:auto;aspect-ratio:auto}
+.sm-scale-panel .ws-frame img{height:auto}/* 寬 450、高度依圖片比例：基地約 360、空間約 348、建築（正方形）450 */
 /* 人體熱舒適：大圖縮成原本 85%（792→673px），右側數字卡填滿其餘寬度 */
 .sm-thermal-row{display:grid;grid-template-columns:673px minmax(0,1fr);column-gap:48px;align-items:center}
 .sm-thermal-row .sm-hdesc{text-wrap:nowrap}
