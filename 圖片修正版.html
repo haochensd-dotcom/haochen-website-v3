@@ -661,6 +661,41 @@ body{overflow-x:hidden}
 .sm-sol-row.is-active .sm-bar-text > span:first-child{color:#122729;font-weight:500}
 .sm-sol-row:not(.is-active) b{color:#5f7274}
 </style>
+<style>
+/* 首頁、關於我們互動（2026-12-09）：捲動到時浮現／圖片由左往右展開／卡片依序出現；滑過浮起、亮起。
+   ix-on 由程式加上（系統設定「減少動態效果」時不加，內容直接顯示） */
+[data-ix]{transition:opacity .8s ease,transform .8s ease}
+.ix-on [data-ix]:not(.is-in){opacity:0;transform:translateY(20px)}
+.ix-on [data-ix="wipe"]{opacity:1 !important;transform:none !important;clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.6,.05,.2,1) .15s}
+.ix-on [data-ix="wipe"].is-in{clip-path:inset(0 0 0 0)}
+[data-ix-stagger] > *{transition:opacity .7s ease,transform .7s ease,box-shadow .35s ease,border-color .35s ease;transition-delay:var(--ix-d,0s)}
+.ix-on [data-ix-stagger]:not(.is-in) > *{opacity:0;transform:translateY(24px)}
+[data-ix-stagger].ix-done > *{transition-delay:0s}
+/* 服務項目、數據卡：滑過浮起、框線變青、加陰影；服務卡圖片微放大 */
+[data-ix-lift].ix-done > *{transition-duration:.35s}
+[data-ix-lift].ix-done > *:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(18,39,41,.10);border-color:#73a0a5 !important}
+.ix-services > a img{transition:transform .6s ease}
+.ix-services > a:hover img{transform:scale(1.04)}
+/* 四大專業領域：上緣線由左往右畫出、清單逐條出現；滑過時該欄線條加粗變亮青、大字變亮青，其他欄變淡 */
+.ix-fields > *{position:relative;border-top-color:transparent !important}
+.ix-fields > *::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:#224c50;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.6,.05,.2,1),height .3s ease,top .3s ease,background-color .3s ease;transition-delay:calc(var(--ix-d,0s) + .2s)}
+.ix-fields.is-in > *::before,html:not(.ix-on) .ix-fields > *::before{transform:scaleX(1)}
+.ix-fields.ix-done > *::before{transition-delay:0s}
+.ix-fields > * > p:first-child{transition:color .3s ease}
+.ix-fields li{transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--ix-d,0s) + .6s + var(--li,0) * .1s)}
+.ix-fields li:nth-child(2){--li:1}.ix-fields li:nth-child(3){--li:2}.ix-fields li:nth-child(4){--li:3}
+.ix-on .ix-fields:not(.is-in) li{opacity:0;transform:translateX(-8px)}
+.ix-fields.ix-done li{transition-delay:0s}
+.ix-fields.ix-done > *:hover::before{height:3px;top:-2px;background:#009999}
+.ix-fields.ix-done > *:hover > p:first-child{color:#009999}
+.ix-fields.ix-done:hover > *:not(:hover){opacity:.5}
+/* 團隊成員：滑過照片右下角出現「＋」（提示可點開介紹），姓名變品牌色 */
+.team-card .team-photo{position:relative}
+.team-card .team-photo::after{content:"+";position:absolute;right:12px;bottom:12px;width:32px;height:32px;border-radius:50%;background:#224c50;color:#f2f7f8;font-size:20px;line-height:31px;text-align:center;opacity:0;transform:scale(.6);transition:opacity .3s ease,transform .3s ease}
+.team-card:hover .team-photo::after,.team-card:focus-visible .team-photo::after{opacity:1;transform:none}
+.team-card .team-name{transition:color .3s ease}
+.team-card:hover .team-name{color:#224c50}
+</style>
 </head>
 <body>
 <div id="site">
@@ -703,7 +738,7 @@ body{overflow-x:hidden}
 <!-- 公司簡介：左文右圖，圖片整張不裁切 -->
 <section id="about" style="box-sizing: border-box; padding: 80px 120px 48px; background: #ffffff">
 <div style="display: grid; grid-template-columns: 600px minmax(0, 1fr); column-gap: 56px; align-items: stretch">
-<div style="display: flex; flex-direction: column; gap: 32px">
+<div data-ix style="display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">永續共生、人本健康</h2>
 </div>
@@ -712,17 +747,17 @@ body{overflow-x:hidden}
 <p style="font-size: 18px; line-height: 32px; color: #4a5d5f">從建築的室內外品質優化、到都市尺度的景觀與行人熱舒適評估，我們皆以嚴謹的科學方法，深入探索並解決設計上的環境挑戰。期盼透過理論與實務的結合，實現真正的永續與舒適。</p>
 </div>
 </div>
-<div style="align-self: start; margin-top: 61px"><img src="assets/home-about-park.jpg" alt="公園活動區以喬木與遮陽棚遮蔭，同時保留林下通風的示意圖" width="922" height="515" style="width: 100%; height: auto; display: block"></div>
+<div data-ix="wipe" style="align-self: start; margin-top: 61px"><img src="assets/home-about-park.jpg" alt="公園活動區以喬木與遮陽棚遮蔭，同時保留林下通風的示意圖" width="922" height="515" style="width: 100%; height: auto; display: block"></div>
 </div>
 </section>
 
 <!-- 建築環境分析 -->
 <section id="analysis" style="min-height: 560px; box-sizing: border-box; padding: 80px 120px 96px; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
-<header style="display: flex; flex-direction: column; gap: 8px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">建築環境分析</h2>
 <p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">從音、光、熱、氣四個面向進行檢視，改善建築的環境品質。</p>
 </header>
-<div class="factor-grid">
+<div class="factor-grid" data-ix-stagger>
 <div class="factor" tabindex="0">
 <div class="factor-head"><div class="factor-group">
 <p class="factor-char">音</p>
@@ -760,11 +795,11 @@ body{overflow-x:hidden}
 
 <!-- 服務項目 -->
 <section id="services" style="box-sizing: border-box; padding: 96px 120px 0; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
-<header style="display: flex; flex-direction: column; gap: 8px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">服務項目</h2>
 <p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">我們提供從設計前期的環境模擬輔助設計決策、碳足跡全生命週期評估，到確立方案後協助取得相關標章認證的全流程服務。</p>
 </header>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+<div class="ix-services" data-ix-stagger data-ix-lift style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
 <a href="#page-simulation" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px; overflow: hidden; color: #122729">
 <!--v3:card--><img src="assets/v3/service-simulation.jpg" alt="環境模擬與性能分析：嘉義圖書館競圖風速與溫度分布" loading="lazy" style="width: 100%; height: auto; display: block">
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
@@ -795,12 +830,12 @@ body{overflow-x:hidden}
 <section id="results" style="min-height: 580px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
 <!-- 標題（右側兩段價值主張 2026-11-30 移除） -->
 <div style="display: flex; justify-content: space-between; align-items: flex-end; column-gap: 32px">
-<header style="display: flex; flex-direction: column; gap: 8px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">以數據呈現設計效益</h2>
 <p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">以下數據摘自我們過往案件的真實效益。</p>
 </header>
 </div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div data-ix-stagger data-ix-lift style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 32px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
 <p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 48px; line-height: 56px; font-weight: 300; letter-spacing: 0.02em; color: #224c50"><span class="stat-num">−<span class="count-up" data-value="28.8">28.8</span></span><span style="margin-left: 4px; font-size: 24px">%</span></p>
 <p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">外殼耗能</p>
@@ -826,11 +861,11 @@ body{overflow-x:hidden}
 
 <!-- 顧問實績 -->
 <section id="works" style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 56px">
-<header style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<header data-ix style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">顧問實績</h2>
 </header>
 <!-- 12 案＋2 格預留：上排左大卡＋右 2×2（檢疫醫院、東海教堂／和順、中油桃廠），下排 3 張一排、共 3 排（三重、台中、沙崙／雲林、台中商銀、平面風速／澎湖競圖＋2 格預留給之後補的競圖案）。2026-12-04 依使用者：平面風速換掉「待定方案」，待定方案頁已刪除；每張連到自己的案例頁 #page-case-xxx。沒有圖的卡片先顯示「圖片待補」 -->
-<div class="wk-grid">
+<div class="wk-grid" data-ix-stagger>
 <a class="wk-card wk-card--big" href="#page-case-railway">
 <img src="assets/works-card-railway.jpg" alt="鐵路地下化園道設計" loading="lazy">
 <span class="wk-tags"><span class="wk-tag wk-tag--fill">進行中</span><span class="wk-tag">台南</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -955,22 +990,22 @@ body{overflow-x:hidden}
 <section id="about" style="box-sizing: border-box; padding: 64px 120px 96px; background: #ffffff">
 <div style="display: grid; grid-template-columns: 600px minmax(0, 1fr); column-gap: 56px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 24px; text-wrap: pretty">
+<div data-ix-stagger style="display: flex; flex-direction: column; gap: 24px; text-wrap: pretty">
 <p style="font-size: 18px; line-height: 32px; color: #122729">昊辰永續設計顧問成立於 2022 年。多位核心成員來自國立成功大學建築研究所-永續建築設計工學研究室（SBED Lab），長期投入環境模擬、室內環境品質與永續設計，具備嚴謹的環控專業養成與扎實的實務經驗。</p>
 <p style="font-size: 18px; line-height: 32px; color: #4a5d5f">我們相信，好的環境品質不必以犧牲設計為代價。透過建築性能模擬分析，我們把看不見的環境因子轉化為清楚的數據與圖像，協助建築師與業主落實設計想法、比較方案，並以模擬與實測驗證設計成果。</p>
 <p style="font-size: 18px; line-height: 32px; color: #4a5d5f">從單棟建築的室內舒適，到都市尺度的風廊與行人熱舒適，我們以「永續共生、人本健康」為核心價值，讓每一個設計更舒適、更節能，也更經得起檢驗。</p>
 </div>
 </div>
-<div><img src="assets/about-speech.jpg" alt="昊辰團隊於專題演講中分享環境模擬與減碳評估成果" width="1600" height="1195" style="width: 100%; height: auto; aspect-ratio: 538 / 362; object-fit: cover; object-position: 50% 40%; display: block"></div>
+<div data-ix="wipe"><img src="assets/about-speech.jpg" alt="昊辰團隊於專題演講中分享環境模擬與減碳評估成果" width="1600" height="1195" style="width: 100%; height: auto; aspect-ratio: 538 / 362; object-fit: cover; object-position: 50% 40%; display: block"></div>
 </div>
 </section>
 
 <section style="box-sizing: border-box; padding: 0 120px 96px; background: #ffffff">
 <div style="padding-top: 96px; border-top: 1px solid #d5dfe0; display: flex; flex-direction: column; gap: 48px">
-<header style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
+<header data-ix style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">四大專業領域</h2>
 </header>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<div class="ix-fields" data-ix-stagger style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50"><p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 300; letter-spacing: 0.1em; color: #224c50">健康舒適</p><p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">建築環境模擬</p><ul style="margin: 16px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>室內外風環境模擬</li><li>人體熱舒適性評估</li><li>光環境模擬</li><li>防疫設計與污染物分析</li></ul></div>
 <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50"><p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 300; letter-spacing: 0.1em; color: #224c50">地球永續</p><p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">節能減碳評估</p><ul style="margin: 16px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>永續建築設計手法</li><li>建築耗能模擬評估</li><li>建築生命週期碳排放</li><li>LEBR 低碳建築評估</li></ul></div>
 <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 24px; border-top: 1px solid #224c50"><p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 300; letter-spacing: 0.1em; color: #224c50">技術前瞻</p><p style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">永續創新研發</p><ul style="margin: 16px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>永續建築設計</li><li>建築性能模擬</li><li>人工智慧技術應用</li><li>使用者經驗研究</li></ul></div>
@@ -980,11 +1015,11 @@ body{overflow-x:hidden}
 </section>
 
 <section id="team" style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
-<header style="display: flex; flex-direction: column; gap: 8px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">團隊成員</h2>
 </header>
 <!-- 4 人水平排列：照片＋職稱＋姓名；點擊開啟詳細介紹（下方 dialog） -->
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+<div data-ix-stagger style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
 
 <button type="button" class="team-card" data-dialog="member-hsieh" aria-haspopup="dialog">
 <span class="team-photo"><img src="assets/team-hsieh.jpg" alt="謝昀昊 形象照"></span>
@@ -3929,6 +3964,38 @@ body{overflow-x:hidden}
       requestAnimationFrame(step);
     });
   });
+})();
+</script>
+<script>
+// 首頁、關於我們互動（2026-12-09）：捲到畫面時加上 is-in（浮現／展開／依序出現），動畫結束後加上 ix-done（之後滑過效果不再延遲）
+(function () {
+  var targets = document.querySelectorAll("#page-home [data-ix], #page-home [data-ix-stagger], #page-about [data-ix], #page-about [data-ix-stagger]");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 群組內的子項依序出現：每個間隔 0.1 秒，最多延遲 0.7 秒（實績卡片數量多）
+  Array.prototype.forEach.call(targets, function (el) {
+    if (!el.hasAttribute("data-ix-stagger")) return;
+    Array.prototype.forEach.call(el.children, function (child, i) {
+      child.style.setProperty("--ix-d", Math.min(i * 0.1, 0.7).toFixed(2) + "s");
+    });
+  });
+  function reveal(el) {
+    el.classList.add("is-in");
+    var wait = el.hasAttribute("data-ix-stagger") ? 2000 : 1400;
+    setTimeout(function () { el.classList.add("ix-done"); }, wait);
+  }
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(targets, function (el) { el.classList.add("is-in", "ix-done"); });
+    return;
+  }
+  document.documentElement.classList.add("ix-on");
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      reveal(entry.target);
+    });
+  }, { rootMargin: "0px 0px -12% 0px" });
+  Array.prototype.forEach.call(targets, function (el) { observer.observe(el); });
 })();
 </script>
 </body>
