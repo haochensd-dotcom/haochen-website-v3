@@ -245,6 +245,96 @@ body{overflow-x:hidden}
 .ws-card:hover .ws-frame img,.ws-card:focus-within .ws-frame img{transform:scale(1.04)}
 @media (prefers-reduced-motion: reduce){.ws-frame img{transition:none}}
 </style>
+<style>
+/* 標章認證頁（2026-12-09）：捲動淡入、時間軸、標章切換、九大指標分類、分級圖、流程 */
+.ct-reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.ct-reveal.is-in{opacity:1;transform:none}
+.ct-timeline{position:relative;list-style:none;margin:0;padding:0 0 0 36px;display:flex;flex-direction:column;gap:22px}
+.ct-timeline::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:#73a0a5;transform-origin:top;transform:scaleY(0);transition:transform 1.8s ease}
+.ct-timeline.is-in::before{transform:scaleY(1)}
+.ct-timeline li{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;opacity:0;transform:translateX(-8px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i) * .25s + .2s)}
+.ct-timeline.is-in li{opacity:1;transform:none}
+.ct-timeline li::before{content:"";position:absolute;left:-36px;top:6px;width:11px;height:11px;box-sizing:border-box;border-radius:50%;background:#ffffff;border:1px solid #224c50}
+.ct-timeline li.is-goal::before{background:#224c50}
+.ct-year{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:15px;line-height:24px;color:#41787d}
+.ct-event{font-size:16px;line-height:24px;font-weight:500;color:#122729}
+.ct-note{margin-top:2px;font-size:14px;line-height:22px;color:#4a5d5f;text-wrap:pretty}
+.ct-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.ct-tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:16px 20px;background:#ffffff;border:1px solid #d5dfe0;border-radius:6px;transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+.ct-tab:hover{border-color:#73a0a5;transform:translateY(-2px)}
+.ct-tab[aria-selected="true"]{border-color:#224c50;box-shadow:inset 0 -3px 0 #224c50}
+.ct-tab:focus-visible{outline:2px solid #41787d;outline-offset:2px}
+.ct-tab-name{font-size:17px;line-height:26px;font-weight:500;color:#122729}
+.ct-tab-meta{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:18px;letter-spacing:.04em;color:#41787d}
+.ct-panel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:40px;background:#ffffff;border-radius:6px;animation:ct-fade .5s ease}
+.ct-panel[hidden]{display:none}
+@keyframes ct-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ct-panel h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:24px;line-height:36px;font-weight:500;color:#122729}
+.ct-panel h4{font-size:15px;line-height:24px;font-weight:500;color:#224c50}
+.ct-panel p{font-size:16px;line-height:28px;color:#4a5d5f;text-wrap:pretty}
+.ct-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ct-chips span{font-size:14px;line-height:22px;padding:4px 12px;border-radius:2px;background:#dde8e9;color:#224c50}
+.ct-chips span.is-key{background:#224c50;color:#f2f7f8}
+.ct-facts{display:grid;grid-template-columns:72px minmax(0,1fr);row-gap:12px;column-gap:16px;margin:0;padding:20px 0 0;border-top:1px solid #d5dfe0;font-size:14px;line-height:22px}
+.ct-facts dt{color:#5f7274}
+.ct-facts dd{margin:0;color:#122729;text-wrap:pretty}
+.ct-goal{padding:20px 24px;background:#f2f7f8;border-left:2px solid #224c50}
+.ct-filter{display:flex;flex-wrap:wrap;gap:8px}
+.ct-filter button{all:unset;cursor:pointer;padding:6px 18px;border:1px solid #d5dfe0;border-radius:999px;font-size:14px;line-height:22px;color:#4a5d5f;transition:background-color .3s ease,border-color .3s ease,color .3s ease}
+.ct-filter button:hover{border-color:#224c50;color:#224c50}
+.ct-filter button[aria-pressed="true"]{background:#224c50;border-color:#224c50;color:#f2f7f8}
+.ct-filter button:focus-visible{outline:2px solid #41787d;outline-offset:2px}
+.ct-eewh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+.ct-ind{display:flex;flex-direction:column;gap:12px;transition:opacity .4s ease,filter .4s ease}
+.ct-ind.is-dim{opacity:.22;filter:grayscale(1)}
+.ct-ind-fig{margin:0;aspect-ratio:3/2;overflow:hidden}
+.ct-ind-fig img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ct-ind:hover .ct-ind-fig img{transform:scale(1.04)}
+.ct-ind-head{display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px solid #224c50}
+.ct-ind-head h3{flex:1;font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:18px;line-height:28px;font-weight:500;color:#122729}
+.ct-ind-tag{font-size:12px;line-height:18px;padding:2px 8px;border-radius:2px;background:#dde8e9;color:#224c50;white-space:nowrap}
+.ct-ind-tag.is-key{background:#ffffff;border:1px solid #224c50;padding:1px 7px}
+.ct-ind p{font-size:15px;line-height:26px;color:#4a5d5f;text-wrap:pretty}
+.ct-vs{display:grid;grid-template-columns:minmax(0,1fr) 136px minmax(0,1fr);align-items:stretch}
+.ct-vs-card{display:flex;flex-direction:column;gap:20px;padding:32px;background:#ffffff;border-radius:6px}
+.ct-vs-card h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:22px;line-height:32px;font-weight:500;color:#122729}
+.ct-vs-q{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:30px;color:#224c50}
+.ct-vs-row{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:16px;padding-top:14px;border-top:1px solid #d5dfe0;font-size:15px;line-height:26px}
+.ct-vs-row dt{color:#5f7274}
+.ct-vs-row dd{margin:0;color:#122729;text-wrap:pretty}
+.ct-vs-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 16px}
+.ct-vs-mid span{font-size:14px;line-height:22px;font-weight:500;letter-spacing:.2em;color:#224c50;writing-mode:vertical-rl}
+.ct-vs-arrow{width:100%;height:12px;position:relative}
+.ct-vs-arrow::before{content:"";position:absolute;left:0;right:6px;top:5px;height:1px;background:#224c50;transform-origin:left;transform:scaleX(0);transition:transform 1s ease .5s}
+.ct-vs-arrow::after{content:"";position:absolute;right:0;top:1px;border:5px solid transparent;border-left:8px solid #224c50;border-right:0;opacity:0;transition:opacity .3s ease 1.4s}
+.is-in .ct-vs-arrow::before{transform:scaleX(1)}
+.is-in .ct-vs-arrow::after{opacity:1}
+.ct-switch{display:inline-flex;padding:4px;border:1px solid #d5dfe0;border-radius:999px;gap:4px}
+.ct-switch button{all:unset;cursor:pointer;padding:6px 20px;border-radius:999px;font-size:14px;line-height:22px;color:#4a5d5f;transition:background-color .3s ease,color .3s ease}
+.ct-switch button[aria-pressed="true"]{background:#224c50;color:#f2f7f8}
+.ct-switch button:focus-visible{outline:2px solid #41787d;outline-offset:2px}
+.ct-chart{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:6px;row-gap:10px}
+.ct-chart[hidden]{display:none}
+.ct-bar-cell{height:240px;display:flex;align-items:flex-end}
+.ct-bar{width:100%;height:calc(var(--h) * 1%);background:var(--c);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;box-sizing:border-box;color:#ffffff;font-size:16px;font-weight:500;transform-origin:bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * .07s)}
+.ct-chart.is-in .ct-bar{transform:scaleY(1)}
+.ct-bracket{padding-top:8px;border-top:2px solid #224c50;font-size:13px;line-height:20px;font-weight:500;color:#224c50;text-align:center;opacity:0;transition:opacity .5s ease .9s}
+.ct-chart.is-in .ct-bracket{opacity:1}
+.ct-axis{display:flex;justify-content:space-between;font-size:13px;line-height:20px;color:#5f7274}
+.ct-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.ct-steps::before{content:"";position:absolute;left:24px;right:calc(25% - 6px);top:23px;height:1px;background:#73a0a5;transform-origin:left;transform:scaleX(0);transition:transform 1.6s ease}
+.ct-steps.is-in::before{transform:scaleX(1)}
+.ct-steps li{position:relative;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i) * .3s + .1s)}
+.ct-steps.is-in li{opacity:1;transform:none}
+.ct-step-no{width:48px;height:48px;box-sizing:border-box;border-radius:50%;border:1px solid #224c50;background:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:16px;color:#224c50;margin-bottom:8px}
+.ct-steps li:last-child .ct-step-no{background:#224c50;color:#f2f7f8}
+.ct-step-tag{font-size:13px;line-height:20px;color:#41787d}
+.ct-steps h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:30px;font-weight:500;color:#122729}
+.ct-steps p{font-size:15px;line-height:26px;color:#4a5d5f;text-wrap:pretty}
+.ct-service{transition:border-color .3s ease,transform .3s ease}
+.ct-service:hover{border-color:#73a0a5;transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce){.ct-reveal,.ct-timeline li,.ct-steps li{opacity:1;transform:none;transition:none}.ct-timeline::before,.ct-steps::before,.ct-bar{transform:none;transition:none}.ct-bracket,.ct-vs-arrow::after{opacity:1;transition:none}.ct-vs-arrow::before{transform:none;transition:none}.ct-panel{animation:none}}
+</style>
 </head>
 <body>
 <div id="site">
@@ -1034,56 +1124,71 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 48px">
-<header style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">EEWH 綠建築－九大指標</h2>
-<p style="margin-top: 8px; max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">綠建築標準升級，打造永續健康人居</p>
-</header>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
-<span style="font-size: 14px; line-height: 22px; padding: 4px 12px; border-radius: 2px; background: #dde8e9; color: #224c50">生物多樣性</span>
-<span style="font-size: 14px; line-height: 22px; padding: 4px 12px; border-radius: 2px; background: #dde8e9; color: #224c50">綠化量</span>
-<span style="font-size: 14px; line-height: 22px; padding: 4px 12px; border-radius: 2px; background: #dde8e9; color: #224c50">基地保水</span>
-<span style="font-size: 14px; line-height: 22px; padding: 4px 12px; border-radius: 2px; background: #dde8e9; color: #224c50">日常節能</span>
-<span style="font-size: 14px; line-height: 22px; padding: 4px 12px; border-radius: 2px; background: #dde8e9; color: #224c50">二氧化碳減量</span>
-<span style="font-size: 14px; line-height: 22px; padding: 4px 12px; border-radius: 2px; background: #dde8e9; color: #224c50">廢棄物減量</span>
-<span style="font-size: 14px; line-height: 22px; padding: 4px 12px; border-radius: 2px; background: #dde8e9; color: #224c50">室內環境</span>
-<span style="font-size: 14px; line-height: 22px; padding: 4px 12px; border-radius: 2px; background: #dde8e9; color: #224c50">水資源</span>
-<span style="font-size: 14px; line-height: 22px; padding: 4px 12px; border-radius: 2px; background: #dde8e9; color: #224c50">污水垃圾改善</span>
+<!-- 2026-12-09 標章認證頁改寫（科普版）：為什麼需要建築標章＋制度時間軸（捲到畫面時依序出現） -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<div style="grid-column: 1 / span 6">
+<div class="ct-reveal" data-ct-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">為什麼建築需要標章？</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">把看不見的環境表現，變成看得懂的等級</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">一棟建築從興建、使用到拆除，都會消耗大量能源與資源；但它節不節能、<span style="white-space: nowrap">健不健康</span>、排了多少碳，光從外觀很難看出來。</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">建築標章就像建築的「成績單」：由公正的第三方依統一標準審查，把建築在生態、節能、健康與減碳等面向的表現，轉換成清楚的等級。讓業主、使用者與政府對「好建築」有共同的語言，也讓好的設計被看見。</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">台灣自 1999 年建立綠建築標章制度，至今已有超過 1 萬 4,000 件建築<span style="white-space: nowrap">取得標章</span>。面對 2050 淨零排放的目標，評估的重點也從「夠不夠綠」，逐步<span style="white-space: nowrap">走向「排了多少碳」。</span></p></div></div>
 </div>
-<!--v3:assets/cert-eewh.jpg--><div class="v3-block" style="display: flex; flex-direction: column; gap: 24px"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/eewh-biodiversity.jpg" alt="生物多樣性示意插圖" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">生物多樣性</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/eewh-vertical-greening.jpg" alt="建築立體綠化示意插圖" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">建築立體綠化</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/eewh-permeable-paving.jpg" alt="透水鋪面示意插圖" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">透水鋪面</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/eewh-shading.jpg" alt="外殼遮陽示意插圖" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">外殼遮陽</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/eewh-ventilation-daylight.jpg" alt="通風採光示意插圖" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">通風採光</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/eewh-rainwater.jpg" alt="雨水回收示意插圖" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">雨水回收</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/eewh-sewage-waste.jpg" alt="汙水垃圾改善示意插圖" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">汙水垃圾改善</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/eewh-carbon-reduction.jpg" alt="碳排減量示意插圖" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">碳排減量</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/eewh-recycled-materials.jpg" alt="再生建材示意插圖" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">再生建材</figcaption></figure></div></div>
+<div style="grid-column: 8 / span 5; padding-top: 107px">
+<ol class="ct-timeline" data-ct-reveal aria-label="台灣建築標章制度與淨零建築時程"><li style="--i: 0"><span class="ct-year">1999</span><div><p class="ct-event">綠建築標章</p><p class="ct-note">全球第 4 個綠建築標章制度，也是唯一適用亞熱帶高溫高濕氣候的評估系統。</p></div></li><li style="--i: 1"><span class="ct-year">2004</span><div><p class="ct-event">智慧建築標章、綠建材標章</p><p class="ct-note">從「綠」延伸到智慧化管理，以及建材本身的健康與環保。</p></div></li><li style="--i: 2"><span class="ct-year">2022</span><div><p class="ct-event">建築能效標示（BERS）</p><p class="ct-note">像家電的能源效率標示，用等級呈現建築使用時的耗能。</p></div></li><li style="--i: 3"><span class="ct-year">2024</span><div><p class="ct-event">低碳（低蘊含碳）建築標示（LEBR）</p><p class="ct-note">開始計算建材生產與施工階段的「蘊含碳排」。</p></div></li><li style="--i: 4" class="is-goal"><span class="ct-year">2026</span><div><p class="ct-event">公有新建建築全面達能效 1 級或近零碳</p><p class="ct-note">提前達成原訂 2030 年的公有建築目標。</p></div></li><li style="--i: 5" class="is-goal"><span class="ct-year">2050</span><div><p class="ct-event">淨零建築</p><p class="ct-note">100% 新建建築及超過 85% 建築為近零碳建築。</p></div></li></ol>
+</div>
 </section>
-
-<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 32px">
-<header style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">綠建築與低碳建築差異</h2>
-<p style="margin-top: 8px; max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">綠建築理念傳遞，低碳量化實踐</p>
-</header>
-<img src="assets/v3/cert-green-vs-lowcarbon.png" alt="綠建築認證與低蘊含碳／建築能效比較：綠建築以氣候、水資源、土壤、生物、能源、資材為面向，採定性指標；低碳建築以能源、資材為面向，採定量指標，透過近零碳政策銜接" style="width: 100%; height: auto; display: block">
+<!-- 台灣的建築標章：點上方卡片切換標章（可用方向鍵） -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 40px">
+<div class="ct-reveal" data-ct-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">台灣的建築標章</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">五種標章，各自守護建築的不同面向</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">台灣目前由內政部推動的建築相關標章，涵蓋生態環境、智慧管理、建材健康、使用耗能與建造碳排。點選下方標章，看看它們各自在意什麼。</p></div></div>
+<div class="ct-reveal" data-ct-reveal style="--d: .15s; display: flex; flex-direction: column; gap: 16px">
+<div class="ct-tabs" role="tablist" aria-label="台灣建築標章"><button type="button" role="tab" class="ct-tab" id="ct-tab-eewh" aria-controls="ct-panel-eewh" aria-selected="true" tabindex="0"><span class="ct-tab-name">綠建築標章</span><span class="ct-tab-meta">EEWH｜1999 起</span></button><button type="button" role="tab" class="ct-tab" id="ct-tab-ib" aria-controls="ct-panel-ib" aria-selected="false" tabindex="-1"><span class="ct-tab-name">智慧建築標章</span><span class="ct-tab-meta">2004 起</span></button><button type="button" role="tab" class="ct-tab" id="ct-tab-gbm" aria-controls="ct-panel-gbm" aria-selected="false" tabindex="-1"><span class="ct-tab-name">綠建材標章</span><span class="ct-tab-meta">2004 起</span></button><button type="button" role="tab" class="ct-tab" id="ct-tab-bers" aria-controls="ct-panel-bers" aria-selected="false" tabindex="-1"><span class="ct-tab-name">建築能效標示</span><span class="ct-tab-meta">BERS｜2022 起</span></button><button type="button" role="tab" class="ct-tab" id="ct-tab-lebr" aria-controls="ct-panel-lebr" aria-selected="false" tabindex="-1"><span class="ct-tab-name">低碳建築標示</span><span class="ct-tab-meta">LEBR｜2024 起</span></button></div>
+<div class="ct-panel" role="tabpanel" id="ct-panel-eewh" aria-labelledby="ct-tab-eewh"><div style="grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 20px"><h3>綠建築標章</h3><p>以台灣的亞熱帶氣候為基礎，評估建築在「生態、節能、減廢、健康」四大面向的表現，<span style="white-space: nowrap">鼓勵</span>建築與自然環境共生。</p><div style="display: flex; flex-direction: column; gap: 12px"><h4>評估重點：九大指標</h4><div class="ct-chips"><span>生物多樣性</span><span>綠化量</span><span>基地保水</span><span class="is-key">日常節能</span><span>二氧化碳減量</span><span>廢棄物減量</span><span>室內環境</span><span class="is-key">水資源</span><span>汙水垃圾改善</span></div><p style="font-size: 13px; line-height: 20px; color: #5f7274">深色為必須通過的門檻指標</p></div></div><div style="grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 24px"><div class="ct-goal"><h4>期許達到的效果</h4><p style="margin-top: 4px">降低建築對環境的衝擊，同時提升使用者的健康與舒適。</p></div><dl class="ct-facts"><dt>主管機關</dt><dd>內政部（由台灣建築中心評定）</dd><dt>分級</dt><dd>合格級、銅級、銀級、黃金級、鑽石級</dd><dt>適用</dt><dd>公有新建建築總工程建造經費達 5,000 萬元以上，須取得合格級以上</dd></dl></div></div><div class="ct-panel" role="tabpanel" id="ct-panel-ib" aria-labelledby="ct-tab-ib" hidden><div style="grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 20px"><h3>智慧建築標章</h3><p>導入資訊通信與自動化控制，讓建築能自動感知、聯網管理，變得更安全、<span style="white-space: nowrap">健康</span>、<span style="white-space: nowrap">便利，也更節能。</span></p><div style="display: flex; flex-direction: column; gap: 12px"><h4>評估重點：八大指標</h4><div class="ct-chips"><span>綜合佈線</span><span>資訊通信</span><span>系統整合</span><span>設施管理</span><span>安全防災</span><span>節能管理</span><span>健康舒適</span><span>智慧創新</span></div></div></div><div style="grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 24px"><div class="ct-goal"><h4>期許達到的效果</h4><p style="margin-top: 4px">讓建築從被動耗用能源，轉為能主動節能、智慧管理，<span style="white-space: nowrap">提升</span>建築品質與價值。</p></div><dl class="ct-facts"><dt>主管機關</dt><dd>內政部建築研究所（由台灣建築中心評定）</dd><dt>分級</dt><dd>合格級、銅級、銀級、黃金級、鑽石級</dd><dt>適用</dt><dd>公有新建建築總工程建造經費達 2 億元以上（且屬<span style="white-space: nowrap">適用類組</span>），須取得合格級以上候選證書</dd></dl></div></div><div class="ct-panel" role="tabpanel" id="ct-panel-gbm" aria-labelledby="ct-tab-gbm" hidden><div style="grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 20px"><h3>綠建材標章</h3><p>以「人本健康、地球永續」為精神，從建材的生命週期把關，選用對人體<span style="white-space: nowrap">無害</span>、<span style="white-space: nowrap">對環境友善的材料。</span></p><div style="display: flex; flex-direction: column; gap: 12px"><h4>評估重點：四大類別</h4><div class="ct-chips"><span>健康綠建材</span><span>生態綠建材</span><span>再生綠建材</span><span>高性能綠建材</span></div></div></div><div style="grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 24px"><div class="ct-goal"><h4>期許達到的效果</h4><p style="margin-top: 4px">讓設計者與民眾更容易找到好建材，改善室內空氣品質、減少資源耗用。</p></div><dl class="ct-facts"><dt>主管機關</dt><dd>內政部建築研究所（由台灣建築中心審查）</dd><dt>類別</dt><dd>健康：降低室內空氣汙染物逸散<br>生態：取材自然、低加工<br>再生：以回收材料再製<br>高性能：防音、透水等性能優異</dd></dl></div></div><div class="ct-panel" role="tabpanel" id="ct-panel-bers" aria-labelledby="ct-tab-bers" hidden><div style="grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 20px"><h3>建築能效標示</h3><p>像家電的能源效率標示一樣，把建築「使用時」的耗能換算成等級。評估外殼、空調與照明三大系統的效率，數字越小越節能。</p><div style="display: flex; flex-direction: column; gap: 12px"><h4>評估重點：三大耗能系統</h4><div class="ct-chips"><span>建築外殼</span><span>空調系統</span><span>照明系統</span></div></div></div><div style="grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 24px"><div class="ct-goal"><h4>期許達到的效果</h4><p style="margin-top: 4px">作為邁向 2050 淨零建築的共同量尺，讓「近零碳建築」有明確的判定標準。</p></div><dl class="ct-facts"><dt>主管機關</dt><dd>內政部（由台灣建築中心評定）</dd><dt>分級</dt><dd>第 1 至 7 級；第 1 級且評分前 50% 為「近零碳建築」（1+ 級）</dd><dt>適用</dt><dd>公有新建建築分階段納入，2026 年 7 月起<span style="white-space: nowrap">須達 1 級或 1+ 級</span></dd></dl></div></div><div class="ct-panel" role="tabpanel" id="ct-panel-lebr" aria-labelledby="ct-tab-lebr" hidden><div style="grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 20px"><h3>低碳建築標示</h3><p>計算建築「蓋起來」所排放的碳，也就是建材生產、運輸、施工到日後修繕與拆除的<span style="white-space: nowrap">「蘊含碳排」</span>，參照國際 EN 15978 全生命週期評估標準。</p><div style="display: flex; flex-direction: column; gap: 12px"><h4>評估重點：蘊含碳排</h4><div class="ct-chips"><span>結構與建材</span><span>低碳循環建材</span><span>低碳工法</span><span>修繕與拆除</span></div></div></div><div style="grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 24px"><div class="ct-goal"><h4>期許達到的效果</h4><p style="margin-top: 4px">與建築能效標示互補：一個管「蓋建築的碳」，一個管「用建築的碳」。</p></div><dl class="ct-facts"><dt>全名</dt><dd>低碳（低蘊含碳）建築標示</dd><dt>分級</dt><dd>第 1 至 7 級，4 級以上為低碳建築；低碳 1 級且減碳率 <span style="white-space: nowrap">20% 以上</span>為「超低碳建築」（1+ 級）</dd><dt>階段</dt><dd>施工中可申請候選證書，取得使用執照後申請正式標示</dd></dl></div></div>
+</div>
 </section>
-
-<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
-<div style="grid-column: span 7">
-<!--v3:assets/cert-grading.jpg--><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start"><div style="display: flex; flex-direction: column; gap: 12px"><div style="display: flex; align-items: flex-end; gap: 6px; height: 240px"><div style="flex: 1; height: 30px; background: #c8553d; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; box-sizing: border-box; color: #ffffff; font-size: 16px; font-weight: 500">7</div><div style="flex: 1; height: 60px; background: #e07b39; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; box-sizing: border-box; color: #ffffff; font-size: 16px; font-weight: 500">6</div><div style="flex: 1; height: 90px; background: #e9a93a; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; box-sizing: border-box; color: #ffffff; font-size: 16px; font-weight: 500">5</div><div style="flex: 1; height: 120px; background: #b9c25a; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; box-sizing: border-box; color: #ffffff; font-size: 16px; font-weight: 500">4</div><div style="flex: 1; height: 150px; background: #8db85e; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; box-sizing: border-box; color: #ffffff; font-size: 16px; font-weight: 500">3</div><div style="flex: 1; height: 180px; background: #5fa86a; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; box-sizing: border-box; color: #ffffff; font-size: 16px; font-weight: 500">2</div><div style="flex: 1; height: 210px; background: #3f8f6c; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; box-sizing: border-box; color: #ffffff; font-size: 16px; font-weight: 500">1</div><div style="flex: 1; height: 240px; background: #2a575c; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; box-sizing: border-box; color: #ffffff; font-size: 16px; font-weight: 500">1+</div></div><div style="display: flex; justify-content: space-between; font-size: 13px; line-height: 20px; color: #5f7274"><span>碳排增加</span><span>4 級＝合格</span><span>碳排減少</span></div></div><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/lebr-manual-cover.png" alt="低碳（低蘊含碳）建築評估手冊 2023 年版封面" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">低碳（低蘊含碳）建築評估手冊</figcaption></figure></div>
+<!-- 綠建築九大指標：上方按鈕依四大類篩選（其他指標淡化），滑過插圖微微放大 -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; column-gap: 48px">
+<div class="ct-reveal" data-ct-reveal style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">綠建築的九大指標</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">生態、節能、減廢、健康，四大面向全面檢視</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">綠建築標章（EEWH）的名稱，就來自生態（Ecology）、節能（Energy saving）、減廢<span style="white-space: nowrap">（Waste reduction）</span>與健康（Health）四個英文字首。九項指標分屬這四大類，其中「日常節能」與「水資源」是<span style="white-space: nowrap">必須通過的門檻。</span></p></div></div>
+<div class="ct-filter ct-reveal" data-ct-reveal role="group" aria-label="依類別篩選指標" style="flex: none; margin-bottom: 4px"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="eco" aria-pressed="false">生態</button><button type="button" data-filter="energy" aria-pressed="false">節能</button><button type="button" data-filter="waste" aria-pressed="false">減廢</button><button type="button" data-filter="health" aria-pressed="false">健康</button></div>
 </div>
-<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">標章分級制度說明</h2>
-<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">低蘊含碳 LEBR 與建築能效 BERS</p>
-<ul class="hc-list" style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 28px; color: #4a5d5f">
-<li>分別檢討材料與營建產生的蘊含碳排（EC, Embodied Carbon），以及完工後能源消耗的營運碳排（OC, Operational Carbon）</li>
-<li>兩標章皆分為 8 等級，合格級為 4 級，最高為 1+ 級</li>
-</ul>
+<div class="ct-eewh"><article class="ct-ind ct-reveal" data-ct-reveal data-cat="eco" style="--d: 0.00s"><figure class="ct-ind-fig"><img src="assets/v3/eewh-biodiversity.jpg" alt="生物多樣性示意插圖" loading="lazy"></figure><div class="ct-ind-head"><h3>生物多樣性</h3><span class="ct-ind-tag">生態</span></div><p>營造多層次的綠地、水域與棲地，讓鳥類、昆蟲等<span style="white-space: nowrap">生物能在基地中生活。</span></p></article><article class="ct-ind ct-reveal" data-ct-reveal data-cat="eco" style="--d: 0.12s"><figure class="ct-ind-fig"><img src="assets/v3/eewh-vertical-greening.jpg" alt="綠化量示意插圖" loading="lazy"></figure><div class="ct-ind-head"><h3>綠化量</h3><span class="ct-ind-tag">生態</span></div><p>以喬木、灌木與屋頂、立面綠化吸收二氧化碳，也能降低周邊溫度。</p></article><article class="ct-ind ct-reveal" data-ct-reveal data-cat="eco" style="--d: 0.24s"><figure class="ct-ind-fig"><img src="assets/v3/eewh-permeable-paving.jpg" alt="基地保水示意插圖" loading="lazy"></figure><div class="ct-ind-head"><h3>基地保水</h3><span class="ct-ind-tag">生態</span></div><p>透水鋪面與雨水滯留設計，讓雨水回到土壤，減緩都市<span style="white-space: nowrap">淹水</span>與熱島效應。</p></article><article class="ct-ind ct-reveal" data-ct-reveal data-cat="energy" style="--d: 0.00s"><figure class="ct-ind-fig"><img src="assets/v3/eewh-shading.jpg" alt="日常節能示意插圖" loading="lazy"></figure><div class="ct-ind-head"><h3>日常節能</h3><span class="ct-ind-tag is-key">門檻指標</span><span class="ct-ind-tag">節能</span></div><p>從外殼遮陽、空調與照明效率著手，降低建築<span style="white-space: nowrap">每天使用時的耗電。</span></p></article><article class="ct-ind ct-reveal" data-ct-reveal data-cat="waste" style="--d: 0.12s"><figure class="ct-ind-fig"><img src="assets/v3/eewh-carbon-reduction.jpg" alt="二氧化碳減量示意插圖" loading="lazy"></figure><div class="ct-ind-head"><h3>二氧化碳減量</h3><span class="ct-ind-tag">減廢</span></div><p>結構輕量化、建材使用合理化，減少建材在生產過程中<span style="white-space: nowrap">排放</span>的碳。</p></article><article class="ct-ind ct-reveal" data-ct-reveal data-cat="waste" style="--d: 0.24s"><figure class="ct-ind-fig"><img src="assets/v3/eewh-recycled-materials.jpg" alt="廢棄物減量示意插圖" loading="lazy"></figure><div class="ct-ind-head"><h3>廢棄物減量</h3><span class="ct-ind-tag">減廢</span></div><p>選用再生建材、減少土方與營建廢棄物，降低<span style="white-space: nowrap">施工對環境的汙染。</span></p></article><article class="ct-ind ct-reveal" data-ct-reveal data-cat="health" style="--d: 0.00s"><figure class="ct-ind-fig"><img src="assets/v3/eewh-ventilation-daylight.jpg" alt="室內環境示意插圖" loading="lazy"></figure><div class="ct-ind-head"><h3>室內環境</h3><span class="ct-ind-tag">健康</span></div><p>良好的通風、採光與隔音，搭配低汙染的室內裝修，打造健康的室內空間。</p></article><article class="ct-ind ct-reveal" data-ct-reveal data-cat="health" style="--d: 0.12s"><figure class="ct-ind-fig"><img src="assets/v3/eewh-rainwater.jpg" alt="水資源示意插圖" loading="lazy"></figure><div class="ct-ind-head"><h3>水資源</h3><span class="ct-ind-tag is-key">門檻指標</span><span class="ct-ind-tag">健康</span></div><p>使用省水器材，並回收雨水與生活雜排水再利用，節約<span style="white-space: nowrap">寶貴</span>的水資源。</p></article><article class="ct-ind ct-reveal" data-ct-reveal data-cat="health" style="--d: 0.24s"><figure class="ct-ind-fig"><img src="assets/v3/eewh-sewage-waste.jpg" alt="汙水垃圾改善示意插圖" loading="lazy"></figure><div class="ct-ind-head"><h3>汙水垃圾改善</h3><span class="ct-ind-tag">健康</span></div><p>汙水確實接管處理、垃圾集中分類，維護基地與社區的<span style="white-space: nowrap">環境衛生。</span></p></article></div>
+</section>
+<!-- 綠建築與低碳建築的差異：原本的比較圖改成文字版，左右卡片＋中間箭頭（捲到時畫出） -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 40px">
+<div class="ct-reveal" data-ct-reveal style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">綠建築與低碳建築，差在哪裡？</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從「做了哪些綠色設計」，到「實際減了多少碳」</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">綠建築評估建築是否採用了友善環境的設計手法；低碳建築與建築能效則直接計算碳排與耗能的數字。在<span style="white-space: nowrap">近零碳政策</span>的推動下，兩者並行，讓建築的環境表現能被量化、被比較。</p></div></div>
+<div class="ct-vs ct-reveal" data-ct-reveal style="--d: .15s">
+<div class="ct-vs-card"><h3>綠建築標章</h3><p class="ct-vs-q">「這棟建築夠不夠綠？」</p><dl style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div class="ct-vs-row"><dt>關心面向</dt><dd>氣候、水資源、土壤、生物、能源、資材</dd></div><div class="ct-vs-row"><dt>評估方式</dt><dd>以九大指標檢討設計是否達到基準，著重設計手法</dd></div><div class="ct-vs-row"><dt>呈現結果</dt><dd>合格級到鑽石級</dd></div></dl></div>
+<div class="ct-vs-mid" aria-hidden="true"><span>近零碳政策</span><div class="ct-vs-arrow"></div></div>
+<div class="ct-vs-card"><h3>低碳建築標示／建築能效標示</h3><p class="ct-vs-q">「這棟建築排了多少碳？」</p><dl style="margin: 0; display: flex; flex-direction: column; gap: 14px"><div class="ct-vs-row"><dt>關心面向</dt><dd>能源、資材</dd></div><div class="ct-vs-row"><dt>評估方式</dt><dd>實際計算建材碳排（kgCO₂e）與使用耗能，以數字比較</dd></div><div class="ct-vs-row"><dt>呈現結果</dt><dd>第 7 級到第 1+ 級</dd></div></dl></div>
 </div>
+</section>
+<!-- 分級制度：切換 BERS／LEBR，長條由下往上長出（捲到時、切換時都會播放） -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<div style="grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 24px">
+<div class="ct-reveal" data-ct-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">看懂標章分級</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">一個管「用建築」，一個管「蓋建築」</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">建築的碳排可以分成兩部分：建材生產與施工時排放的「蘊含碳」（EC，Embodied Carbon），以及完工後每天用電產生的「營運碳」（OC，Operational Carbon）。建築能效標示與低碳建築標示，分別替這兩部分打分數。</p></div></div>
+<div class="ct-reveal" data-ct-reveal style="--d: .1s; display: flex; flex-direction: column; gap: 16px">
+<div class="ct-switch" role="group" aria-label="切換分級制度"><button type="button" data-chart="bers" aria-pressed="true">建築能效 BERS</button><button type="button" data-chart="lebr" aria-pressed="false">低碳建築 LEBR</button></div>
+<p id="ct-grade-text-bers" style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">看「用建築」時耗多少能：依外殼、空調與照明的效率評分，分為<span style="white-space: nowrap">第 7 級</span>到第 1 級。第 1 級且能效評分在前 50% 者，為<span style="white-space: nowrap">「近零碳建築」</span>（1+ 級）；近零碳建築其餘的用電再改用零碳再生能源，<span style="white-space: nowrap">可進一步標示為淨零建築。</span></p>
+<p id="ct-grade-text-lebr" style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty" hidden>看「蓋建築」時排多少碳：計算建材與施工的蘊含碳排，分為第 7 級到第 1 級，第 4 級以上即為低碳建築；低碳第 1 級且減碳率達 <span style="white-space: nowrap">20% 以上，</span>為「超低碳建築」（1+ 級）。</p>
+</div>
+</div>
+<div class="ct-reveal" data-ct-reveal style="grid-column: 7 / span 6; padding-top: 107px; display: flex; flex-direction: column; gap: 12px; --d: .2s">
+<div class="ct-chart" id="ct-chart-bers" style="--n: 9"><div class="ct-bar-cell"><div class="ct-bar" style="--i: 0; --h: 11; --c: #c8553d">7</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 1; --h: 22; --c: #e07b39">6</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 2; --h: 33; --c: #e9a93a">5</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 3; --h: 44; --c: #b9c25a">4</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 4; --h: 56; --c: #8db85e">3</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 5; --h: 67; --c: #5fa86a">2</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 6; --h: 78; --c: #3f8f6c">1</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 7; --h: 89; --c: #2a575c">1+</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 8; --h: 100; --c: #1b4347">零</div></div><div class="ct-bracket" style="grid-row: 2; grid-column: 8 / 9">近零碳</div><div class="ct-bracket" style="grid-row: 2; grid-column: 9 / 10">淨零</div></div>
+<div class="ct-chart" id="ct-chart-lebr" style="--n: 8" hidden><div class="ct-bar-cell"><div class="ct-bar" style="--i: 0; --h: 12; --c: #c8553d">7</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 1; --h: 25; --c: #e07b39">6</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 2; --h: 38; --c: #e9a93a">5</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 3; --h: 50; --c: #b9c25a">4</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 4; --h: 62; --c: #8db85e">3</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 5; --h: 75; --c: #5fa86a">2</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 6; --h: 88; --c: #3f8f6c">1</div></div><div class="ct-bar-cell"><div class="ct-bar" style="--i: 7; --h: 100; --c: #2a575c">1+</div></div><div class="ct-bracket" style="grid-row: 2; grid-column: 4 / 8">低碳建築</div><div class="ct-bracket" style="grid-row: 2; grid-column: 8 / 9">超低碳</div></div>
+<div class="ct-axis"><span>← 耗能／碳排較高</span><span>較低 →</span></div>
+</div>
+</section>
+<!-- 取得標章的流程：四步驟依序出現，連接線由左往右畫出 -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
+<div class="ct-reveal" data-ct-reveal style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">從設計到取得標章</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">越早導入，越容易達標</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">標章不是完工後才補做的手續。多數標章分成「候選證書」與「正式標章」兩個階段，從設計初期就把評估納入，才能用最合理的成本達到目標等級。</p></div></div>
+<ol class="ct-steps" data-ct-reveal><li style="--i: 0"><span class="ct-step-no">01</span><span class="ct-step-tag">導入評估</span><h3>規劃設計</h3><p>在設計初期就以模擬與指標試算檢討<span style="white-space: nowrap">方案</span>，找出最有效率的達標策略，避免<span style="white-space: nowrap">後期</span>大幅修改。</p></li><li style="--i: 1"><span class="ct-step-no">02</span><span class="ct-step-tag">設計審查</span><h3>候選證書</h3><p>設計完成後送審，取得候選證書；例如<span style="white-space: nowrap">公有</span>建築申報一樓樓版勘驗時，須檢附<span style="white-space: nowrap">候選綠建築證書。</span></p></li><li style="--i: 2"><span class="ct-step-no">03</span><span class="ct-step-tag">落實設計</span><h3>施工查核</h3><p>確認現場使用的建材、設備與施工方式，都符合送審時的設計內容。</p></li><li style="--i: 3"><span class="ct-step-no">04</span><span class="ct-step-tag">完工認證</span><h3>正式標章</h3><p>建築完工、取得使用執照後，申請正式的標章或標示，證明建築的實際表現。</p></li></ol>
 </section>
 
 <section style="min-height: 542px; box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 48px">
 <header style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">認證服務與實績</h2>
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">認證服務與實績</h2>
 </header>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: stretch">
-<div style="display: flex; flex-direction: column; gap: 4px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px"><h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">綠建築標章</h3><ul class="hc-list" style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>成功創新中心－旺宏館：黃金級</li><li>雲林環保局大樓：鑽石級（進行中）</li></ul><a href="#page-works" style="margin-top: auto; padding-top: 12px; font-size: 14px; line-height: 22px; font-weight: 500; color: #224c50">查看顧問實績 →</a></div>
-<div style="display: flex; flex-direction: column; gap: 4px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px"><h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">低蘊含碳建築評估</h3><ul class="hc-list" style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>已協助 7 件專案取得 1+ 級</li><li>含社會住宅、醫院、廠辦與旅遊驛站</li></ul><a href="#page-works" style="margin-top: auto; padding-top: 12px; font-size: 14px; line-height: 22px; font-weight: 500; color: #224c50">查看顧問實績 →</a></div>
-<div style="display: flex; flex-direction: column; gap: 4px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px"><h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">建築能效評估</h3><ul class="hc-list" style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>BERS 建築能效標示</li><li>墾丁國家公園管理處：低蘊含碳建築評估及建築能效評估態樣研析</li></ul><a href="#page-works" style="margin-top: auto; padding-top: 12px; font-size: 14px; line-height: 22px; font-weight: 500; color: #224c50">查看顧問實績 →</a></div>
-<div style="display: flex; flex-direction: column; gap: 4px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px"><h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">智慧建築標章</h3><ul class="hc-list" style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>智慧建築認證</li><li>建築外殼耗能評估</li></ul><a href="#page-works" style="margin-top: auto; padding-top: 12px; font-size: 14px; line-height: 22px; font-weight: 500; color: #224c50">查看顧問實績 →</a></div>
+<div class="ct-service" style="display: flex; flex-direction: column; gap: 4px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px"><h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">綠建築標章</h3><ul class="hc-list" style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>成功創新中心－旺宏館：黃金級</li><li>雲林環保局大樓：鑽石級（進行中）</li></ul><a href="#page-works" style="margin-top: auto; padding-top: 12px; font-size: 14px; line-height: 22px; font-weight: 500; color: #224c50">查看顧問實績 →</a></div>
+<div class="ct-service" style="display: flex; flex-direction: column; gap: 4px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px"><h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">低蘊含碳建築評估</h3><ul class="hc-list" style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>已協助 7 件專案取得 1+ 級</li><li>含社會住宅、醫院、廠辦與旅遊驛站</li></ul><a href="#page-works" style="margin-top: auto; padding-top: 12px; font-size: 14px; line-height: 22px; font-weight: 500; color: #224c50">查看顧問實績 →</a></div>
+<div class="ct-service" style="display: flex; flex-direction: column; gap: 4px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px"><h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">建築能效評估</h3><ul class="hc-list" style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>BERS 建築能效標示</li><li>墾丁國家公園管理處：低蘊含碳建築評估及建築能效評估態樣研析</li></ul><a href="#page-works" style="margin-top: auto; padding-top: 12px; font-size: 14px; line-height: 22px; font-weight: 500; color: #224c50">查看顧問實績 →</a></div>
+<div class="ct-service" style="display: flex; flex-direction: column; gap: 4px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px"><h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">智慧建築標章</h3><ul class="hc-list" style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 22px; color: #4a5d5f"><li>智慧建築認證</li><li>建築外殼耗能評估</li></ul><a href="#page-works" style="margin-top: auto; padding-top: 12px; font-size: 14px; line-height: 22px; font-weight: 500; color: #224c50">查看顧問實績 →</a></div>
 </div>
 </section>
 
@@ -3090,6 +3195,83 @@ body{overflow-x:hidden}
       frames[next].classList.add("is-active");
       current = next;
     }, INTERVAL);
+  });
+})();
+</script>
+<script>
+// 標章認證頁（2026-12-09）：捲動淡入、標章分頁切換、九大指標分類篩選、分級圖切換
+(function () {
+  var page = document.getElementById("page-certification");
+  if (!page) return;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var targets = page.querySelectorAll("[data-ct-reveal]");
+  // 捲到畫面下方 85% 位置時加上 is-in（只播一次）
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(targets, function (el) { el.classList.add("is-in"); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        // 分級圖：同時讓目前顯示的長條長出來
+        Array.prototype.forEach.call(entry.target.querySelectorAll(".ct-chart:not([hidden])"), function (c) { c.classList.add("is-in"); });
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -15% 0px" });
+    Array.prototype.forEach.call(targets, function (el) { observer.observe(el); });
+  }
+
+  // 標章分頁：點卡片切換，左右方向鍵移動
+  var tabs = page.querySelectorAll(".ct-tab");
+  function selectTab(index, focus) {
+    Array.prototype.forEach.call(tabs, function (tab, i) {
+      var on = i === index;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tabs[index].focus();
+  }
+  Array.prototype.forEach.call(tabs, function (tab, i) {
+    tab.addEventListener("click", function () { selectTab(i, false); });
+    tab.addEventListener("keydown", function (event) {
+      var move = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!move) return;
+      event.preventDefault();
+      selectTab((i + move + tabs.length) % tabs.length, true);
+    });
+  });
+
+  // 九大指標：依類別篩選，非該類的卡片淡化
+  var filterButtons = page.querySelectorAll(".ct-filter button");
+  var indicators = page.querySelectorAll(".ct-ind");
+  Array.prototype.forEach.call(filterButtons, function (button) {
+    button.addEventListener("click", function () {
+      var cat = button.dataset.filter;
+      Array.prototype.forEach.call(filterButtons, function (b) { b.setAttribute("aria-pressed", b === button ? "true" : "false"); });
+      Array.prototype.forEach.call(indicators, function (card) {
+        card.classList.toggle("is-dim", cat !== "all" && card.dataset.cat !== cat);
+      });
+    });
+  });
+
+  // 分級圖：切換 BERS／LEBR，長條重新由下往上長出
+  var switchButtons = page.querySelectorAll(".ct-switch button");
+  Array.prototype.forEach.call(switchButtons, function (button) {
+    button.addEventListener("click", function () {
+      var key = button.dataset.chart;
+      Array.prototype.forEach.call(switchButtons, function (b) {
+        var on = b === button;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        var chart = document.getElementById("ct-chart-" + b.dataset.chart);
+        chart.hidden = !on;
+        chart.classList.remove("is-in");
+        document.getElementById("ct-grade-text-" + b.dataset.chart).hidden = !on;
+      });
+      var shown = document.getElementById("ct-chart-" + key);
+      void shown.offsetWidth; // 強制重新排版，讓動畫重新播放
+      shown.classList.add("is-in");
+    });
   });
 })();
 </script>
