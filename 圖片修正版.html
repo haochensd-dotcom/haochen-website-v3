@@ -598,19 +598,6 @@ body{overflow-x:hidden}
 </style>
 <style>
 /* 建築環境模擬頁第四輪（2026-12-09） */
-.vcompare{position:relative;aspect-ratio:2146/1212;cursor:ns-resize;touch-action:pan-x;user-select:none;-webkit-user-select:none}
-.vcompare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.vcompare .cs-after{position:absolute;inset:0;clip-path:inset(calc(100% - var(--pos)) 0 0 0)}
-.vcompare .cs-label{position:absolute;padding:4px 10px;background:rgba(255,255,255,.88);font-size:13px;line-height:20px;font-weight:500;letter-spacing:.06em;color:#224c50;pointer-events:none;white-space:nowrap}
-.vcompare .cs-label--base{top:12px;right:12px}
-.vcompare .cs-label--after{bottom:12px;left:12px}
-.vcompare .cs-handle{position:absolute;left:0;right:0;bottom:var(--pos);height:2px;margin-bottom:-1px;background:#224c50;outline:none}
-.vcompare .cs-grip{position:absolute;top:50%;left:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#224c50;box-shadow:0 2px 8px rgba(18,39,41,.25);transition:transform .2s}
-.vcompare .cs-grip::before,.vcompare .cs-grip::after{content:"";position:absolute;left:50%;width:0;height:0;margin-left:-4px;border:4px solid transparent}
-.vcompare .cs-grip::before{top:5px;border-bottom-color:#f2f7f8}
-.vcompare .cs-grip::after{bottom:5px;border-top-color:#f2f7f8}
-.vcompare:hover .cs-grip,.vcompare .cs-handle:focus-visible .cs-grip{transform:scale(1.1)}
-.vcompare .cs-handle:focus-visible .cs-grip{box-shadow:0 0 0 3px #ffffff,0 0 0 5px #73a0a5}
 .sm-field-sub{font-size:16px;line-height:28px;font-weight:500;color:#224c50}
 .sm-field-card h4{min-height:24px}
 .sm-field-photo .sm-zoom{position:relative;flex:1;min-height:0}
@@ -626,7 +613,19 @@ body{overflow-x:hidden}
 .sm-dl{display:flex;flex-direction:column;gap:12px;padding:0;background:transparent}
 .sm-dl-frames img{mix-blend-mode:multiply}
 .sm-wr-ctrl button{flex-direction:column-reverse}
-@media (prefers-reduced-motion: reduce){.vcompare .cs-grip{transition:none}}
+/* 第六輪（2026-12-09）：開場比較圖改回左右拖曳；「建築性能模擬」維持左下角、「3D設計模型」右上角 */
+.compare-slider--intro .cs-label--after{top:auto;bottom:12px}
+/* 第六輪：現場量測三欄只剩「圖片／圖說」兩列；氣象站照片高度＝右側圖片區（裁切），標題改成右下角圖說 */
+.sm-field-grid .sm-field-card{grid-row:span 2;row-gap:8px;margin:0}
+.sm-field .sm-field-grid{grid-template-rows:auto auto}
+.sm-field-grid .sm-field-photo .sm-zoom{grid-row:1;height:auto;min-height:0}
+.sm-field-grid .sm-field-photo figcaption{display:block;text-align:right}
+/* 空間尺度（負壓病房）圖原檔只有 571×441，縮小顯示避免放大變糊 */
+#sm-scale-panel-2 .ws-frame,#sm-scale-panel-2 figcaption{width:76%;margin:0 auto}
+#sm-scale-panel-2 .ws-frame{aspect-ratio:571/441}
+/* 人體熱舒適：大圖縮成原本 85%（792→673px），右側數字卡填滿其餘寬度 */
+.sm-thermal-row{display:grid;grid-template-columns:673px minmax(0,1fr);column-gap:48px;align-items:center}
+.sm-thermal-row .sm-hdesc{text-wrap:nowrap}
 /* 第五輪（2026-12-09）：流程改四步、現場量測區格式與三欄對齊、日射三方案數值同時顯示 */
 .sm-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sm-steps::before{right:calc(25% - 3px)}
@@ -1138,11 +1137,11 @@ body{overflow-x:hidden}
 <p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">從規劃配置、設計深化到完工驗證，模擬分析可在各階段提供客觀判斷；越早納入設計流程，越能以較低成本取得較大的性能改善。</p>
 </div>
 <figure class="sm-rv" data-sm-reveal style="grid-column: 6 / span 7; margin: 0; --d: .2s">
-<div class="vcompare" data-sm-sweep data-sm-sweep-end="50" style="--pos: 0%">
+<div class="compare-slider compare-slider--intro" data-sm-sweep style="--pos: 0%">
 <img src="assets/sim-compare-base.jpg" alt="基地地形與建築模型" draggable="false">
 <span class="cs-label cs-label--base" aria-hidden="true">3D設計模型</span>
 <div class="cs-after"><img src="assets/sim-compare-analysis.jpg" alt="同一基地的風場與日照路徑模擬結果" draggable="false"><span class="cs-label cs-label--after" aria-hidden="true">建築性能模擬</span></div>
-<div class="cs-handle" role="slider" tabindex="0" aria-label="由下往上拖曳，比較建築模型與模擬結果" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="cs-grip" aria-hidden="true"></span></div>
+<div class="cs-handle" role="slider" tabindex="0" aria-label="左右拖曳，比較建築模型與模擬結果" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="cs-grip" aria-hidden="true"></span></div>
 </div>
 </figure>
 </section>
@@ -1169,26 +1168,24 @@ body{overflow-x:hidden}
 <div class="sm-field sm-rv" data-sm-reveal style="grid-column: 1 / -1">
 <div class="sm-field-head"><p class="sm-field-sub">現場量測與模擬設定</p><p>在基地架設移動式氣象站，並以紅外線熱像儀實測地表與樹冠溫度，將實測結果轉為植栽與地表的模擬邊界條件，讓模擬更貼近基地真實的熱環境。</p></div>
 <div class="sm-field-grid">
-<div class="sm-field-card sm-field-photo">
-<h4>移動式氣象站</h4>
+<figure class="sm-field-card sm-field-photo">
 <div class="sm-zoom"><img src="assets/v3/site-weather-station.jpg" alt="架設於頂樓的移動式氣象站，量測溫度、濕度、風速、風向與日射量" loading="lazy"></div>
-</div>
-<div class="sm-field-card sm-field-ground">
-<h4>地表設定</h4>
+<figcaption class="sm-cap">移動式氣象站</figcaption>
+</figure>
+<figure class="sm-field-card sm-field-ground">
 <div class="sm-ir-grid">
 <figure><div class="sm-zoom"><img src="assets/v3/sanchong-ir-paving-photo.jpg" alt="硬鋪面現場照片" loading="lazy"></div></figure>
 <figure><div class="sm-zoom"><img src="assets/v3/sanchong-ir-paving-thermal.jpg" alt="硬鋪面紅外線熱影像" loading="lazy"></div></figure>
 <figure><div class="sm-zoom"><img src="assets/v3/sanchong-ir-grass-photo.jpg" alt="草地現場照片" loading="lazy"></div></figure>
 <figure><div class="sm-zoom"><img src="assets/v3/sanchong-ir-grass-thermal.jpg" alt="草地紅外線熱影像" loading="lazy"></div></figure>
 </div>
-<div class="sm-chips"><span style="--c: #c8553d">日照鋪面 <b>54.5°C</b></span><span style="--c: #4a78a8">陰影鋪面 <b>39.0°C</b></span><span style="--c: #d9a53a">日照草地 <b>37.0°C</b></span><span style="--c: #5f9a4f">陰影草地 <b>34.5°C</b></span></div>
-</div>
-<div class="sm-field-card sm-field-veg">
-<h4>植栽設定</h4>
+<figcaption class="sm-cap">地表設定</figcaption>
+</figure>
+<figure class="sm-field-card sm-field-veg">
 <div class="sm-veg-imgs"><div class="sm-zoom sm-veg-model"><img src="assets/v3/site-veg-model.jpg" alt="植栽模型：依葉密度分成三種樹種設定" loading="lazy"></div>
 <div class="sm-ir-grid"><figure><div class="sm-zoom"><img src="assets/v3/site-veg-photo.jpg" alt="樹冠現場照片" loading="lazy"></div></figure><figure><div class="sm-zoom"><img src="assets/v3/site-veg-thermal.jpg" alt="樹冠紅外線熱影像" loading="lazy"></div></figure></div></div>
-<table class="sm-veg"><thead><tr><th></th><th>葉密度</th><th>LAI</th><th>熱通量<br>W/m³</th><th>蒸散量<br>g/hr·m³</th><th>代表樹種</th></tr></thead><tbody><tr><td>樹種 A</td><td>低</td><td>1.0</td><td>−50</td><td>72.3</td><td>大王椰子</td></tr><tr><td>樹種 B</td><td>中</td><td>2.5</td><td>−125</td><td>180.7</td><td>黑板樹</td></tr><tr><td>樹種 C</td><td>高</td><td>5.0</td><td>−250</td><td>361.4</td><td>垂榕、菩提樹</td></tr></tbody></table>
-</div>
+<figcaption class="sm-cap">植栽設定</figcaption>
+</figure>
 </div>
 </div>
 </section>
@@ -1262,15 +1259,15 @@ body{overflow-x:hidden}
 
 <section data-sm-target="thermal" style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 48px">
 <div class="sm-rv" data-sm-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">人體熱舒適</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從體感出發，打造涼爽宜人的戶外空間</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">同樣是 34°C，烈日下的硬鋪面廣場與有風的樹蔭下，體感可能相差甚遠：人體的冷熱感受除了氣溫，還受風速、平均輻射溫度、濕度，以及衣著量與代謝量影響。<br>在高溫高濕的台灣，戶外空間的熱舒適度，直接影響人們在廣場停留與街道步行的意願。</p></div>
-<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
-<div class="sm-rv" data-sm-reveal style="grid-column: 1 / span 8">
+<div class="sm-thermal-row">
+<div class="sm-rv" data-sm-reveal>
 <!-- 2026-12-09 簡報第 94 頁：航拍（完整原圖，含右上圖例，不裁切不放大）與 PET 模擬交替淡入淡出；PET 圖依航拍範圍從原圖裁出對位（thermal-pet-sim-v3） -->
 <figure class="sm-xfade" style="margin: 0"><div class="sm-xfade-stage"><img src="assets/v3/thermal-aerial.jpg" alt="三重公共服務園區航拍圖，標示現場量測點位" class="is-on" loading="lazy"><img src="assets/v3/thermal-pet-sim-v3.jpg" alt="同一範圍的戶外體感溫度（PET）模擬，越紅越熱" loading="lazy"><span class="sm-xfade-label" data-xf-label="0">現況航拍｜實測點位</span><span class="sm-xfade-label" data-xf-label="1">PET 模擬分析</span><img src="assets/v3/thermal-pet-legend.png" alt="PET 色階：藍色低於 31°C、紅色高於 46°C" class="sm-xfade-legend"></div><figcaption class="sm-cap">新北市三重公共服務園區：航拍現況與戶外體感溫度（PET）模擬</figcaption></figure>
 </div>
-<div class="sm-thermal-stats sm-rv" data-sm-reveal style="grid-column: 9 / span 4; --d: .15s">
+<div class="sm-thermal-stats sm-rv" data-sm-reveal style="--d: .15s">
 <p class="sm-case-tag">案例：三重公共服務園區（2022 → 2025 實測）</p>
-<div class="sm-hstat"><p class="sm-hnum"><span class="stat-num">−<span class="sm-run" data-sm-run="5.6">5.6</span></span><small>°C</small></p><p class="sm-hlabel">體感溫度</p><p class="sm-hdesc">最高降低：P.03　49.9 → 44.3°C</p></div>
-<div class="sm-hstat"><p class="sm-hnum"><span class="stat-num">+<span class="sm-run" data-sm-run="99">99</span></span><small>%</small></p><p class="sm-hlabel">風速</p><p class="sm-hdesc">最高提升：P.14　0.80 → 1.58 m/s</p></div>
+<div class="sm-hstat"><p class="sm-hnum"><span class="stat-num">−<span class="sm-run" data-sm-run="5.6">5.6</span></span><small>°C</small></p><p class="sm-hlabel">體感溫度</p><p class="sm-hdesc">拆除蓄熱鋪面並以草皮替代，<br>局部區塊降低：49.9 → 44.3°C</p></div>
+<div class="sm-hstat"><p class="sm-hnum"><span class="stat-num">+<span class="sm-run" data-sm-run="99">99</span></span><small>%</small></p><p class="sm-hlabel">風速</p><p class="sm-hdesc">拆除花圃並順平草坡，<br>局部提升：0.80 → 1.58 m/s</p></div>
 </div>
 </div>
 <div class="ws-grid sm-rv" data-sm-reveal style="grid-template-columns: repeat(2, minmax(0, 1fr))"><div class="ws-body"><h3>以體感溫度評估舒適度</h3><p>我們以生理等效溫度（PET，Physiological Equivalent Temperature）評估戶外熱舒適，將氣溫、風速、平均輻射溫度與濕度整合為單一體感指標。透過模擬可找出廣場、人行道與公園的高溫熱區，在設計階段比較各方案的降溫效益，完工後再以現場實測驗證。</p></div><div class="ws-body"><h3>從景觀設計改善微氣候</h3><p>常見策略包括：移除阻擋風廊的矮牆與花台、以透水綠地取代蓄熱的硬鋪面、於<span style="white-space: nowrap">人員停留處</span>配置遮蔭喬木。以三重公共服務園區為例，景觀改善完工後實測，部分點位的體感溫度降低 5.6°C。</p><a class="ws-link" href="#page-case-sanchong">了解詳細案例 →</a></div></div>
@@ -3831,11 +3828,15 @@ body{overflow-x:hidden}
     var stopped = false;
     sweep.addEventListener("pointerdown", function () { stopped = true; });
     var handle = sweep.querySelector(".cs-handle");
+    function introEndPos() {
+      var label = sweep.querySelector(".cs-label--after");
+      if (!label || !sweep.offsetWidth) return 20;
+      return (label.offsetLeft + label.offsetWidth + 12) / sweep.offsetWidth * 100;
+    }
     onceVisible(sweep, function () {
-      if (reduceMotion) { sweep.style.setProperty("--pos", (sweep.dataset.smSweepEnd || "50") + "%"); return; }
-      // 由下往上掃到 85%，再回到停止位置（data-sm-sweep-end，使用者指定）
-      var endPos = parseFloat(sweep.dataset.smSweepEnd || "50");
-      var keys = [[0, 0], [1400, 85], [2400, endPos]];
+      if (reduceMotion) { sweep.style.setProperty("--pos", introEndPos() + "%"); return; }
+      // 由左往右掃到 85%，再退回停在左下角「建築性能模擬」標籤右側（標籤右緣再留 12px，依實際寬度計算）
+      var keys = [[0, 0], [1400, 85], [2400, introEndPos()]];
       var start = null;
       function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
       function step(now) {
@@ -3919,34 +3920,6 @@ body{overflow-x:hidden}
         if (p < 1) requestAnimationFrame(step); else holder.classList.add("is-done");
       }
       requestAnimationFrame(step);
-    });
-  });
-})();
-</script>
-<script>
-// 開場上下比較圖（2026-12-09）：按住圖片上下拖，或聚焦把手後按上下方向鍵；--pos＝底部露出模擬結果的高度比例
-(function () {
-  Array.prototype.forEach.call(document.querySelectorAll(".vcompare"), function (slider) {
-    var handle = slider.querySelector(".cs-handle");
-    var dragging = false;
-    function setPosition(percent) {
-      percent = Math.max(0, Math.min(100, percent));
-      slider.style.setProperty("--pos", percent + "%");
-      handle.setAttribute("aria-valuenow", Math.round(percent));
-    }
-    function fromPointer(event) {
-      var box = slider.getBoundingClientRect();
-      setPosition((box.bottom - event.clientY) / box.height * 100);
-    }
-    slider.addEventListener("pointerdown", function (event) { dragging = true; slider.setPointerCapture(event.pointerId); fromPointer(event); });
-    slider.addEventListener("pointermove", function (event) { if (dragging) fromPointer(event); });
-    slider.addEventListener("pointerup", function () { dragging = false; });
-    slider.addEventListener("pointercancel", function () { dragging = false; });
-    handle.addEventListener("keydown", function (event) {
-      var step = { ArrowUp: 5, ArrowDown: -5, Home: -100, End: 100 }[event.key];
-      if (step === undefined) return;
-      event.preventDefault();
-      setPosition(parseFloat(handle.getAttribute("aria-valuenow")) + step);
     });
   });
 })();
