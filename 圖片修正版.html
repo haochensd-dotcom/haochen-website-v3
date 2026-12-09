@@ -402,6 +402,63 @@ body{overflow-x:hidden}
 .cb-case-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media (prefers-reduced-motion: reduce){.cb-split > div,.cb-phases::before{transform:none;transition:none}.cb-phases > li{opacity:1;transform:none;transition:none}.cb-strategy{animation:none}}
 </style>
+<style>
+/* 建築環境模擬頁互動（2026-12-09）：頁內導覽、日射比例條、採光指標示意、風花圖切換、PET 分級尺 */
+.sm-nav{position:sticky;top:56px;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:1px solid #d5dfe0;border-bottom:1px solid #d5dfe0}
+.sm-nav-inner{display:flex;align-items:center;gap:8px;padding:10px 120px}
+.sm-nav-label{margin-right:12px;font-size:13px;line-height:20px;color:#5f7274}
+.sm-nav button{all:unset;cursor:pointer;padding:5px 14px;border-radius:999px;font-size:14px;line-height:22px;color:#4a5d5f;transition:background-color .3s ease,color .3s ease}
+.sm-nav button:hover{color:#224c50;background:#f2f7f8}
+.sm-nav button[aria-current="true"]{background:#224c50;color:#f2f7f8}
+.sm-nav button:focus-visible{outline:2px solid #41787d;outline-offset:2px}
+.sm-bar-cap{display:flex;flex-direction:column;gap:6px}
+.sm-bar-cap .sm-bar-text{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;line-height:20px;color:#5f7274}
+.sm-bar-cap b{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:15px;font-weight:500;color:#224c50}
+.sm-bar{display:block;height:6px;background:#e6eeef;border-radius:3px;overflow:hidden}
+.sm-bar i{display:block;height:100%;width:var(--w);background:var(--c,#224c50);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1) .2s}
+.is-in .sm-bar i{transform:scaleX(1)}
+.sm-badge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:2px;background:#224c50;color:#ffffff;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:18px}
+.sm-day{grid-column:1 / -1;margin-top:56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;padding:32px;background:#f2f7f8;border-radius:6px}
+.sm-day-text{grid-column:1 / span 5;display:flex;flex-direction:column;gap:14px}
+.sm-day-text h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:30px;font-weight:500;color:#122729}
+.sm-day-text p{font-size:15px;line-height:26px;color:#4a5d5f;text-wrap:pretty}
+.sm-toggle{align-self:flex-start;display:inline-flex;padding:4px;border:1px solid #d5dfe0;border-radius:999px;gap:4px;background:#ffffff}
+.sm-toggle button{all:unset;cursor:pointer;padding:6px 18px;border-radius:999px;font-size:14px;line-height:22px;color:#4a5d5f;transition:background-color .3s ease,color .3s ease}
+.sm-toggle button[aria-pressed="true"]{background:#224c50;color:#f2f7f8}
+.sm-toggle button:focus-visible{outline:2px solid #41787d;outline-offset:2px}
+.sm-day-result{display:flex;align-items:baseline;gap:10px}
+.sm-day-result b{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:36px;line-height:44px;font-weight:300;color:#224c50}
+.sm-day-result span{font-size:14px;line-height:22px;color:#4a5d5f}
+.sm-plan-wrap{grid-column:7 / span 6;display:flex;flex-direction:column;gap:8px}
+.sm-plan{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;padding:10px 10px 10px 22px;background:#ffffff;border:1px solid #d5dfe0}
+.sm-plan::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:6px;background:#9db8bb}
+.sm-plan::after{content:"窗";position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:11px;line-height:14px;color:#5f7274;writing-mode:vertical-rl}
+.sm-cell{aspect-ratio:1;border-radius:2px;background:#eef3f3;transition:background-color .5s ease;transition-delay:calc(var(--x) * 40ms)}
+.sm-plan[data-mode="sda"] .sm-cell.is-sda{background:#f2d27a}
+.sm-plan[data-mode="ase"] .sm-cell.is-ase{background:#e07b39}
+.sm-plan-legend{display:flex;justify-content:space-between;font-size:12px;line-height:18px;color:#5f7274}
+.sm-wr-ctrl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.sm-wr-ctrl button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:20px;color:#5f7274;transition:color .3s ease}
+.sm-wr-ctrl button::before{content:"";display:block;height:2px;background:#d5dfe0;transition:background-color .3s ease}
+.sm-wr-ctrl button:hover{color:#224c50}
+.sm-wr-ctrl button[aria-pressed="true"]{color:#224c50;font-weight:500}
+.sm-wr-ctrl button[aria-pressed="true"]::before{background:#224c50}
+.sm-wr-ctrl button:focus-visible{outline:2px solid #41787d;outline-offset:2px}
+.sm-pet{display:flex;flex-direction:column;gap:20px;padding-top:32px;border-top:1px solid #d5dfe0}
+.sm-pet-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.sm-pet-head h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:30px;font-weight:500;color:#122729}
+.sm-pet-head p{margin-top:4px;font-size:15px;line-height:26px;color:#4a5d5f;text-wrap:pretty}
+.sm-pet-scale{position:relative;padding-top:40px}
+.sm-pet-bar{display:flex;height:28px;border-radius:3px;overflow:hidden}
+.sm-pet-bar span{position:relative;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:16px;color:#ffffff;font-weight:500;transition:filter .3s ease}
+.sm-pet-bar span:hover{filter:brightness(1.08)}
+.sm-pet-ticks{position:relative;height:20px;margin-top:6px;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:20px;color:#5f7274}
+.sm-pet-ticks span{position:absolute;transform:translateX(-50%)}
+.sm-pet-marker{position:absolute;top:0;left:var(--x);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;transition:left 1s cubic-bezier(.2,.7,.2,1)}
+.sm-pet-marker b{padding:1px 8px;border-radius:2px;background:#122729;color:#ffffff;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:13px;line-height:20px;font-weight:500;white-space:nowrap}
+.sm-pet-marker i{width:0;height:0;border:6px solid transparent;border-top:7px solid #122729;border-bottom:0}
+@media (prefers-reduced-motion: reduce){.sm-bar i{transform:none;transition:none}.sm-cell,.sm-pet-marker{transition:none}}
+</style>
 </head>
 <body>
 <div id="site">
@@ -893,7 +950,9 @@ body{overflow-x:hidden}
 </div>
 </figure>
 </section>
-<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
+<!-- 2026-12-09 頁內導覽：黏在網站導覽列下方；捲動時標示目前段落，點選平滑捲動到該段 -->
+<nav class="sm-nav" aria-label="本頁段落"><div class="sm-nav-inner"><span class="sm-nav-label">本頁內容</span><button type="button" data-sm-go="site">基地環境</button><button type="button" data-sm-go="solar">太陽日射</button><button type="button" data-sm-go="daylight">自然採光</button><button type="button" data-sm-go="wind">風環境</button><button type="button" data-sm-go="thermal">人體熱舒適</button></div></nav>
+<section data-sm-target="site" style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
 <div style="display: grid; grid-template-columns: 750px minmax(0, 1fr); column-gap: 48px; align-items: stretch">
 <div style="display: flex; flex-direction: column; gap: 40px">
 <div style="width: 750px; display: flex; flex-direction: column; gap: 8px"><!-- 2026-12-04 文字寬度與下方溫度圖同為 750px -->
@@ -910,7 +969,7 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<section data-sm-target="solar" style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
 <div style="grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 8px">
 <!-- 2026-12-04 太陽日射拆成兩段：本段只講日射熱（熱輻射），採光／眩光移到下一段「自然採光與光環境」 -->
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">太陽日射與熱環境</h2>
@@ -921,7 +980,7 @@ body{overflow-x:hidden}
 <p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">進一步模擬外殼的累積日射量（kWh/m²，即每平方公尺外牆、屋頂接收的太陽能量），即可量化比較不同遮陽設計的減量效果，作為外殼節能與建築能效評估的依據。</p>
 </div>
 <!-- 2026-12-04 外殼日射模擬兩張圖從右欄移到內文下方並排 -->
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 32px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-base-case.jpg" alt="外殼熱輻射模擬－基準案" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274"><span style="white-space: nowrap">基準案</span>　<span style="white-space: nowrap">306 kWh/m²</span></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-louvers.jpg" alt="外殼熱輻射模擬－增加各層樓格柵" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274"><span style="white-space: nowrap">增加各層樓格柵</span>　<span style="white-space: nowrap">218 kWh/m²（−28.8%）</span></figcaption></figure></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 32px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-base-case.jpg" alt="外殼熱輻射模擬－基準案" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption class="sm-bar-cap" data-sm-reveal><span class="sm-bar-text"><span>基準案</span><span><b data-sm-count="306">306</b> kWh/m²</span></span><span class="sm-bar"><i style="--w: 100%; --c: #c8553d"></i></span></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/envelope-louvers.jpg" alt="外殼熱輻射模擬－增加各層樓格柵" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption class="sm-bar-cap" data-sm-reveal><span class="sm-bar-text"><span style="white-space: nowrap">增加各層樓格柵<span class="sm-badge">−28.8%</span></span><span><b data-sm-count="218">218</b> kWh/m²</span></span><span class="sm-bar"><i style="--w: 71.2%; --c: #224c50"></i></span></figcaption></figure></div>
 </div>
 <!-- 2026-12-04 太陽軌跡圖上緣原本對齊左側內文第一行字的上緣（107px），依使用者再往上加高 20px（87px）；下緣對齊左側兩張外殼圖下緣（圖框撐滿整列高度）；圖放大填滿後左右兩側都裁掉周邊建物，太陽軌跡完整保留；左側內縮 24px，與外殼圖間距 48px -->
 <div style="grid-column: 7 / span 6; align-self: stretch; padding-top: 87px; padding-left: 24px; display: flex; flex-direction: column">
@@ -930,7 +989,7 @@ body{overflow-x:hidden}
 </section>
 
 <!-- 2026-12-04 新增：自然採光與光環境（文字為草稿，待使用者提供圖片與修改內容）。接在「太陽日射與熱環境」（白底）之後：上方留白 0，兩段間距 96px -->
-<section style="box-sizing: border-box; padding: 0 120px 96px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<section data-sm-target="daylight" style="box-sizing: border-box; padding: 0 120px 96px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
 <div style="grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">自然採光與光環境</h2>
 <p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">引入日光，明亮舒適不刺眼</p>
@@ -944,11 +1003,24 @@ body{overflow-x:hidden}
 <div style="grid-column: 7 / span 6; padding-top: 87px; padding-left: 24px">
 <div style="aspect-ratio: 4 / 3; border: 1px dashed #73a0a5; background: #f2f7f8; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 20px; color: #5f7274">圖片待提供（室內採光、眩光模擬）</div>
 </div>
+<!-- 2026-12-09 採光指標示意：切換 sDA／ASE，平面格點依距窗遠近亮起（示意圖，非實際案例） -->
+<div class="sm-day" data-sm-reveal>
+<div class="sm-day-text">
+<h3>動態採光指標：sDA 與 ASE</h3>
+<div class="sm-toggle" role="group" aria-label="切換採光指標"><button type="button" data-day="sda" aria-pressed="true">sDA 空間日光自主率</button><button type="button" data-day="ase" aria-pressed="false">ASE 年日照曝露量</button></div>
+<p id="sm-day-desc">全年使用時段中，有 50% 以上時間能單靠自然光達到 <span style="white-space: nowrap">300 lux</span> 的<span style="white-space: nowrap">樓地板面積</span>比例（sDA300/50%）。比例越高，代表<span style="white-space: nowrap">越多空間白天不需開燈。</span></p>
+<div class="sm-day-result"><b id="sm-day-value">55%</b><span id="sm-day-note">LEED v4 採光得分門檻：至少 55% 的常用樓地板面積</span></div>
+</div>
+<div class="sm-plan-wrap">
+<div class="sm-plan" data-mode="sda" aria-hidden="true"><span class="sm-cell is-sda" style="--x: 0"></span><span class="sm-cell is-sda" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span><span class="sm-cell is-sda is-ase" style="--x: 0"></span><span class="sm-cell is-sda is-ase" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell is-sda" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span><span class="sm-cell is-sda is-ase" style="--x: 0"></span><span class="sm-cell is-sda is-ase" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell is-sda" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span><span class="sm-cell is-sda is-ase" style="--x: 0"></span><span class="sm-cell is-sda is-ase" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell is-sda" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span><span class="sm-cell is-sda is-ase" style="--x: 0"></span><span class="sm-cell is-sda is-ase" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell is-sda" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span><span class="sm-cell is-sda is-ase" style="--x: 0"></span><span class="sm-cell is-sda is-ase" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell is-sda" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span><span class="sm-cell is-sda" style="--x: 0"></span><span class="sm-cell is-sda" style="--x: 1"></span><span class="sm-cell is-sda" style="--x: 2"></span><span class="sm-cell is-sda" style="--x: 3"></span><span class="sm-cell is-sda" style="--x: 4"></span><span class="sm-cell is-sda" style="--x: 5"></span><span class="sm-cell" style="--x: 6"></span><span class="sm-cell" style="--x: 7"></span><span class="sm-cell" style="--x: 8"></span><span class="sm-cell" style="--x: 9"></span><span class="sm-cell" style="--x: 10"></span><span class="sm-cell" style="--x: 11"></span></div>
+<div class="sm-plan-legend"><span>← 靠窗</span><span>示意平面（非實際案例）</span><span>室內深處 →</span></div>
+</div>
+</div>
 </section>
 
 <!-- 2026-12-04 改淡青灰底（與「不同尺度風環境」同色），接在白底的「自然採光與光環境」之後：上下留白 96px。
      同日風花圖改成上緣對齊左側內文第一行字的上緣（右欄上方留 107px），左右欄都靠上 -->
-<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<section data-sm-target="wind" style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
 <div style="grid-column: 1 / span 5; padding-right: 24px; display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">台灣的風環境</h2>
 <p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">因地制宜，不能只看季風</p>
@@ -968,6 +1040,7 @@ body{overflow-x:hidden}
 <img src="assets/sim-windrose-summer-night-plain.jpg" alt="桃園地區各氣象站夏季夜間風花圖，中間為地形底圖" loading="lazy" draggable="false">
 <img src="assets/sim-windrose-summer-night-arrows.jpg?v=20261204" alt="桃園地區各氣象站夏季夜間風花圖，中間地形圖加上淡紅色主要風向箭頭" loading="lazy" draggable="false">
 </div>
+<div class="sm-wr-ctrl" role="group" aria-label="切換風花圖"><button type="button" data-wr="0" aria-pressed="true">全年風花圖</button><button type="button" data-wr="1" aria-pressed="false">全年＋主風向</button><button type="button" data-wr="2" aria-pressed="false">夏季夜間風花圖</button><button type="button" data-wr="3" aria-pressed="false">夏季夜間＋主風向</button></div>
 </figure>
 </div>
 </section>
@@ -1010,7 +1083,7 @@ body{overflow-x:hidden}
 
 <!-- 2026-12-09 「都市尺度－人體熱舒適」改名「人體熱舒適」，改寫成科普說明（標題格式同本頁其他段落，下方兩欄沿用「不同尺度風環境」的卡片樣式）；
      原本的三重案細節（實測與模擬比較、改善前後實測比對）移到三重案例頁 -->
-<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 48px">
+<section data-sm-target="thermal" style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">人體熱舒適</h2>
 <p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從體感出發，打造涼爽宜人的戶外空間</p>
@@ -1027,6 +1100,19 @@ body{overflow-x:hidden}
 <p>常見策略包括：移除阻擋風廊的矮牆與花台、以透水綠地取代蓄熱的硬鋪面、於<span style="white-space: nowrap">人員停留處</span>配置遮蔭喬木。以三重公共服務園區為例，景觀改善完工後實測，部分點位的體感溫度降低 5.6°C。</p>
 <a class="ws-link" href="#page-case-sanchong">了解詳細案例 →</a>
 </div>
+</div>
+<!-- 2026-12-09 PET 熱感受分級尺：分級門檻取自公司簡報引用的 Lin, T.P. (2015) CRACS；標記可切換三重案 P.03 改善前後的體感溫度 -->
+<div class="sm-pet" data-sm-reveal>
+<div class="sm-pet-head">
+<div><h3>PET 熱感受分級</h3><p>依台灣戶外熱舒適研究建立的 PET 分級，25.4～31.2°C 為舒適範圍。點選右側按鈕，查看三重公共服務園區 P.03 點位改善前後的位置。</p></div>
+<div class="sm-toggle" role="group" aria-label="切換改善前後" style="flex: none"><button type="button" data-pet="49.9" aria-pressed="true">改善前 2022</button><button type="button" data-pet="44.3" aria-pressed="false">改善後 2025</button></div>
+</div>
+<div class="sm-pet-scale">
+<div class="sm-pet-marker" id="sm-pet-marker" style="--x: 99.75%"><b id="sm-pet-value">49.9°C</b><i></i></div>
+<div class="sm-pet-bar"><span style="flex: 6.4; background: #4a78a8" title="寒冷：10～16.4°C">寒冷</span><span style="flex: 6.1; background: #86a9c8" title="微冷：16.4～22.5°C">微冷</span><span style="flex: 2.9; background: #9cc3c7" title="涼：22.5～25.4°C">涼</span><span style="flex: 5.8; background: #7fae6a" title="舒適：25.4～31.2°C">舒適</span><span style="flex: 2.8; background: #d9b44a" title="暖：31.2～34°C">暖</span><span style="flex: 5.8; background: #e08a4a" title="微熱：34～39.8°C">微熱</span><span style="flex: 10.2; background: #c8553d" title="炎熱：39.8～50°C">炎熱</span></div>
+<div class="sm-pet-ticks"><span style="left: 16.00%">16.4</span><span style="left: 31.25%">22.5</span><span style="left: 38.50%">25.4</span><span style="left: 53.00%">31.2</span><span style="left: 60.00%">34</span><span style="left: 74.50%">39.8</span></div>
+</div>
+<p style="font-size: 13px; line-height: 20px; color: #5f7274">分級來源：Lin, T.P. (2015). Customized rating assessment of climate suitability (CRACS)。PET 單位為 °C。</p>
 </div>
 </section>
 
@@ -3268,23 +3354,124 @@ body{overflow-x:hidden}
 })();
 </script>
 <script>
-// 「台灣的風環境」風花圖輪播：每 3 秒換下一張（共 4 張、12 秒一輪），新圖淡入蓋在上一張上面
+// 建築環境模擬頁互動（2026-12-09）：頁內導覽、捲動淡入與數字跑動、採光指標切換、風花圖輪播＋切換、PET 分級尺
 (function () {
+  var page = document.getElementById("page-simulation");
+  if (!page) return;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var site = document.getElementById("site");
+  function zoom() { return site ? (parseFloat(site.style.zoom) || 1) : 1; }
+
+  // 1. 頁內導覽：點選捲到該段（扣掉網站導覽列 56px＋本導覽列高度）；捲動時標示目前段落
+  var nav = page.querySelector(".sm-nav");
+  var buttons = page.querySelectorAll("[data-sm-go]");
+  var targets = {};
+  Array.prototype.forEach.call(page.querySelectorAll("[data-sm-target]"), function (s) { targets[s.dataset.smTarget] = s; });
+  Array.prototype.forEach.call(buttons, function (button) {
+    button.addEventListener("click", function () {
+      var target = targets[button.dataset.smGo];
+      if (!target) return;
+      var offset = (56 + nav.offsetHeight) * zoom();
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset + 1, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  });
+  function spy() {
+    if (page.hidden) return;
+    var line = (56 + nav.offsetHeight + 40) * zoom();
+    var current = null;
+    Object.keys(targets).forEach(function (key) { if (targets[key].getBoundingClientRect().top <= line) current = key; });
+    Array.prototype.forEach.call(buttons, function (b) { b.setAttribute("aria-current", b.dataset.smGo === current ? "true" : "false"); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  window.addEventListener("hashchange", spy);
+  spy();
+
+  // 2. 捲動淡入：比例條長出來、數字跑動（只播一次）
+  function countUp(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("[data-sm-count]"), function (el) {
+      var target = parseFloat(el.dataset.smCount);
+      if (reduceMotion) { el.textContent = target; return; }
+      var start = null;
+      function step(now) {
+        if (start === null) start = now;
+        var p = Math.min((now - start) / 1200, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var reveals = page.querySelectorAll("[data-sm-reveal]");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(reveals, function (el) { el.classList.add("is-in"); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        countUp(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    Array.prototype.forEach.call(reveals, function (el) { observer.observe(el); });
+  }
+
+  // 3. 採光指標：sDA／ASE 切換
+  var plan = page.querySelector(".sm-plan");
+  var DAY = {
+    sda: { desc: "全年使用時段中，有 50% 以上時間能單靠自然光達到 <span style='white-space: nowrap'>300 lux</span> 的<span style='white-space: nowrap'>樓地板面積</span>比例（sDA300/50%）。比例越高，代表<span style='white-space: nowrap'>越多空間白天不需開燈。</span>",
+           value: "55%", note: "LEED v4 採光得分門檻：至少 55% 的常用樓地板面積" },
+    ase: { desc: "全年直射日光照度超過 1,000 lux 達 250 小時以上的樓地板面積比例（ASE1000,250h）。比例過高代表直射過量，容易產生眩光與過熱，需以遮陽或百葉改善。",
+           value: "10%", note: "LEED v4 要求：不超過常用樓地板面積的 10%" }
+  };
+  Array.prototype.forEach.call(page.querySelectorAll("[data-day]"), function (button, _, all) {
+    button.addEventListener("click", function () {
+      var key = button.dataset.day;
+      Array.prototype.forEach.call(all, function (b) { b.setAttribute("aria-pressed", b === button ? "true" : "false"); });
+      plan.dataset.mode = key;
+      document.getElementById("sm-day-desc").innerHTML = DAY[key].desc;
+      document.getElementById("sm-day-value").textContent = DAY[key].value;
+      document.getElementById("sm-day-note").textContent = DAY[key].note;
+    });
+  });
+
+  // 4. 風花圖：每 3 秒換下一張（4 張、12 秒一輪），按鈕可直接切換並重新計時
   Array.prototype.forEach.call(document.querySelectorAll(".wr-stage"), function (stage) {
     var frames = stage.querySelectorAll("img");
     if (frames.length < 2) return;
+    var controls = stage.parentElement.querySelectorAll("[data-wr]");
     var INTERVAL = 3000;
     var current = 0;
-    // 先把 4 張都載入，避免切換時才下載造成空白
+    var timer = null;
     Array.prototype.forEach.call(frames, function (img) { img.loading = "eager"; });
-    setInterval(function () {
-      var next = (current + 1) % frames.length;
+    function show(next) {
+      if (next === current) return;
       Array.prototype.forEach.call(frames, function (img) { img.classList.remove("is-prev"); });
       frames[current].classList.remove("is-active");
       frames[current].classList.add("is-prev");
       frames[next].classList.add("is-active");
       current = next;
-    }, INTERVAL);
+      Array.prototype.forEach.call(controls, function (b) { b.setAttribute("aria-pressed", Number(b.dataset.wr) === current ? "true" : "false"); });
+    }
+    function restart() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(function () { show((current + 1) % frames.length); }, INTERVAL);
+    }
+    Array.prototype.forEach.call(controls, function (b) {
+      b.addEventListener("click", function () { show(Number(b.dataset.wr)); restart(); });
+    });
+    restart();
+  });
+
+  // 5. PET 分級尺：切換改善前後，標記移到對應位置
+  var marker = document.getElementById("sm-pet-marker");
+  Array.prototype.forEach.call(page.querySelectorAll("[data-pet]"), function (button, _, all) {
+    button.addEventListener("click", function () {
+      var value = parseFloat(button.dataset.pet);
+      Array.prototype.forEach.call(all, function (b) { b.setAttribute("aria-pressed", b === button ? "true" : "false"); });
+      marker.style.setProperty("--x", ((value - 10) / 40 * 100).toFixed(2) + "%");
+      document.getElementById("sm-pet-value").textContent = value.toFixed(1) + "°C";
+    });
   });
 })();
 </script>
