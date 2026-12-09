@@ -75,6 +75,10 @@ body{overflow-x:hidden}
 .page > div > :is(section,footer,header.site-header):not(#top)::after{content:"";position:absolute;top:0;bottom:0;width:calc(var(--bleed, 0px) + 1px);background:inherit;pointer-events:none}
 .page > div > :is(section,footer,header.site-header):not(#top)::before{right:100%}
 .page > div > :is(section,footer,header.site-header):not(#top)::after{left:100%}
+/* 建築環境模擬頁「本頁內容」選單（黏在導覽列下方）同樣延伸到視窗兩側，連同上下框線（2026-12-09） */
+.page > div > nav.sm-nav::before,.page > div > nav.sm-nav::after{content:"";position:absolute;top:-1px;bottom:-1px;width:calc(var(--bleed, 0px) + 1px);background:inherit;border-top:1px solid #d5dfe0;border-bottom:1px solid #d5dfe0;pointer-events:none}
+.page > div > nav.sm-nav::before{right:100%}
+.page > div > nav.sm-nav::after{left:100%}
 /* 風花圖輪播（2026-12-02） */
 .wr-stage{position:relative;aspect-ratio:1600/929;mix-blend-mode:multiply;isolation:isolate}/* 2026-12-04 所在區塊改淡青灰底，白底圖用 multiply 融入 */
 .wr-stage img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s ease;pointer-events:none}
