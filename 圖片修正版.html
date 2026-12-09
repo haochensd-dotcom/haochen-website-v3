@@ -335,6 +335,73 @@ body{overflow-x:hidden}
 .ct-service:hover{border-color:#73a0a5;transform:translateY(-2px)}
 @media (prefers-reduced-motion: reduce){.ct-reveal,.ct-timeline li,.ct-steps li{opacity:1;transform:none;transition:none}.ct-timeline::before,.ct-steps::before,.ct-bar{transform:none;transition:none}.ct-bracket,.ct-vs-arrow::after{opacity:1;transition:none}.ct-vs-arrow::before{transform:none;transition:none}.ct-panel{animation:none}}
 </style>
+<style>
+/* 碳足跡與減碳頁（2026-12-09）：EN 15978 階段圖、蘊含／營運碳比例條、政策表、服務卡、導入時機、策略切換、案例數字 */
+.cb-mode{align-self:flex-start;display:inline-flex;padding:4px;border:1px solid #d5dfe0;border-radius:999px;gap:4px}
+.cb-mode button{all:unset;cursor:pointer;padding:6px 18px;border-radius:999px;font-size:14px;line-height:22px;color:#4a5d5f;transition:background-color .3s ease,color .3s ease}
+.cb-mode button[aria-pressed="true"]{background:#224c50;color:#f2f7f8}
+.cb-mode button:focus-visible{outline:2px solid #41787d;outline-offset:2px}
+.cb-stages{display:grid;grid-template-columns:3fr 2fr 7fr 4fr 1.4fr;gap:10px;align-items:stretch}
+.cb-group{display:flex;flex-direction:column;gap:8px}
+.cb-group-title{padding-bottom:6px;border-bottom:1px solid #73a0a5;font-size:13px;line-height:20px;font-weight:500;color:#224c50;white-space:nowrap}
+.cb-mods{display:grid;gap:4px}
+.cb-mod{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:6px 4px;box-sizing:border-box;border:1px solid #d5dfe0;border-radius:4px;background:#ffffff;text-align:center;transition:background-color .4s ease,border-color .4s ease,color .4s ease,opacity .4s ease}
+.cb-mod b{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:13px;line-height:18px;font-weight:500;color:#224c50;transition:color .4s ease}
+.cb-mod span{font-size:12px;line-height:16px;color:#4a5d5f;transition:color .4s ease}
+.cb-mod--wide{grid-column:1 / -1;min-height:40px;flex-direction:row;gap:8px}
+.cb-stages[data-mode="lebr"] .cb-mod:not([data-scope~="lebr"]),.cb-stages[data-mode="bers"] .cb-mod:not([data-scope~="bers"]){opacity:.35}
+.cb-stages[data-mode="lebr"] .cb-mod[data-scope~="lebr"]{background:#224c50;border-color:#224c50}
+.cb-stages[data-mode="bers"] .cb-mod[data-scope~="bers"]{background:#41787d;border-color:#41787d}
+.cb-stages[data-mode="lebr"] .cb-mod[data-scope~="lebr"] b,.cb-stages[data-mode="lebr"] .cb-mod[data-scope~="lebr"] span,.cb-stages[data-mode="bers"] .cb-mod[data-scope~="bers"] b,.cb-stages[data-mode="bers"] .cb-mod[data-scope~="bers"] span{color:#ffffff}
+.cb-split{display:flex;height:56px;border-radius:4px;overflow:hidden}
+.cb-split > div{display:flex;flex-direction:column;justify-content:center;padding:0 16px;box-sizing:border-box;color:#ffffff;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * .25s)}
+.is-in .cb-split > div{transform:scaleX(1)}
+.cb-split b{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:20px;line-height:24px;font-weight:400}
+.cb-split span{font-size:12px;line-height:16px;opacity:.9}
+.cb-reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cb-reason{display:flex;flex-direction:column;gap:10px;padding:28px 32px;background:#ffffff;border-radius:6px}
+.cb-reason-no{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:13px;line-height:20px;color:#41787d}
+.cb-reason h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:30px;font-weight:500;color:#122729}
+.cb-reason p{font-size:15px;line-height:26px;color:#4a5d5f;text-wrap:pretty}
+.cb-stat{display:flex;flex-direction:column;gap:4px;padding:20px 24px;background:#ffffff;border-radius:6px}
+.cb-stat .cb-stat-num{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:40px;line-height:48px;font-weight:300;color:#224c50}
+.cb-stat .cb-stat-num small{margin-left:4px;font-size:20px}
+.cb-stat p{font-size:14px;line-height:22px;color:#4a5d5f;text-wrap:pretty}
+.cb-table{width:100%;border-collapse:collapse;font-size:15px;line-height:24px}
+.cb-table caption{caption-side:top;text-align:left;padding-bottom:12px;font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:30px;font-weight:500;color:#122729}
+.cb-table th{padding:10px 12px;text-align:left;font-size:13px;line-height:20px;font-weight:500;color:#5f7274;border-bottom:1px solid #224c50}
+.cb-table td{padding:12px;vertical-align:top;color:#122729;border-bottom:1px solid #d5dfe0;text-wrap:pretty}
+.cb-table td:first-child{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:14px;color:#224c50;white-space:nowrap}
+.cb-table tbody tr{transition:background-color .3s ease}
+.cb-table tbody tr:hover{background:#f2f7f8}
+.cb-note{padding:20px 24px;background:#f2f7f8;border-left:2px solid #224c50;font-size:15px;line-height:26px;color:#4a5d5f}
+.cb-note b{font-weight:500;color:#122729}
+.cb-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cb-service{display:flex;flex-direction:column;gap:10px;padding:28px;background:#ffffff;border:1px solid #d5dfe0;border-radius:6px;transition:border-color .3s ease,transform .3s ease}
+.cb-service:hover{border-color:#73a0a5;transform:translateY(-2px)}
+.cb-service-tag{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:18px;letter-spacing:.04em;color:#41787d}
+.cb-service h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:30px;font-weight:500;color:#122729}
+.cb-service p{font-size:15px;line-height:26px;color:#4a5d5f;text-wrap:pretty}
+.cb-phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative}
+.cb-phases::before{content:"";position:absolute;left:12px;right:calc(20% - 4px);top:11px;height:1px;background:#73a0a5;transform-origin:left;transform:scaleX(0);transition:transform 1.6s ease}
+.cb-phases.is-in::before{transform:scaleX(1)}
+.cb-phases > li{position:relative;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i) * .25s + .1s)}
+.cb-phases.is-in > li{opacity:1;transform:none}
+.cb-dot{width:23px;height:23px;box-sizing:border-box;border-radius:50%;border:1px solid #224c50;background:#ffffff;margin-bottom:6px}
+.cb-phases > li.is-key .cb-dot{background:#224c50}
+.cb-phases h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:18px;line-height:28px;font-weight:500;color:#122729}
+.cb-phases ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:22px;color:#4a5d5f}
+.cb-milestone{align-self:flex-start;margin-top:4px;font-size:12px;line-height:18px;padding:2px 8px;border-radius:2px;background:#224c50;color:#ffffff;font-weight:500}
+.cb-tbd{display:inline-block;padding:1px 10px;border:1px dashed #73a0a5;border-radius:2px;font-size:13px;line-height:20px;color:#5f7274;background:#ffffff}
+.cb-strategy[hidden]{display:none}
+.cb-strategy{animation:ct-fade .5s ease}
+.cb-case{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.cb-case-fig{grid-column:1 / span 6;margin:0;overflow:hidden;border-radius:6px}
+.cb-case-fig img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .6s ease}
+.cb-case-fig:hover img{transform:scale(1.03)}
+.cb-case-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (prefers-reduced-motion: reduce){.cb-split > div,.cb-phases::before{transform:none;transition:none}.cb-phases > li{opacity:1;transform:none;transition:none}.cb-strategy{animation:none}}
+</style>
 </head>
 <body>
 <div id="site">
@@ -1008,75 +1075,98 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
-<div style="grid-column: span 7">
-<!--v3:assets/carbon-lifecycle.jpg--><div class="v3-block" style="display: flex; flex-direction: column; gap: 24px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/lca-stages.png" alt="建築全生命週期各階段：材料生產、施工、使用、拆除廢棄" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">建築全生命週期階段</figcaption></figure><div class="v3-ph" style="aspect-ratio: 3 / 1">待補圖片｜能源模擬：構造分區、室內分區與逐時耗能</div></div>
+<!-- 2026-12-09 碳足跡頁改寫（專業版）：什麼是全生命週期碳足跡＋EN 15978 階段圖（可切換 LEBR／BERS 範圍）＋蘊含／營運碳比例條 -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 56px">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<div style="grid-column: 1 / span 5">
+<div class="ct-reveal" data-cb-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">什麼是建築全生命週期碳足跡？</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從原料開採到拆除廢棄，量化建築一生的碳排</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">建築碳足跡是將建築從原料取得、建材製造、運輸、施工、使用、<span style="white-space: nowrap">更新修繕</span>到拆除廢棄所產生的溫室氣體，統一換算為二氧化碳當量（kgCO₂e）加總。國際上依 EN 15978 將生命週期劃分為 A 產品與<span style="white-space: nowrap">施工</span>、B 使用、C 生命週期終結三大階段，D 模組另計系統邊界外的<span style="white-space: nowrap">回收再利用</span>效益。</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">依排放發生的時間，碳排可再分為蘊含碳（EC，Embodied Carbon）與營運碳（OC，Operational Carbon）。台灣以低碳建築標示（LEBR）評估 A1–A5、B1–B5 與 C1–C4 的蘊含碳，以建築能效標示（BERS）評估 B6–B7 使用階段的營運碳；LEBR 並以 <span style="white-space: nowrap">60 年生命週期計算。</span></p></div></div>
 </div>
-<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">全生命週期碳足跡</h2>
-<p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">全生命週期碳評估，精準減碳對策</p>
-<ul class="hc-list" style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 28px; color: #4a5d5f">
-<li>生命週期五階段：建材生產、營建施工、日常使用、更新修繕、拆除廢棄</li>
-<li>低蘊含碳標章 LEBR：建築物「材料與營建施工」的碳足跡</li>
-<li>建築能效標章 BERS：建築物「營運期間使用」的碳足跡</li>
-<li>能源模擬流程：建築構造分區、室內分區與時程設定、建築節能效益分析</li>
-</ul>
+<div class="ct-reveal" data-cb-reveal style="grid-column: 7 / span 6; padding-top: 107px; display: flex; flex-direction: column; gap: 16px; --d: .15s">
+<div class="cb-mode" role="group" aria-label="切換評估範圍"><button type="button" data-mode="all" aria-pressed="true">全生命週期</button><button type="button" data-mode="lebr" aria-pressed="false">LEBR 評估範圍</button><button type="button" data-mode="bers" aria-pressed="false">BERS 評估範圍</button></div>
+<div class="cb-stages" data-mode="all"><div class="cb-group"><p class="cb-group-title">A1–A3 產品階段</p><div class="cb-mods" style="grid-template-columns: repeat(1, minmax(0, 1fr))"><div class="cb-mod" data-scope="lebr"><b>A1</b><span>原料取得</span></div><div class="cb-mod" data-scope="lebr"><b>A2</b><span>運輸</span></div><div class="cb-mod" data-scope="lebr"><b>A3</b><span>製造</span></div></div></div><div class="cb-group"><p class="cb-group-title">A4–A5 施工</p><div class="cb-mods" style="grid-template-columns: repeat(1, minmax(0, 1fr))"><div class="cb-mod" data-scope="lebr"><b>A4</b><span>運輸至工地</span></div><div class="cb-mod" data-scope="lebr"><b>A5</b><span>施工組裝</span></div></div></div><div class="cb-group"><p class="cb-group-title">B1–B7 使用階段</p><div class="cb-mods" style="grid-template-columns: repeat(5, minmax(0, 1fr))"><div class="cb-mod" data-scope="lebr"><b>B1</b><span>使用</span></div><div class="cb-mod" data-scope="lebr"><b>B2</b><span>維護</span></div><div class="cb-mod" data-scope="lebr"><b>B3</b><span>修理</span></div><div class="cb-mod" data-scope="lebr"><b>B4</b><span>替換</span></div><div class="cb-mod" data-scope="lebr"><b>B5</b><span>更新</span></div><div class="cb-mod cb-mod--wide" data-scope="bers"><b>B6</b><span>營運耗能</span></div><div class="cb-mod cb-mod--wide" data-scope="bers"><b>B7</b><span>營運耗水</span></div></div></div><div class="cb-group"><p class="cb-group-title">C1–C4 生命週期終結</p><div class="cb-mods" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><div class="cb-mod" data-scope="lebr"><b>C1</b><span>拆除</span></div><div class="cb-mod" data-scope="lebr"><b>C2</b><span>運輸</span></div><div class="cb-mod" data-scope="lebr"><b>C3</b><span>廢棄物處理</span></div><div class="cb-mod" data-scope="lebr"><b>C4</b><span>最終處置</span></div></div></div><div class="cb-group"><p class="cb-group-title">D 邊界外</p><div class="cb-mods" style="grid-template-columns: repeat(1, minmax(0, 1fr))"><div class="cb-mod" data-scope="none"><b>D</b><span>再利用回收</span></div></div></div></div>
+<p id="cb-mode-text" style="font-size: 14px; line-height: 22px; color: #5f7274">依 EN 15978 劃分的建築生命週期模組。點選上方按鈕，查看 LEBR 與 BERS 各自涵蓋的範圍。</p>
 </div>
-</section>
-
-<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
-<header style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">蘊含碳排與使用碳排</h2>
-<p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">LEBR 規範材料與建築本身，BERS 規範設備與使用需求。分開評估，才能分別掌握減碳關鍵。</p>
-</header>
-<img src="assets/v3/cert-bers-lebr-why.png" alt="建築全生命週期碳排放圖：蘊含碳排（資材與施工）為瞬間且不可逆的單次大量排放；使用碳排（使用期間電力與燃料）佔比較大，但有機會隨能源轉型與設備能效提升逐年降低。" style="width: 100%; height: auto; display: block; mix-blend-mode: multiply">
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 20px; border-top: 3px solid #70ad47"><h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 22px; line-height: 32px; font-weight: 500; color: #122729">低蘊含碳標章－LEBR</h3><p style="font-size: 15px; line-height: 24px; font-weight: 500; color: #4f8a2c">檢討蘊含碳排｜資材與施工</p><ul style="margin: 8px 0 0; padding-left: 1.2em; list-style: disc; font-size: 16px; line-height: 28px; color: #4a5d5f"><li>碳排集中在建造當下一次發生，完工後無法回頭補救。</li><li>把握初期的減碳機會，優化結構系統與建材，並把關施工過程。</li></ul><p style="margin-top: 8px; font-size: 14px; line-height: 22px; color: #6b6f71">建材、營建產業｜對應碳標籤、減碳標籤</p></div>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 20px; border-top: 3px solid #6b6459"><h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 22px; line-height: 32px; font-weight: 500; color: #122729">建築能效標章－BERS</h3><p style="font-size: 15px; line-height: 24px; font-weight: 500; color: #6b6459">檢討使用碳排｜使用期間的電力與燃料</p><ul style="margin: 8px 0 0; padding-left: 1.2em; list-style: disc; font-size: 16px; line-height: 28px; color: #4a5d5f"><li>碳排隨 60 年使用期間持續累積，佔比較大。</li><li>採用高能效的空調、照明、爐台、電梯，逐項提升建築能源效率。</li></ul><p style="margin-top: 8px; font-size: 14px; line-height: 22px; color: #6b6f71">能源、設備產業｜對應節能標章、節能標示</p></div>
+</div>
+<div class="ct-reveal" data-cb-reveal style="display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 15px; line-height: 24px; font-weight: 500; color: #122729">典型建築全生命週期碳排比例</p>
+<div class="cb-split"><div style="--i: 0; flex: 30; background: #224c50"><b>30%</b><span>建造（A1–A5）蘊含碳</span></div><div style="--i: 1; flex: 20; background: #41787d"><b>20%</b><span>修繕與拆除（B–C）蘊含碳</span></div><div style="--i: 2; flex: 50; background: #9db8bb"><b>50%</b><span>營運耗能（B6–B7）營運碳</span></div></div>
+<p style="font-size: 13px; line-height: 20px; color: #5f7274">資料來源：Arup ＆ WBCSD, Net-zero buildings: Where do we stand?。實際比例依建築類型、構造與能源效率而異。</p>
 </div>
 </section>
 
+<!-- 為什麼要做：UNEP 數據＋四個理由 -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end">
+<div style="grid-column: 1 / span 7">
+<div class="ct-reveal" data-cb-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">為什麼要做碳足跡評估？</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">法規、市場與設計決策，都指向同一件事</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">依聯合國環境署（UNEP）《Global Status Report for Buildings and Construction 2025–2026》，建築與營建部門約占全球 CO₂ 排放的 37%，並消耗近半數的全球原物料開採量。減碳已不只是環保訴求，而是影響專案審查、融資與成本的實際條件。</p></div></div>
+</div>
+<div class="ct-reveal" data-cb-reveal style="grid-column: 9 / span 4; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; --d: .15s">
+<div class="cb-stat"><p class="cb-stat-num"><span data-cb-count="37">37</span><small>%</small></p><p>建築與營建部門占全球 CO₂ 排放</p></div>
+<div class="cb-stat"><p class="cb-stat-num"><span data-cb-count="50">50</span><small>%</small></p><p>全球原物料開採量（近半數）</p></div>
+</div>
+</div>
+<div class="cb-reasons"><article class="cb-reason ct-reveal" data-cb-reveal style="--d: 0.00s"><span class="cb-reason-no">01</span><h3>蘊含碳無法事後補救</h3><p>建造階段的碳排在完工時即已全數發生，無法透過後續營運改善；營運碳則可隨電網脫碳與設備汰換逐年下降。隨著建築能效持續提升，蘊含碳在全生命週期中的占比將越來越高，必須在設計階段就加以管控。</p></article><article class="cb-reason ct-reveal" data-cb-reveal style="--d: 0.12s"><span class="cb-reason-no">02</span><h3>公有建築分階段強制</h3><p>公有新建建築已依使用類組全面納入建築能效評估；依內政部《公有建築工程全生命週期節能減碳作業指引》，總工程建造經費 5,000 萬元以上者，自 2027 年 7 月起分階段須取得低碳建築標示。</p></article><article class="cb-reason ct-reveal" data-cb-reveal style="--d: 0.00s"><span class="cb-reason-no">03</span><h3>綠色金融與碳成本</h3><p>金管會《永續經濟活動認定參考指引》（第二版）已將綠建築、建築能效與低碳建築等級列為新建築物的認定條件。碳費首期已涵蓋水泥與鋼鐵業，歐盟 CBAM 亦於 2026 年進入正式期，高碳建材的成本壓力將逐步反映到建築專案。</p></article><article class="cb-reason ct-reveal" data-cb-reveal style="--d: 0.12s"><span class="cb-reason-no">04</span><h3>越早評估，減碳空間越大</h3><p>構造類別、結構系統、量體形狀與跨距在規劃階段就已大致決定，而這些正是蘊含碳的主要來源；設計越往後推進，計算所需的資訊越明確，可調整的空間卻越小。</p></article></div>
+</section>
+
+<!-- 政策與推動時程：時間軸＋公有建築強制表＋民間現況 -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 56px">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<div style="grid-column: 1 / span 6">
+<div class="ct-reveal" data-cb-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">政策與推動時程</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從 2050 淨零路徑，到公有建築分階段強制</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">建築部門的減碳政策以「近零碳建築」為核心：營運碳以建築能效標示管控，蘊含碳以低碳建築標示管控，並先從公有新建建築開始分階段強制，民間建築則以<span style="white-space: nowrap">獎勵</span>、揭露與地方法規循序推動。</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">時程中的「公有新建建築須達能效 1 級」為行政院加速後的政策目標，低碳<span style="white-space: nowrap">建築標示</span>則依內政部作業指引分類組實施；正式實施日期均以主管機關函頒為準。</p></div></div>
+</div>
+<div style="grid-column: 8 / span 5; padding-top: 107px">
+<ol class="ct-timeline" data-cb-reveal aria-label="建築減碳政策時程"><li style="--i: 0"><span class="ct-year">2022</span><div><p class="ct-event">國發會公布臺灣 2050 淨零排放路徑</p><p class="ct-note">建築部門以「近零碳建築」為轉型目標。</p></div></li><li style="--i: 1"><span class="ct-year">2022</span><div><p class="ct-event">建築能效標示（BERS）上路</p><p class="ct-note">111 年 1 月 1 日起實施，評定第 1 至 7 級與 1+ 級。</p></div></li><li style="--i: 2"><span class="ct-year">2023</span><div><p class="ct-event">《氣候變遷因應法》公布施行</p><p class="ct-note">將 2050 淨零排放目標入法，並建立碳費制度。</p></div></li><li style="--i: 3"><span class="ct-year">2024</span><div><p class="ct-event">低碳建築標示（LEBR）上路</p><p class="ct-note">113 年 7 月 1 日起受理，評估建築的蘊含碳排。</p></div></li><li style="--i: 4"><span class="ct-year">2025</span><div><p class="ct-event">碳費費率生效；公有建築節能減碳作業指引函頒</p><p class="ct-note">一般費率每公噸 CO₂e 300 元；內政部 114 年 6 月 12 日函頒作業指引。</p></div></li><li style="--i: 5" class="is-goal"><span class="ct-year">2026</span><div><p class="ct-event">歐盟 CBAM 正式期；公有新建建築須達能效 1 級</p><p class="ct-note">CBAM 涵蓋水泥、鋼鐵、鋁等；115 年 7 月起所有公有新建建築須達 1 級或 1+ 級。</p></div></li><li style="--i: 6" class="is-goal"><span class="ct-year">2027</span><div><p class="ct-event">公有新建建築分階段強制取得低碳建築標示</p><p class="ct-note">116 年 7 月起自 G-1、G-2 類開始，至 119 年擴及所有類組。</p></div></li><li style="--i: 7" class="is-goal"><span class="ct-year">2050</span><div><p class="ct-event">淨零建築</p><p class="ct-note">100% 新建建築及超過 85% 建築為近零碳建築。</p></div></li></ol>
+</div>
+</div>
+<div class="ct-reveal" data-cb-reveal style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start">
+<table class="cb-table"><caption>建築能效標示（BERS）｜公有新建建築</caption><thead><tr><th>生效日</th><th>適用使用類組</th><th>要求</th></tr></thead><tbody><tr><td>2023/7/1</td><td>G-1 金融證券、G-2 辦公場所</td><td>須申請建築能效評估</td></tr><tr><td>2024/7/1</td><td>A-1 集會表演；B-1～B-4 商業類；<span style="white-space: nowrap">D-1、D-2 休閒文化類</span></td><td>同上</td></tr><tr><td>2025/7/1</td><td>F-1 醫療照護；H-1、H-2 住宿類</td><td>同上</td></tr><tr><td>2026/7/1</td><td>其餘所有公有新建建築</td><td>全面須達 1 級或 1+ 級</td></tr></tbody></table>
+<table class="cb-table"><caption>低碳建築標示（LEBR）｜公有新建建築</caption><thead><tr><th>生效日</th><th>適用使用類組</th><th>等級要求</th></tr></thead><tbody><tr><td>2027/7/1</td><td>G-1 金融證券、G-2 辦公場所</td><td>低碳 2 級以上</td></tr><tr><td>2028/7/1</td><td>A-1 集會表演；B-1～B-4 商業類；<span style="white-space: nowrap">D-1、D-2 休閒文化類</span></td><td>低碳 2 級以上</td></tr><tr><td>2029/7/1</td><td>F-1 醫療照護；H-1、H-2 住宿類</td><td>低碳 2 級以上</td></tr><tr><td>2030/7/1</td><td>其他建築類組</td><td>2030 年起全面須達<span style="white-space: nowrap">低碳 1 級以上</span></td></tr></tbody></table>
+</div>
+<div class="cb-note ct-reveal" data-cb-reveal>
+<p><b>適用範圍：</b>低碳建築標示依《公有建築工程全生命週期節能減碳作業指引》，適用總工程建造經費達新臺幣 5,000 萬元以上的公有新建建築物，於申請綠建築標章與建築能效評估時一併申請。</p>
+<p style="margin-top: 8px"><b>民間建築：</b>全國層級目前尚未強制取得建築能效或低碳建築標示。臺北市《建築物能源耗用管制辦法》（2025 年 5 月 5 日施行）要求施行後申請建照的非公有新建建築，自 2030 年起須達建築能效 1 級（應取得綠建築標章者須達 1+ 級）；成屋買賣自 2026 年 4 月 1 日起須於不動產說明書揭露是否取得建築能效標示。</p>
+</div>
+</section>
+
+<!-- 我們的服務：六張服務卡＋碳足跡評估流程圖 -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 40px">
+<div class="ct-reveal" data-cb-reveal style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">我們的服務</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從碳排評估、能源模擬到標章送審</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">我們以 BIM／3D 模型結合碳排資料庫與能源模擬工具，在同一套流程中計算蘊含碳與營運碳，讓建築團隊在設計階段即可比較方案的減碳效益，並銜接後續的標章申請。</p></div></div>
+<div class="cb-services"><article class="cb-service ct-reveal" data-cb-reveal style="--d: 0.00s"><span class="cb-service-tag">LCA</span><h3>全生命週期碳足跡評估</h3><p>依 EN 15978 架構建立建材數量與碳排係數<span style="white-space: nowrap">資料</span>，計算 A1–C4 各階段碳排，找出減碳熱點並<span style="white-space: nowrap">比較設計方案。</span></p></article><article class="cb-service ct-reveal" data-cb-reveal style="--d: 0.10s"><span class="cb-service-tag">LEBR</span><h3>低碳建築標示</h3><p>主結構與非主結構碳排試算、減碳策略建議與<span style="white-space: nowrap">計算書</span>製作，協助申請候選低碳建築證書與正式標示。</p></article><article class="cb-service ct-reveal" data-cb-reveal style="--d: 0.20s"><span class="cb-service-tag">BERS</span><h3>建築能效標示</h3><p>外殼、空調與照明節能計算與取分策略，協助<span style="white-space: nowrap">達到</span> 1 級或 1+ 級近零碳建築等級。</p></article><article class="cb-service ct-reveal" data-cb-reveal style="--d: 0.00s"><span class="cb-service-tag">ENERGY</span><h3>能源模擬與節能分析</h3><p>以 EnergyPlus、ClimateStudio、Honeybee <span style="white-space: nowrap">進行</span>逐時能源模擬，量化外殼與設備方案的節能效益。</p></article><article class="cb-service ct-reveal" data-cb-reveal style="--d: 0.10s"><span class="cb-service-tag">PV</span><h3>再生能源設置評估</h3><p>評估屋頂太陽光電的可設置量與發電效益，檢討近零碳建築目標與太陽光電設置規定。</p></article><article class="cb-service ct-reveal" data-cb-reveal style="--d: 0.20s"><span class="cb-service-tag">LCR</span><h3>低碳建材與工法評估</h3><p>以生命週期評估量化產品、建材或工法的減碳<span style="white-space: nowrap">效益</span>，協助取得低碳建材或低碳工法認定，供 LEBR 優惠計算使用。</p></article></div>
+<figure class="ct-reveal" data-cb-reveal style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/carbon-lca-flow.png" alt="碳足跡生命週期評估流程：模型建置、圖層分類、碳排放係數、評估範圍界定、模擬參數設定、能源模擬、再生能源設置效益、全生命週期碳足跡評估與節能計算" loading="lazy" style="width: 100%; height: auto; box-sizing: border-box; padding: 24px; display: block; background: #ffffff; border-radius: 6px"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">碳足跡生命週期評估流程</figcaption></figure>
+</section>
+
+<!-- 服務導入時機與作業時間：五階段流程（依序出現）＋作業時間表（時間由使用者補） -->
 <section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 48px">
-<header style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">碳足跡生命週期評估流程</h2>
-<p style="margin-top: 8px; max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">於設計階段利用各種分析軟體的協同模擬，分析建築生命週期碳排放與近零碳建築潛力。</p>
-</header>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
-<img src="assets/v3/carbon-lca-flow.png" alt="碳足跡生命週期評估流程圖：模型建置、碳排放係數、圖層分類、碳足跡評估範圍界定、模擬參數設定、能源模擬、再生能源與設置效益、全生命週期碳足跡評估、節能計算（建築能效）" style="width: 100%; height: auto; box-sizing: border-box; padding: 24px; display: block; background: #ffffff; border: 1px solid #d5dfe0">
-</figure>
+<div class="ct-reveal" data-cb-reveal style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">服務導入時機與作業時間</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">越早導入，越能以合理成本達標</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">碳足跡評估的關鍵決策集中在規劃與基本設計階段；細部設計後則以計算書與送審文件為主。以下為各階段的主要工作與建議的導入時機。</p></div></div>
+<ol class="cb-phases" data-cb-reveal><li style="--i: 0"><span class="cb-dot"></span><h3>規劃構想</h3><ul><li>碳排與能效初估</li><li>設定目標等級</li><li>比較構造類別與量體方案</li></ul></li><li style="--i: 1"><span class="cb-dot"></span><h3>基本設計</h3><ul><li>能源模擬與外殼方案比較</li><li>主結構減碳策略</li><li>BERS、LEBR 等級試算</li></ul></li><li style="--i: 2" class="is-key"><span class="cb-dot"></span><h3>細部設計・建照</h3><ul><li>建材數量與規格確認</li><li>計算書與圖說製作</li><li>候選證書送審</li></ul><span class="cb-milestone">候選證書</span></li><li style="--i: 3"><span class="cb-dot"></span><h3>施工</h3><ul><li>低碳建材與工法文件管理</li><li>設計變更的碳排影響檢討</li></ul></li><li style="--i: 4" class="is-key"><span class="cb-dot"></span><h3>竣工・使照</h3><ul><li>竣工資料核對</li><li>正式標章與標示申請</li></ul><span class="cb-milestone">正式標示</span></li></ol>
+<table class="cb-table ct-reveal" data-cb-reveal style="--d: .1s"><thead><tr><th>服務項目</th><th>建議導入階段</th><th>作業時間</th><th>審查時間</th></tr></thead><tbody><tr><td>全生命週期碳足跡評估</td><td>規劃構想～基本設計</td><td><span class="cb-tbd">待補</span></td><td><span class="cb-tbd">待補</span></td></tr><tr><td>能源模擬與節能分析</td><td>規劃構想～基本設計</td><td><span class="cb-tbd">待補</span></td><td><span class="cb-tbd">待補</span></td></tr><tr><td>建築能效標示（BERS）</td><td>基本設計～取得建照、使照後</td><td><span class="cb-tbd">待補</span></td><td><span class="cb-tbd">待補</span></td></tr><tr><td>候選低碳建築證書（LEBR）</td><td>細部設計～取得建照後</td><td><span class="cb-tbd">待補</span></td><td><span class="cb-tbd">待補</span></td></tr><tr><td>低碳建築標示（LEBR）</td><td>取得使用執照後</td><td><span class="cb-tbd">待補</span></td><td><span class="cb-tbd">待補</span></td></tr><tr><td>低碳建材與工法評估</td><td>依廠商需求</td><td><span class="cb-tbd">待補</span></td><td><span class="cb-tbd">待補</span></td></tr></tbody></table>
+<p style="font-size: 13px; line-height: 20px; color: #5f7274">作業時間依建築規模、設計完成度與資料提供情形而定；審查時間以台灣建築中心實際審查進度為準。</p>
 </section>
 
-<section style="min-height: 658px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
-<header style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">低碳建築策略</h2>
-</header>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 22px; line-height: 34px; font-weight: 500; color: #122729">低蘊含碳<span style="margin-left: 12px; font-size: 15px; font-weight: 400; color: #5f7274">建築結構與使用材料</span></h3>
-<div><div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; padding: 12px 0; border-top: 1px solid #d5dfe0"><p style="font-size: 15px; line-height: 24px; font-weight: 500; color: #224c50">主結構</p><p style="font-size: 15px; line-height: 24px; color: #4a5d5f">高性能混凝土、高爐水泥、結構減量、鋼構造、低碳工法</p></div>
-<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; padding: 12px 0; border-top: 1px solid #d5dfe0"><p style="font-size: 15px; line-height: 24px; font-weight: 500; color: #224c50">非主結構</p><p style="font-size: 15px; line-height: 24px; color: #4a5d5f">舊建材再利用、再生材料、低維護材料、低碳建材</p></div>
-<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; padding: 12px 0; border-top: 1px solid #d5dfe0"><p style="font-size: 15px; line-height: 24px; font-weight: 500; color: #224c50">耐久性</p><p style="font-size: 15px; line-height: 24px; color: #4a5d5f">不埋管設計、績優營造</p></div></div>
+<!-- 低碳設計策略：切換 LEBR／BERS 取分策略表 -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 32px">
+<div class="ct-reveal" data-cb-reveal style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">低碳設計策略</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從結構、材料到設備，逐項掌握取分關鍵</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">LEBR 的減碳熱點集中在主結構，構造類別與結構量體往往占蘊含碳的最大比例；BERS 則依建築類型而異，空調、照明或熱水各有不同的節能重點。</p></div></div>
+<div class="ct-reveal" data-cb-reveal style="display: flex; flex-direction: column; gap: 24px">
+<div class="cb-mode" role="group" aria-label="切換策略"><button type="button" data-strategy="lebr" aria-pressed="true">低碳建築 LEBR</button><button type="button" data-strategy="bers" aria-pressed="false">建築能效 BERS</button></div>
+<div class="cb-strategy" id="cb-strategy-lebr"><table class="cb-table"><thead><tr><th>項目</th><th>取分策略</th></tr></thead><tbody><tr><td>主結構</td><td>構造類別（木構造、鋼構造碳排較低）、低碳混凝土、減少跨距變化、規則方正的平面與適當出挑（形狀係數）、舊建築再利用</td></tr><tr><td>外牆與外窗</td><td>乾式外牆、塗料外裝、低碳或低維護材料；塑鋼窗框；不透光帷幕外牆材料選擇</td></tr><tr><td>內隔間與地坪</td><td>輕質隔間牆、空心磚牆；粉光、磨石子、塑膠地板等低碳地坪；戶外地坪材料選擇</td></tr><tr><td>延壽與施工品質</td><td>RC 柱梁與樓板不埋設管線；高品質施工（公共工程金質獎特優、ISO 14000 營造廠）</td></tr><tr><td>低碳建材與工法</td><td>採用經認定的低碳循環建材（LCR）與低碳工法，計入減碳優惠</td></tr></tbody></table><p style="margin-top: 12px; font-size: 14px; line-height: 22px; color: #5f7274">LEBR 1+ 級為超低碳建築，減碳率大於 20%。地下層結構只計算碳排，不納入分級評分。</p></div>
+<div class="cb-strategy" id="cb-strategy-bers" hidden><table class="cb-table"><thead><tr><th>項目</th><th>取分策略</th></tr></thead><tbody><tr><td>建築外殼</td><td>遮陽設計、降低開窗率、提升自然通風、採用低日射透過率玻璃</td></tr><tr><td>空調</td><td>高效率空調設備，避免冷凍主機超量設計</td></tr><tr><td>照明</td><td>引入自然採光、LED 與適當照明功率密度、區分背景照明與重點照明</td></tr><tr><td>電梯與揚水</td><td>永磁變頻、電力回生電梯；揚水泵不超量設計、採用高效率馬達</td></tr><tr><td>住宅類加算項目</td><td>高效熱水器與管路保溫、高效爐具、地下室變頻風機與 CO 濃度控制</td></tr></tbody></table><p style="margin-top: 12px; font-size: 14px; line-height: 22px; color: #5f7274">BERS 1+ 級為近零碳建築：第 1 級且能效評分位居前 50%。</p></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px">
-<h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 22px; line-height: 34px; font-weight: 500; color: #122729">建築能效<span style="margin-left: 12px; font-size: 15px; font-weight: 400; color: #5f7274">外殼節能與能源效率</span></h3>
-<div><div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; padding: 12px 0; border-top: 1px solid #d5dfe0"><p style="font-size: 15px; line-height: 24px; font-weight: 500; color: #224c50">公共空間</p><p style="font-size: 15px; line-height: 24px; color: #4a5d5f">良好的外殼設計、節能空調、節能燈具、合理揚水泵、動力回生電梯</p></div>
-<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; padding: 12px 0; border-top: 1px solid #d5dfe0"><p style="font-size: 15px; line-height: 24px; font-weight: 500; color: #224c50">住宅單元</p><p style="font-size: 15px; line-height: 24px; color: #4a5d5f">節能爐台、節能熱水器、節能冷氣、節能燈具、節能家電</p></div>
-<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; padding: 12px 0; border-top: 1px solid #d5dfe0"><p style="font-size: 15px; line-height: 24px; font-weight: 500; color: #224c50">地下停車</p><p style="font-size: 15px; line-height: 24px; color: #4a5d5f">節能風機、節能燈具</p></div></div>
-</div>
-</div>
-<p style="font-size: 15px; line-height: 26px; color: #4a5d5f">低碳產品、建材與工法：以可信方式評估並搭配相關證明文件，送審通過後即可應用於 LEBR 認證。</p>
 </section>
 
-<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 48px">
-<header style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">設計階段導入永續設計之重要性</h2>
-<p style="margin-top: 8px; max-width: 720px; font-size: 18px; line-height: 32px; color: #4a5d5f">碳排計算所需資訊隨著設計推進會更加明確，減碳潛力卻隨著設計推進逐漸降低。</p>
-</header>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
-<img src="assets/carbon-early-design.jpg" alt="設計各階段流程與減碳潛力隨專案推進下降的曲線" style="width: 1200px; height: 433px; object-fit: contain; display: block; background: #ffffff; border: 1px solid #d5dfe0">
-<figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">資料來源：hmhai.com/design-phases；WorldGBC (2020). Advancing Net Zero – Asia Pacific Embodied Carbon Primer.</figcaption>
-</figure>
-<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 22px; line-height: 34px; font-weight: 500; letter-spacing: 0.04em; color: #224c50">於設計前期導入相關分析，能起到最大程度的優化效果。</p>
+<!-- 案例：張公圍綠色旅遊驛站 LEBR 1+ 級（數字捲到時跑動） -->
+<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff">
+<div class="cb-case">
+<figure class="cb-case-fig ct-reveal" data-cb-reveal><img src="assets/v3/carbon-case-zhanggongwei.jpg" alt="宜蘭張公圍綠色旅遊驛站外觀，鋼構造屋頂與草坡景觀" loading="lazy"></figure>
+<div style="grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 24px">
+<div class="ct-reveal" data-cb-reveal style="display: flex; flex-direction: column; gap: 8px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">案例｜張公圍綠色旅遊驛站</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">低碳建築標示 1+ 級（超低碳建築）</p><div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">宜蘭縣政府委託、九合聯合建築師事務所設計。地上 2 層的 RC 與鋼構造建築，以鋼構造、方正量體與較小的跨距變化降低主結構碳排，並搭配卵石矮牆、水泥拉毛室外地坪與抿石子外牆等低碳材料。</p></div></div>
+<div class="cb-case-stats ct-reveal" data-cb-reveal style="--d: .15s">
+<div class="cb-stat" style="background: #f2f7f8"><p class="cb-stat-num"><span data-cb-count="38.3">38.3</span><small>%</small></p><p>減碳率</p></div>
+<div class="cb-stat" style="background: #f2f7f8"><p class="cb-stat-num"><span data-cb-count="534478">534,478</span></p><p>總減碳量（kgCO₂）</p></div>
+<div class="cb-stat" style="background: #f2f7f8"><p class="cb-stat-num">1+</p><p>標示等級</p></div>
+<div class="cb-stat" style="background: #f2f7f8"><p class="cb-stat-num"><span data-cb-count="999.91">999.91</span><small>m²</small></p><p>樓地板面積</p></div>
+</div>
+</div>
+</div>
 </section>
 
 <!-- 頁尾 -->
@@ -3271,6 +3361,71 @@ body{overflow-x:hidden}
       var shown = document.getElementById("ct-chart-" + key);
       void shown.offsetWidth; // 強制重新排版，讓動畫重新播放
       shown.classList.add("is-in");
+    });
+  });
+})();
+</script>
+<script>
+// 碳足跡與減碳頁（2026-12-09）：捲動淡入、EN 15978 範圍切換、策略切換、數字跑動
+(function () {
+  var page = document.getElementById("page-carbon");
+  if (!page) return;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countUp(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("[data-cb-count]"), function (el) {
+      var target = parseFloat(el.dataset.cbCount);
+      var decimals = (el.dataset.cbCount.split(".")[1] || "").length;
+      var format = function (v) { return v.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); };
+      if (reduceMotion) { el.textContent = format(target); return; }
+      var start = null;
+      function step(now) {
+        if (start === null) start = now;
+        var p = Math.min((now - start) / 1400, 1);
+        el.textContent = format(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var targets = page.querySelectorAll("[data-cb-reveal]");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(targets, function (el) { el.classList.add("is-in"); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        countUp(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -15% 0px" });
+    Array.prototype.forEach.call(targets, function (el) { observer.observe(el); });
+  }
+
+  // EN 15978 階段圖：切換 全生命週期／LEBR／BERS 範圍
+  var stages = page.querySelector(".cb-stages");
+  var modeText = document.getElementById("cb-mode-text");
+  var TEXT = {
+    all: "依 EN 15978 劃分的建築生命週期模組。點選上方按鈕，查看 LEBR 與 BERS 各自涵蓋的範圍。",
+    lebr: "LEBR 計算 A1–A5、B1–B5、C1–C4 共 14 項的蘊含碳；D 階段改以舊建材再利用、<span style=\"white-space: nowrap\">低碳循環建材</span>與低碳工法等優惠方式計入。",
+    bers: "BERS 評估使用階段的能源效率（B6–B7），以外殼、空調與照明等系統的耗能計算營運碳。"
+  };
+  Array.prototype.forEach.call(page.querySelectorAll(".cb-mode button[data-mode]"), function (button, _, all) {
+    button.addEventListener("click", function () {
+      Array.prototype.forEach.call(all, function (b) { b.setAttribute("aria-pressed", b === button ? "true" : "false"); });
+      stages.dataset.mode = button.dataset.mode;
+      modeText.innerHTML = TEXT[button.dataset.mode];
+    });
+  });
+
+  // 低碳設計策略：LEBR／BERS 切換
+  Array.prototype.forEach.call(page.querySelectorAll(".cb-mode button[data-strategy]"), function (button, _, all) {
+    button.addEventListener("click", function () {
+      Array.prototype.forEach.call(all, function (b) {
+        var on = b === button;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        document.getElementById("cb-strategy-" + b.dataset.strategy).hidden = !on;
+      });
     });
   });
 })();
