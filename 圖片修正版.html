@@ -620,9 +620,10 @@ body{overflow-x:hidden}
 .sm-field .sm-field-grid{grid-template-rows:auto auto}
 .sm-field-grid .sm-field-photo .sm-zoom{grid-row:1;height:auto;min-height:0}
 .sm-field-grid .sm-field-photo figcaption{display:block;text-align:right}
-/* 空間尺度（負壓病房）圖原檔只有 571×441，縮小顯示避免放大變糊 */
-#sm-scale-panel-2 .ws-frame,#sm-scale-panel-2 figcaption{width:76%;margin:0 auto}
-#sm-scale-panel-2 .ws-frame{aspect-ratio:571/441}
+/* 不同尺度風環境：三個尺度的圖都固定 400×400 框（完整顯示不裁切），圖說同寬貼齊右下角 */
+.sm-scale-panel figure{align-items:center}
+.sm-scale-panel .ws-frame,.sm-scale-panel figcaption{width:400px;max-width:100%}
+.sm-scale-panel .ws-frame{height:400px;aspect-ratio:auto}
 /* 人體熱舒適：大圖縮成原本 85%（792→673px），右側數字卡填滿其餘寬度 */
 .sm-thermal-row{display:grid;grid-template-columns:673px minmax(0,1fr);column-gap:48px;align-items:center}
 .sm-thermal-row .sm-hdesc{text-wrap:nowrap}
@@ -3831,12 +3832,12 @@ body{overflow-x:hidden}
     function introEndPos() {
       var label = sweep.querySelector(".cs-label--after");
       if (!label || !sweep.offsetWidth) return 20;
-      return (label.offsetLeft + label.offsetWidth + 12) / sweep.offsetWidth * 100;
+      return (label.offsetLeft + label.offsetWidth) / sweep.offsetWidth * 100;
     }
     onceVisible(sweep, function () {
       if (reduceMotion) { sweep.style.setProperty("--pos", introEndPos() + "%"); return; }
-      // 由左往右掃到 85%，再退回停在左下角「建築性能模擬」標籤右側（標籤右緣再留 12px，依實際寬度計算）
-      var keys = [[0, 0], [1400, 85], [2400, introEndPos()]];
+      // 由左往右掃到 100%，再退回停在左下角「建築性能模擬」標籤右緣（距離 0px，依實際寬度計算）
+      var keys = [[0, 0], [1600, 100], [2800, introEndPos()]];
       var start = null;
       function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
       function step(now) {
