@@ -829,6 +829,91 @@ body{overflow-x:hidden}
 .rw-prog-col li{position:relative;padding-left:16px;font-size:15px;line-height:25px;color:#4a5d5f;text-wrap:pretty}
 .rw-prog-col li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:#41787d}
 </style>
+<style>
+/* 案例頁充實（2026-12-11）：共用元件，沿用綠園道頁的 rw-* 樣式再補充 */
+.rw-feature.cx-rev > .rw-feature-fig{grid-column:6 / span 7;grid-row:1}
+.rw-feature.cx-rev > .rw-feature-text{grid-column:1 / span 5;grid-row:1}
+.cx-flat{padding-top:0 !important;border-top:0 !important}
+.rw-feature.cx-narrow > .rw-feature-fig{width:100%;max-width:440px;justify-self:end}
+.cx-block{display:flex;flex-direction:column;gap:28px;padding-top:64px;border-top:1px solid #d5dfe0}
+.cx-block-head{max-width:840px;display:flex;flex-direction:column;gap:8px}
+.cx-block-head h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:24px;line-height:36px;font-weight:500;color:#122729}
+.cx-block-head p:not(.sm-case-tag){font-size:15px;line-height:27px;color:#4a5d5f;text-wrap:pretty}
+.cx-figs{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:24px;align-items:start}
+.cx-figs--legend{grid-template-columns:repeat(var(--n,2),minmax(0,1fr)) 56px;align-items:center}
+.cx-figs figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.cx-figs img{display:block;width:100%;height:auto}
+.cx-figs--crop img{aspect-ratio:4/3;object-fit:cover}
+.cx-figs > .cx-vlegend{margin-bottom:28px}
+.cx-vlegend{display:block;width:56px;height:auto;flex:none}
+.cx-withlegend{display:flex;align-items:center;gap:12px}
+.cx-withlegend img.cx-vlegend,.cx-figs img.cx-vlegend{width:48px;height:auto;flex:none}
+.cx-withlegend > img:first-child,.cx-withlegend > .rw-marked{flex:1;min-width:0}
+.cx-stats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:24px}
+.cx-stats-inline{grid-column:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cx-note{font-size:13px;line-height:20px;color:#5f7274}
+.cx-hlegend{display:flex;flex-direction:column;gap:4px;max-width:320px;font-size:12px;line-height:18px;color:#5f7274}
+.cx-hlegend > i{display:block;height:10px;border-radius:2px}
+.cx-hlegend-img{display:block;width:100%;max-width:360px;height:auto}
+.cx-ase{display:flex;align-items:center;gap:6px;margin-top:6px}
+.cx-ase i{width:24px;height:10px;border-radius:2px;background:#e60ec4}
+.cx-label{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;padding:2px 7px;background:rgba(255,255,255,.92);border-radius:4px;font-size:12px;line-height:16px;color:#122729;white-space:nowrap;box-shadow:0 1px 3px rgba(18,39,41,.18)}
+.cx-label b{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-weight:500;color:#224c50}
+.cx-cascade{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cx-cascade li{display:grid;grid-template-columns:56px minmax(0,1fr) 64px;align-items:center;gap:10px;font-size:13px;line-height:20px;color:#4a5d5f}
+.cx-cascade i{display:block;height:8px;border-radius:4px;background:#73a0a5}
+.cx-cascade li:nth-child(n+4) i{background:#224c50}
+.cx-cascade b{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-weight:500;color:#224c50;text-align:right}
+.cx-cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:24px;align-items:stretch}
+.cx-cards .rw-prog-col{border-top-color:#224c50}
+.cx-pair-legend{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 48px}
+.cx-pair-legend > .cx-vlegend{width:48px;align-self:center;margin-top:-60px}
+.cx-table-wrap{display:flex;flex-direction:column;gap:12px}
+.cx-table{width:100%;border-collapse:collapse;font-size:15px;line-height:24px;color:#122729}
+.cx-table th,.cx-table td{padding:12px 10px;border-bottom:1px solid #d5dfe0;text-align:right;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-weight:400}
+.cx-table thead th{font-family:'Geist','Noto Sans TC',sans-serif;font-size:13px;line-height:20px;color:#41787d;border-bottom:1px solid #224c50;vertical-align:bottom}
+.cx-table th small,.cx-table td small{display:block;font-size:11px;color:#5f7274}
+.cx-table tbody th{text-align:left;font-family:'Geist','Noto Sans TC',sans-serif;font-weight:500}
+.cx-table thead th:first-child{text-align:left}
+.cx-table tr.is-pick{background:#f2f7f8}
+.cx-table tr.is-pick th{color:#224c50}
+.cx-table--text th,.cx-table--text td{text-align:left;font-family:'Geist','Noto Sans TC',sans-serif;font-size:15px;color:#4a5d5f}
+.cx-table--text tbody th{color:#122729;width:32%}
+.cx-table--text td:nth-child(2){color:#224c50;white-space:nowrap}
+.cx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:cxstep}
+.cx-steps li{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 24px 22px;background:#f2f7f8;border-radius:6px;counter-increment:cxstep}
+.cx-steps li::before{content:counter(cxstep,decimal-leading-zero);font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;color:#41787d}
+.cx-steps li:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:#73a0a5}
+.cx-steps b{font-size:17px;line-height:26px;font-weight:500;color:#122729}
+.cx-steps span{font-size:14px;line-height:22px;color:#4a5d5f}
+.cx-carbon{display:flex;flex-direction:column;gap:16px;padding:28px 32px;background:#f2f7f8;border-radius:6px}
+.cx-carbon-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+.cx-carbon-total{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:36px;line-height:44px;font-weight:300;color:#224c50}
+.cx-carbon-total small{margin-left:6px;font-size:16px}
+.cx-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cx-bars li{display:grid;grid-template-columns:72px minmax(0,1fr) 220px;align-items:center;gap:16px;font-size:14px;line-height:22px;color:#4a5d5f}
+.cx-bars i{display:block;height:14px;border-radius:3px;background:#41787d}
+.cx-bars b{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-weight:400;color:#122729}
+.cx-bars b small{margin-left:4px;font-size:12px;color:#5f7274}
+.cx-numlist{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:25px;color:#4a5d5f}
+.cx-numlist b{display:block;font-size:16px;line-height:26px;font-weight:500;color:#122729}
+.cx-pet{list-style:none;margin:0;padding:0;display:flex;border-radius:4px;overflow:hidden}
+.cx-pet li{display:flex;flex-direction:column;gap:2px;padding:10px 10px 8px;color:#122729}
+.cx-pet b{font-size:15px;line-height:22px;font-weight:500}
+.cx-pet span{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:16px;opacity:.8}
+.cx-grade-hero{display:flex}
+.cx-grade{box-sizing:border-box;width:100%;aspect-ratio:3/2;display:flex;flex-direction:column;gap:20px;padding:36px 40px 28px;background:#f2f7f8;border-radius:6px}
+.cx-grade-head{display:flex;flex-direction:column;gap:2px}
+.cx-grade-num{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:72px;line-height:80px;font-weight:300;color:#224c50}
+.cx-grade-num small{font-size:32px;margin-left:4px}
+.cx-grade-label{font-size:15px;line-height:24px;color:#4a5d5f}
+.cx-grade-scale{flex:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end}
+.cx-grade-scale li{height:var(--h);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:8px 2px;background:#d5dfe0;border-radius:3px 3px 0 0;box-sizing:border-box}
+.cx-grade-scale li.is-on{background:#224c50;color:#f2f7f8}
+.cx-grade-scale b{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:18px;line-height:24px;font-weight:500}
+.cx-grade-scale span{font-size:11px;line-height:14px;text-align:center;opacity:.85}
+.cx-grade-axis{display:flex;justify-content:space-between;font-size:12px;line-height:18px;color:#5f7274}
+</style>
 </head>
 <body>
 <div id="site">
@@ -1008,8 +1093,8 @@ body{overflow-x:hidden}
 </a>
 <a class="wk-card wk-card--empty" href="#page-case-cpc">
 <span class="wk-ph">圖片待補</span>
-<span class="wk-tags"></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-<span class="wk-text"><span class="wk-name">中油桃廠南門新建行政暨多功能綜合大樓</span></span>
+<span class="wk-tags"><span class="wk-tag wk-tag--fill">進行中</span><span class="wk-tag">桃園</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">中油桃廠南門新建行政暨多功能綜合大樓</span><span class="wk-services">低蘊含碳建築評估、環境模擬</span></span>
 </a>
 <a class="wk-card wk-card--wide" href="#page-case-sanchong">
 <img src="assets/works-card-sanchong.jpg" alt="三重公共服務園區" loading="lazy">
@@ -1031,10 +1116,10 @@ body{overflow-x:hidden}
 <span class="wk-tags"><span class="wk-tag wk-tag--fill">2024</span><span class="wk-tag">雲林</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">雲林環保局大樓</span><span class="wk-services">綠建築標章 鑽石級（進行中）</span></span>
 </a>
-<a class="wk-card wk-card--wide wk-card--empty" href="#page-case-tcbank">
-<span class="wk-ph">圖片待補</span>
-<span class="wk-tags"></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-<span class="wk-text"><span class="wk-name">台中商銀</span></span>
+<a class="wk-card wk-card--wide" href="#page-case-tcbank">
+<img src="assets/v3/scsb-hero.jpg" alt="上海商銀" loading="lazy" style="object-position: center 35%">
+<span class="wk-tags"><span class="wk-tag wk-tag--fill">2019</span><span class="wk-tag">台北</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">上海商銀</span><span class="wk-services">能源、光環境、風環境模擬</span></span>
 </a>
 <a class="wk-card wk-card--wide" href="#page-case-planwind">
 <img src="assets/v3/wind-indoor-plan.jpg" alt="室內平面風速分布模擬" loading="lazy" style="object-position: center 45%">
@@ -1046,11 +1131,11 @@ body{overflow-x:hidden}
 <span class="wk-tags"><span class="wk-tag wk-tag--fill">2020</span><span class="wk-tag">澎湖</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 <span class="wk-text"><span class="wk-name">澎湖北海遊客中心競圖</span><span class="wk-services">風環境模擬、室內通風</span></span>
 </a>
-<div class="wk-card wk-card--wide wk-card--empty" aria-label="競圖案例（待補）">
-<span class="wk-ph">圖片待補</span>
-<span class="wk-tags"></span>
-<span class="wk-text"><span class="wk-name">競圖案例（待補）</span></span>
-</div>
+<a class="wk-card wk-card--wide" href="#page-case-chiayi">
+<img src="assets/v3/chiayi-hero.jpg" alt="嘉義市圖書館競圖" loading="lazy">
+<span class="wk-tags"><span class="wk-tag wk-tag--fill">2026.01</span><span class="wk-tag">嘉義</span></span><span class="wk-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="wk-text"><span class="wk-name">嘉義市圖書館競圖</span><span class="wk-services">碳足跡、能源、風環境與熱舒適</span></span>
+</a>
 <div class="wk-card wk-card--wide wk-card--empty" aria-label="競圖案例（待補）">
 <span class="wk-ph">圖片待補</span>
 <span class="wk-tags"></span>
@@ -2310,7 +2395,7 @@ body{overflow-x:hidden}
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
 <nav class="cs-pager" aria-label="案例切換">
-<a href="#page-case-penghu" class="cs-pager-prev"><span>← 上一個案例</span>澎湖北海遊客中心競圖</a>
+<a href="#page-case-chiayi" class="cs-pager-prev"><span>← 上一個案例</span>嘉義市圖書館競圖</a>
 <a href="#page-works" class="cs-pager-all">所有實績</a>
 <a href="#page-case-qure" class="cs-pager-next"><span>下一個案例 →</span>組合式檢疫醫院 QurE</a>
 </nav>
@@ -2351,13 +2436,13 @@ body{overflow-x:hidden}
 </nav>
 </header>
 
-<!-- 案例頁（2026-11-30 新增）：QurE 組合式緊急部署檢疫醫院原型屋。頁首沿用版型 A 置中標題 -->
+<!-- 案例頁（2026-11-30 新增；2026-12-11 依 20200422 負壓病房設計總整理、整合版 126–136 頁充實） -->
 <section style="box-sizing: border-box; padding: 40px 120px 0; background: #ffffff; position: relative">
 <svg class="hs-path" width="285" height="120" viewBox="0 0 285 120" aria-hidden="true"><g fill="none" stroke="url(#hsLine)" stroke-width="1"><circle cx="335" cy="731.1" r="696.9"></circle></g><g class="hs-sun" style="--i: 0"><circle class="hs-glow" cx="67.4" cy="87.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="67.4" cy="87.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 1"><circle class="hs-glow" cx="138.0" cy="62.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="138.0" cy="62.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 2"><circle class="hs-glow" cx="210.8" cy="45.4" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="210.8" cy="45.4" r="5.5"></circle></g></svg>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 36px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 44px; line-height: 56px; font-weight: 300; letter-spacing: 0.06em; color: #122729; text-wrap: balance">QurE 組合式緊急部署檢疫醫院原型屋</h1>
 <span aria-hidden="true" style="width: 48px; height: 1px; margin: 4px 0; background: #224c50"></span>
-<p style="font-size: 16px; line-height: 28px; color: #4a5d5f; max-width: 760px; text-wrap: balance">組合式緊急部署檢疫醫院原型屋的負壓病房氣流模擬與感染控制研究。</p>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f; max-width: 760px; text-wrap: balance">以 CFD 模擬設計負壓病房的換氣與壓力分級，讓氣流由潔淨區流向污染區。</p>
 </div>
 </section>
 
@@ -2368,15 +2453,18 @@ body{overflow-x:hidden}
 <dl class="cs-info"><dt>時間</dt><dd>2020.04</dd><dt>地點</dt><dd>台南</dd><dt>委託單位</dt><dd>成功大學＆九典聯合建築師事務所</dd><dt>服務項目</dt><dd>負壓病房氣流模擬、感染控制研究</dd></dl>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
-<ul class="hc-list cs-points"><li>換氣設備細節擬定（吹出角度／風速風量／導向氣流）</li><li>感染控制與負壓設計：病房 −27.51 Pa、前室 −25.26 Pa</li><li>守護醫護人員健康</li></ul>
+<ul class="hc-list cs-points"><li>2020 年疫情初期，跨領域團隊打造可快速部署的組合式檢疫醫院原型屋</li><li>負壓分級設計：走廊 0 Pa、前室到病房逐級加大至 −27.51 Pa</li><li>以 CFD 擬定換氣設備細節：吹出角度、<span style="white-space: nowrap">風速風量與導向氣流</span></li><li>比較換氣方式對咳嗽飛沫的排除效果，<span style="white-space: nowrap">守護醫護人員健康</span></li></ul>
 </div>
 </div>
 </div>
 </section>
-
-<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 40px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">分析成果</h2>
-<div class="cs-gallery"><div class="v3-ph cs-fig cs-fig--wide" style="aspect-ratio: 3 / 1">待補圖片｜負壓病房氣流模擬</div></div>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">設計分析</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">負壓病房：讓空氣只往一個方向流動</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">負壓隔離病房的關鍵，是讓空氣從潔淨區流向污染區，並在病患附近就地排出。以 CFD 模擬檢視病房單元的氣流與壓力分布，協助設計團隊擬定換氣設備的位置、<span style="white-space: nowrap">風量與吹出角度。</span></p></header>
+<div class="rw-feature cx-flat" data-ix><figure class="rw-feature-fig"><img src="assets/v3/qure-concept-section.jpg" alt="QurE 設計概念剖面：抬高的地板下方配置給排水，屋頂層設置空調與電力系統" loading="lazy"><figcaption class="sm-cap">QurE 設計概念剖面（圖：QurE-Team 成大聯合團隊）</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">原型屋設計</p><h3>可快速組裝、移動部署的病房單元</h3><p>2020 年疫情初期，成大跨領域團隊打造可緊急部署的檢疫醫院原型屋 QurE。病房以模組化構件組成，抬高的地板下方配置給排水管線，屋頂層集中設置空調出風／回風、電力系統與雙層屋頂，可依需求快速組裝與移動部署。</p></div></div><div class="rw-feature cx-rev cx-narrow" data-ix><figure class="rw-feature-fig"><div class="rw-marked"><img src="assets/v3/qure-pressure.png" alt="病房單元靜壓分布：走廊 0 Pa、前室 1 −5.15 Pa、前室 2 −25.26 Pa、病房 −27.51 Pa、廁所 −27.80 Pa" loading="lazy"><span class="cx-label" style="left: 22.5%; top: 32%">病房<b>−27.51 Pa</b></span><span class="cx-label" style="left: 42.4%; top: 56%">前室 2<b>−25.26 Pa</b></span><span class="cx-label" style="left: 64%; top: 63%">廁所<b>−27.80 Pa</b></span><span class="cx-label" style="left: 42%; top: 74.5%">前室 1<b>−5.15 Pa</b></span><span class="cx-label" style="left: 19.5%; top: 76.5%">走廊<b>0 Pa</b></span></div><figcaption class="sm-cap">病房單元靜壓分布</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">負壓分級</p><h3>由走廊到病房，逐級加大負壓</h3><div class="rw-stat"><p class="rw-stat-num">−27.51<small>Pa</small></p><p class="rw-stat-label">病房相對走廊的壓差</p></div><ul class="cx-cascade" aria-label="各空間靜壓"><li><span>走廊</span><i style="width: 1.5%"></i><b>0 Pa</b></li><li><span>前室 1</span><i style="width: 18.5%"></i><b>−5.15</b></li><li><span>前室 2</span><i style="width: 90.9%"></i><b>−25.26</b></li><li><span>病房</span><i style="width: 99%"></i><b>−27.51</b></li><li><span>廁所</span><i style="width: 100%"></i><b>−27.80</b></li></ul><p>床頭下方抽風（450 CMH）、床尾天花入風（350 CMH），讓病患呼出的空氣就近被帶走；全室總排風 550 CMH 大於總送風 450 CMH，即使開關門也能維持負壓與氣流方向。</p></div></div><div class="cx-block" data-ix><div class="cx-block-head"><p class="sm-case-tag">氣流模擬</p><h3>氣流由潔淨區流入，最後從衛浴區排出</h3><p>檢視病房單元的氣流方向與風速，確認空氣由前室（準備區）流向病房（污染區），並比較前室配置對換氣的影響：開口位置與家具配置（如離地的洗手台、貼地的櫥櫃）都會大幅改變室內氣流。</p></div><div class="cx-figs" style="--n: 2"><figure><img src="assets/v3/qure-airflow-3d.jpg" alt="病房單元氣流向量：氣流由潔淨區流入，最後流至衛浴區排出" loading="lazy"><figcaption class="sm-cap">病房單元氣流向量</figcaption></figure><figure><img src="assets/v3/qure-airflow-stream.jpg" alt="病房內氣流流線：由天花入風，經病床由床頭附近抽風口排出" loading="lazy"><figcaption class="sm-cap">病房內氣流流線</figcaption></figure></div><div class="cx-figs" style="--n: 2"><figure><img src="assets/v3/qure-velocity-plan.jpg" alt="離地 1.5 公尺風速分布平面" loading="lazy"><figcaption class="sm-cap">風速分布（離地 1.5 m）</figcaption></figure><figure><img src="assets/v3/qure-sve6-plan.jpg" alt="離地 1.5 公尺空氣餘命 SVE6 分布平面" loading="lazy"><figcaption class="sm-cap">空氣餘命 SVE6 分布（離地 1.5 m）：數值越低，空氣越快被排出</figcaption></figure></div></div><div class="cx-block" data-ix><div class="cx-block-head"><p class="sm-case-tag">感染控制研究</p><h3>比較換氣方式，評估咳嗽飛沫的排除</h3><p>模擬病患咳嗽（每秒 7 公升、噴出風速約 10 m/s、粒徑 30 µm）後 10 秒內的飛沫擴散，並以空氣餘命（SVE6）比較不同入風方式：導向式換氣重點排除污染物、補入潔淨空氣；混合式換氣則讓污染物在室內稀釋後排出。結果作為換氣設備吹出角度與風量的設計依據。</p></div><div class="cx-figs cx-figs--legend" style="--n: 3"><figure><img src="assets/v3/qure-case-horizontal.jpg" alt="導向式換氣、入風口水平出風時的空氣餘命剖面" loading="lazy"><figcaption class="sm-cap">導向式換氣｜水平出風</figcaption></figure><figure><img src="assets/v3/qure-case-down15.jpg" alt="導向式換氣、入風口向下 15 度出風時的空氣餘命剖面" loading="lazy"><figcaption class="sm-cap">導向式換氣｜向下 15° 出風</figcaption></figure><figure><img src="assets/v3/qure-case-mixing.jpg" alt="混合式換氣的空氣餘命剖面" loading="lazy"><figcaption class="sm-cap">混合式換氣</figcaption></figure><img class="cx-vlegend" src="assets/v3/qure-sve6-legend.png" alt="空氣餘命 SVE6 色階：0 至 2.0" loading="lazy"></div></div>
+</section>
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 40px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">設計準則</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從規範與文獻，到可落地的設計細節</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">整理疾管署《負壓隔離病房標準作業手冊》與 ASHRAE 等文獻，轉化為設計團隊可直接檢核的項目。</p></header>
+<div class="cx-cards" style="--n: 3" data-ix-stagger><div class="rw-prog-col"><h3>氣流方向</h3><ul><li>潔淨區流向污染區：室外 → 病房走廊 → 前室 → 病室</li><li>排氣口設在病床附近低處，<span style="white-space: nowrap">進氣口設在病床對角高處</span></li><li>排出室外的空氣須經 HEPA 濾網</li><li>病室與外界壓差以 8 Pa 為佳，<span style="white-space: nowrap">可承受開關門的氣壓變動</span></li></ul></div><div class="rw-prog-col"><h3>換氣與舒適</h3><ul><li>換氣次數：病室每小時 8～12 次、<span style="white-space: nowrap">前室 6 次</span></li><li>病床附近風速 0.5 m/s 以下，<span style="white-space: nowrap">兼顧病患舒適</span></li><li>進氣相對濕度 50～60%，<span style="white-space: nowrap">氣溫建議 25～27°C</span></li><li>空調控制開關設於病室以外的空間</li></ul></div><div class="rw-prog-col"><h3>空間與材料</h3><ul><li>前室作為換裝、消毒與負壓緩衝空間，可容納 2 位醫護人員與 1 張病床</li><li>除下方門縫外避免其他開口，<span style="white-space: nowrap">減少突然關門造成的渦流</span></li><li>減少建材接縫與鑽孔，選用耐磨、耐酸鹼、<span style="white-space: nowrap">抗紫外線的材料</span></li><li>管線集中由氣密介面板通往外部，<span style="white-space: nowrap">降低洩漏風險</span></li></ul></div></div>
 </section>
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
@@ -2422,7 +2510,7 @@ body{overflow-x:hidden}
 </nav>
 </header>
 
-<!-- 案例頁（2026-11-30 新增）：東海路思義教堂熱環境改善。頁首沿用版型 A 置中標題 -->
+<!-- 案例頁（2026-11-30 新增；2026-12-11 依整合版 109–120 頁充實） -->
 <section style="box-sizing: border-box; padding: 40px 120px 0; background: #ffffff; position: relative">
 <svg class="hs-path" width="285" height="120" viewBox="0 0 285 120" aria-hidden="true"><g fill="none" stroke="url(#hsLine)" stroke-width="1"><circle cx="335" cy="731.1" r="696.9"></circle></g><g class="hs-sun" style="--i: 0"><circle class="hs-glow" cx="67.4" cy="87.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="67.4" cy="87.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 1"><circle class="hs-glow" cx="138.0" cy="62.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="138.0" cy="62.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 2"><circle class="hs-glow" cx="210.8" cy="45.4" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="210.8" cy="45.4" r="5.5"></circle></g></svg>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 36px; border-bottom: 1px solid #d5dfe0">
@@ -2434,20 +2522,34 @@ body{overflow-x:hidden}
 
 <section style="box-sizing: border-box; padding: 64px 120px 96px; background: #ffffff">
 <div class="cs-intro">
-<figure class="cs-hero"><img src="assets/works-card-luce.jpg" alt="東海路思義教堂熱環境改善"></figure>
+<figure class="cs-hero"><img src="assets/works-card-luce.jpg" alt="東海路思義教堂"></figure>
 <div class="cs-side">
 <dl class="cs-info"><dt>時間</dt><dd>2015.01</dd><dt>地點</dt><dd>台中</dd><dt>委託單位</dt><dd>東海大學</dd><dt>服務項目</dt><dd>環境模擬、人體熱舒適、現場實測</dd></dl>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
-<ul class="hc-list cs-points"><li>恢復陳其寬建築師原始設計</li><li>浮力通風與風力通風結合</li><li>室內熱負荷模擬分析</li><li>空調設備出風量及角度建議</li><li>熱顯像儀表面溫度量測</li></ul>
+<ul class="hc-list cs-points"><li>現場勘查確認原始自然通風路徑被阻斷的原因</li><li>恢復陳其寬建築師原始設計，<span style="white-space: nowrap">結合浮力通風與風力通風</span></li><li>模擬頂部開口形式與室內溫度：自然通風時室內降溫 2°C 以上</li><li>研究空調設備的出風量與出風角度</li></ul>
 </div>
 </div>
 </div>
 </section>
-
-<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 40px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">分析成果</h2>
-<div class="cs-gallery"><figure class="cs-fig"><img src="assets/v3/luce-structure-photo.png" alt="教堂結構實景與量測點" loading="lazy"><figcaption>結構表面量測（實景）</figcaption></figure><figure class="cs-fig"><img src="assets/v3/luce-structure-thermal.png" alt="教堂結構熱顯像" loading="lazy"><figcaption>結構表面量測（熱顯像）</figcaption></figure><div class="v3-ph cs-fig cs-fig--wide" style="aspect-ratio: 3 / 1">待補圖片｜浮力通風剖面與室內熱負荷模擬</div></div>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">現場勘查</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">找出自然通風被阻斷的原因</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">陳其寬建築師的原始設計，讓外氣從底部東西兩側的百葉進入、熱空氣由頂部開口排出。現場勘查與量測發現，這條通風路徑在多年使用後已被阻斷。</p></header>
+<div class="cx-figs cx-figs--crop" style="--n: 4"><figure><img src="assets/v3/luce-site-louver.jpg" alt="教堂頂部開口內側，原本的百葉已被封閉" loading="lazy"><figcaption class="sm-cap">頂部開口被封閉</figcaption></figure><figure><img src="assets/v3/luce-site-shutter.jpg" alt="教堂頂部的百葉窗長期關閉" loading="lazy"><figcaption class="sm-cap">頂部百葉窗長期關閉</figcaption></figure><figure><img src="assets/v3/luce-site-window.jpg" alt="教堂底部開口後來加設的窗戶" loading="lazy"><figcaption class="sm-cap">底部開口加設窗戶</figcaption></figure><figure><img src="assets/v3/luce-site-blocked.jpg" alt="室內家具與裝修擋住底部入風口" loading="lazy"><figcaption class="sm-cap">室內裝修阻擋入風</figcaption></figure></div><div class="cx-block" data-ix><div class="cx-block-head"><p class="sm-case-tag">現場量測</p><h3>量測溫濕度、風速與結構表面溫度</h3><p>以風速計、溫濕度計、黑球溫度計與移動式氣象站，在離地 30、150、1185 公分等高度架設測點，並以煙霧產生器確認氣流路徑、以熱顯像儀量測混凝土結構的表面溫度，<span style="white-space: nowrap">作為模擬的校核依據。</span></p></div><div class="cx-figs" style="--n: 2; max-width: 760px"><figure><img src="assets/v3/luce-structure-photo.png" alt="教堂結構實景與量測點" loading="lazy"><figcaption class="sm-cap">結構表面量測（實景）</figcaption></figure><figure><img src="assets/v3/luce-structure-thermal.png" alt="教堂結構熱顯像" loading="lazy"><figcaption class="sm-cap">結構表面量測（熱顯像）</figcaption></figure></div></div>
+</section>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">模擬分析</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">恢復浮力通風與風力通風</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">以 CFD 模擬比較頂部開口形式與室內溫度，評估恢復原始設計的降溫效果，並進一步研究空調的出風角度與吹出風速。</p></header>
+<div class="rw-feature cx-flat" data-ix><figure class="rw-feature-fig"><img src="assets/v3/luce-ventilation-concept.png" alt="通風策略示意：迎風被量體抬升，頂部形成負壓；室內熱空氣上升由頂部排出，底部百葉引入外氣" loading="lazy"><figcaption class="sm-cap">通風策略：風力通風＋浮力通風</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">通風策略</p><h3>風壓與浮力，一起把熱氣帶走</h3><p>夏季風主要來自南、北向。教堂的雙曲面量體把迎面的風往上抬，在頂部開口形成負壓（風力通風）；室內熱空氣上升，也會從頂部排出（浮力通風）。兩者結合，讓底部百葉引入的外氣持續流過座位區。</p></div></div><div class="cx-block" data-ix><div class="cx-block-head"><p class="sm-case-tag">開口形式模擬</p><h3>比較頂部開口形式，找出通風量最好的做法</h3><p>建立頂部開口的三種形式，比較通過開口的通風量與風速分布，作為恢復頂部開口的設計參考。</p></div><div class="cx-figs cx-figs--legend" style="--n: 3"><figure><img src="assets/v3/luce-opening-original.jpg" alt="原設計頂部開口的風速分布" loading="lazy"><figcaption class="sm-cap">原設計</figcaption></figure><figure><img src="assets/v3/luce-opening-case1.jpg" alt="方案一頂部開口的風速分布" loading="lazy"><figcaption class="sm-cap">方案一</figcaption></figure><figure><img src="assets/v3/luce-opening-case2.jpg" alt="方案二頂部開口的風速分布" loading="lazy"><figcaption class="sm-cap">方案二</figcaption></figure><img class="cx-vlegend" src="assets/v3/luce-opening-legend.jpg" alt="風速色階：0 至 1.0 m/s" loading="lazy"></div></div><div class="rw-shade" data-ix>
+<div class="rw-shade-head">
+<div class="rw-feature-text"><p class="sm-case-tag">室內溫度模擬</p><h3>恢復自然通風，室內降溫 2°C 以上</h3><p>比較教堂室內剖面的溫度分布：恢復底部入風與頂部排氣後，外氣沿座位區流入、熱空氣由頂部排出，<span style="white-space: nowrap">座位區明顯降溫。</span></p></div>
+<div class="rw-stats"><div class="rw-stat"><p class="rw-stat-num">−2<small>°C</small></p><p class="rw-stat-label">自然通風時室內降溫（以上）</p></div></div>
+</div>
+<div class="rw-shade-pair cx-pair-legend">
+<figure class="rw-shade-card"><img src="assets/v3/luce-temp-before.jpg" alt="未開啟自然通風時的室內剖面溫度分布，座位區上方偏熱" loading="lazy"><figcaption><span class="rw-shade-tag">通風路徑受阻</span><b>熱空氣滯留室內</b></figcaption></figure>
+<span class="rw-shade-arrow" aria-hidden="true">→</span>
+<figure class="rw-shade-card"><img src="assets/v3/luce-temp-after.jpg" alt="恢復自然通風後的室內剖面溫度分布，整體溫度下降" loading="lazy"><figcaption><span class="rw-shade-tag rw-shade-tag--after">恢復自然通風</span><b>室內降溫 2°C 以上</b></figcaption></figure>
+<img class="cx-vlegend" src="assets/v3/luce-temp-legend.jpg" alt="溫度色階：25 至 30°C" loading="lazy">
+</div>
+</div>
 </section>
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
@@ -2563,31 +2665,43 @@ body{overflow-x:hidden}
 </nav>
 </header>
 
-<!-- 案例頁（2026-11-30 新增）：中油桃廠南門新建行政暨多功能綜合大樓。頁首沿用版型 A 置中標題 -->
+<!-- 案例頁（2026-11-30 新增；2026-12-11 依 20261126 桃廠南門 低蘊含碳＆環境模擬作業說明充實，進行中） -->
 <section style="box-sizing: border-box; padding: 40px 120px 0; background: #ffffff; position: relative">
 <svg class="hs-path" width="285" height="120" viewBox="0 0 285 120" aria-hidden="true"><g fill="none" stroke="url(#hsLine)" stroke-width="1"><circle cx="335" cy="731.1" r="696.9"></circle></g><g class="hs-sun" style="--i: 0"><circle class="hs-glow" cx="67.4" cy="87.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="67.4" cy="87.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 1"><circle class="hs-glow" cx="138.0" cy="62.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="138.0" cy="62.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 2"><circle class="hs-glow" cx="210.8" cy="45.4" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="210.8" cy="45.4" r="5.5"></circle></g></svg>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 36px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 44px; line-height: 56px; font-weight: 300; letter-spacing: 0.06em; color: #122729; text-wrap: balance">中油桃廠南門新建行政暨多功能綜合大樓</h1>
 <span aria-hidden="true" style="width: 48px; height: 1px; margin: 4px 0; background: #224c50"></span>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f; max-width: 760px; text-wrap: balance">低蘊含碳評估與環境模擬，陪同設計團隊從基本設計走到細部設計。</p>
 </div>
 </section>
 
 <section style="box-sizing: border-box; padding: 64px 120px 96px; background: #ffffff">
 <div class="cs-intro">
-<figure class="cs-hero"><div class="v3-ph" style="aspect-ratio: 3 / 2">待補圖片｜案例照片或模擬圖</div></figure>
+<figure class="cs-hero cx-grade-hero"><div class="cx-grade" role="img" aria-label="低蘊含碳建築標章分級：本案初估減碳 23.8%，達 1+ 級">
+<div class="cx-grade-head"><p class="sm-case-tag">低蘊含碳建築標章（LEBR）初估</p><p class="cx-grade-num">23.8<small>%</small></p><p class="cx-grade-label">減碳率，高於 1+ 級 20% 門檻</p></div>
+<ol class="cx-grade-scale"><li class="" style="--h: 28%"><b>7</b><span>≤ −20%</span></li><li class="" style="--h: 37%"><b>6</b><span>−20～−10%</span></li><li class="" style="--h: 46%"><b>5</b><span>−10～3%</span></li><li class="" style="--h: 55%"><b>4</b><span>3～8%</span></li><li class="" style="--h: 64%"><b>3</b><span>8～12%</span></li><li class="" style="--h: 73%"><b>2</b><span>12～16%</span></li><li class="" style="--h: 82%"><b>1</b><span>16～20%</span></li><li class="is-on" style="--h: 91%"><b>1+</b><span>&gt; 20%</span></li></ol><p class="cx-grade-axis"><span>碳排增加</span><span>減碳率</span><span>碳排減少</span></p></div></figure>
 <div class="cs-side">
-<dl class="cs-info"><dt>時間</dt><dd><span class="cs-pending">待補</span></dd><dt>地點</dt><dd><span class="cs-pending">待補</span></dd><dt>委託單位</dt><dd><span class="cs-pending">待補</span></dd><dt>服務項目</dt><dd><span class="cs-pending">待補</span></dd></dl>
+<dl class="cs-info"><dt>時間</dt><dd>進行中</dd><dt>地點</dt><dd>桃園</dd><dt>委託單位</dt><dd>宗邁建築師事務所</dd><dt>服務項目</dt><dd>低蘊含碳建築評估、環境模擬</dd></dl>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
-<div class="v3-ph" style="min-height: 120px">待補｜案例說明與成果數據</div>
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案方向</h2>
+<ul class="hc-list cs-points"><li>低蘊含碳初估減碳約 23.8%，高於 1+ 級 20% 門檻</li><li>整理使用單位意見，轉化為可由模擬回應的設計議題</li><li>涵蓋室外風、熱舒適、日射與反射、室內通風、<span style="white-space: nowrap">光環境與建築聲學</span></li><li>基本設計先定位置與策略，<span style="white-space: nowrap">細部設計再以確定規格複核</span></li></ul>
 </div>
 </div>
 </div>
 </section>
-
-<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 40px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">分析成果</h2>
-<div class="cs-gallery"><div class="v3-ph cs-fig cs-fig--wide" style="aspect-ratio: 3 / 1">待補圖片｜分析成果圖</div></div>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">低蘊含碳評估</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">目前減碳約 23.8%，高於 1+ 級門檻</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">低蘊含碳建築標章（LEBR）評估建材生產運輸、施工、更新修繕與拆除廢棄的碳足跡，以設計案與基準案比較減碳率，分為 1+ 至 7 級。本案已納入最新景觀圖說檢討，減碳約 23.8%，<span style="white-space: nowrap">尚有餘裕。</span></p></header>
+<div class="cx-cards" style="--n: 3" data-ix-stagger><div class="rw-prog-col"><h3>主結構</h3><ul><li>檢討構造類別、<span style="white-space: nowrap">跨距變化與形狀係數</span></li><li>減碳重點：低碳構造、柱距均勻、<span style="white-space: nowrap">量體方正</span></li></ul></div><div class="rw-prog-col"><h3>非主結構</h3><ul><li>外牆外裝、外窗、帷幕、內隔間、<span style="white-space: nowrap">室內與戶外地坪</span></li><li>減碳重點：選用低碳、<span style="white-space: nowrap">低維護的材料</span></li></ul></div><div class="rw-prog-col"><h3>後續作業</h3><ul><li>主結構已大致確定</li><li>待粉刷表完成後，<span style="white-space: nowrap">再詳細檢討室內地坪的選用</span></li></ul></div></div>
+</section>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">環境模擬規劃</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">把使用單位的需求，轉成可以模擬回答的問題</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">依各部門的需求確認與意見回饋，整理出可由環境模擬回應的項目，<span style="white-space: nowrap">讓設計討論有數據可依。</span></p></header>
+<div class="cx-block cx-flat" data-ix><div class="cx-block-head"><p class="sm-case-tag">需求對應</p><h3>使用單位意見 × 模擬項目</h3></div><div class="cx-table-wrap"><table class="cx-table cx-table--text">
+<thead><tr><th scope="col">使用單位的需求</th><th scope="col">對應的模擬</th><th scope="col">檢討方式</th></tr></thead>
+<tbody><tr><th scope="row">戶外咖啡廳夏天酷熱、冬天嚴寒</th><td>戶外熱舒適、室外風</td><td>比較夏季遮蔭與涼季擋風，提出座位與遮蔽位置</td></tr><tr><th scope="row">東側街道種植高大喬木</th><td>室外風、熱舒適</td><td>確認喬木種植後的風速與熱舒適</td></tr><tr><th scope="row">吸菸區該設在哪裡</th><td>室外風</td><td>由風場找出風速適中、不會吹向入口與進氣口的候選位置</td></tr><tr><th scope="row">太陽能板、帷幕與遮板的反光</th><td>日照反射</td><td>以代表日與時刻追蹤反射方向與可能落點</td></tr><tr><th scope="row">垃圾處理室、樣品儲藏室異味</th><td>室外風</td><td>檢討排氣口位置與倒灌，室內由機械排氣處理</td></tr><tr><th scope="row">可調光玻璃的透光率</th><td>光環境</td><td>比較透光、遮光兩種狀態的採光與眩光</td></tr><tr><th scope="row">集會堂舞台、階梯座位與內裝</th><td>建築聲學</td><td>建立聲學模型，檢討迴響時間與語音清晰度</td></tr></tbody></table></div></div><div class="cx-cards" style="--n: 3" data-ix-stagger><div class="rw-prog-col"><h3>基地與室外風</h3><ul><li>基地環境潛力：全年代表季節風向、日照、<span style="white-space: nowrap">溫度</span></li><li>行人風環境、<span style="white-space: nowrap">高樓風與角隅強風</span></li><li>排氣口倒灌、<span style="white-space: nowrap">熱堆積與吸菸區區位</span></li></ul></div><div class="rw-prog-col"><h3>熱舒適與日射</h3><ul><li>主要動線、停留區與戶外咖啡廳的體感溫度（PET）</li><li>立面與屋頂日射分布、<span style="white-space: nowrap">遮陽效益</span></li><li>太陽能板、<span style="white-space: nowrap">帷幕與遮板的日照反射</span></li></ul></div><div class="rw-prog-col"><h3>室內環境</h3><ul><li>代表空間（1 樓大廳）的通風量與換氣效率</li><li>自然採光（sDA、<span style="white-space: nowrap">ASE）與眩光</span></li><li>集會堂、階梯講堂的迴響時間與語音清晰度</li></ul></div></div>
+</section>
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 40px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案進程</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">持續進行中：基本設計定位置與策略，細部設計確認規格</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">本案進行中。每個議題走同一套流程：確認條件 → 模擬原設計 → 標出問題 → 方案比較 → 提出建議，<span style="white-space: nowrap">由設計團隊判斷與落實。</span></p></header>
+<div class="rw-prog" data-ix-stagger><div class="rw-prog-col rw-prog-col--feature"><h3><span class="rw-prog-icon" aria-hidden="true"></span>專案特色</h3><ul><li>行政暨多功能綜合大樓，含集會堂、階梯講堂、<span style="white-space: nowrap">幼兒園等多元空間</span></li><li>低蘊含碳建築標章目標 1+ 級</li><li>使用單位意見直接轉化為模擬議題</li></ul></div><div class="rw-prog-col rw-prog-col--done"><h3><span class="rw-prog-icon" aria-hidden="true"></span>已完成的分析</h3><ul><li>低蘊含碳初估：<span style="white-space: nowrap">減碳約 23.8%</span></li><li>彙整使用單位意見，<span style="white-space: nowrap">對應模擬項目</span></li><li>訂定模擬範圍、<span style="white-space: nowrap">作業流程與共同原則</span></li></ul></div><div class="rw-prog-col rw-prog-col--next"><h3><span class="rw-prog-icon" aria-hidden="true"></span>後續分析</h3><ul><li>基本設計：開窗、排氣口、遮陽、植栽與吸菸區的位置與策略建議</li><li>細部設計：以確定的規格複核通風、眩光、<span style="white-space: nowrap">日照反射與熱舒適</span></li><li>集會堂與階梯講堂的建築聲學分析</li><li>依粉刷表詳細檢討室內地坪的低碳選材</li></ul></div></div>
 </section>
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
@@ -2647,7 +2761,7 @@ body{overflow-x:hidden}
 <div class="cs-intro">
 <figure class="cs-hero"><img src="assets/works-card-sanchong.jpg" alt="新北市三重公共服務園區暨周邊景觀整備計畫"></figure>
 <div class="cs-side">
-<dl class="cs-info"><dt>時間</dt><dd>2022.10</dd><dt>地點</dt><dd>新北</dd><dt>委託單位</dt><dd>禾拓景觀設計顧問</dd><dt>服務項目</dt><dd>風環境模擬、人體熱舒適、實際量測</dd></dl>
+<dl class="cs-info"><dt>時間</dt><dd>2022.10～2025.10</dd><dt>地點</dt><dd>新北</dd><dt>委託單位</dt><dd>禾拓景觀設計顧問</dd><dt>服務項目</dt><dd>風環境模擬、人體熱舒適、實際量測</dd></dl>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
 <ul class="hc-list cs-points"><li>實地量測搭配 CFD 模擬：量測確認模擬設定，模擬比較各設計方案</li><li>移除花台、順平鋪面：公園中央風速提升約 50%（0.81 → 1.19 m/s）</li><li>移除矮牆、減少風廊阻礙：中央風廊風速提升約 80%（0.55 → 0.98 m/s）</li><li>活動與停等空間增植喬木：樹蔭區域體感溫度降低 8.4°C</li><li>2022、2025 改善前後實測：體感溫度最高降低 5.6°C（49.9 → 44.3°C）</li></ul>
@@ -2656,6 +2770,10 @@ body{overflow-x:hidden}
 </div>
 </section>
 
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">計畫範圍</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">三個區塊，一起改善三重門戶的步行環境</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">透過景觀動線改善、綠帶系統整合、步行環境品質提升與閒置空間活化，<span style="white-space: nowrap">重新形塑三重門戶意象。</span></p></header>
+<div class="rw-feature cx-flat" data-ix><figure class="rw-feature-fig"><img src="assets/v3/sanchong-area-map.png" alt="計畫範圍圖：三重公共服務園區、既有公園與北側綜合體育園區" loading="lazy"><figcaption class="sm-cap">計畫範圍（圖：禾拓景觀設計顧問）</figcaption></figure><div class="rw-feature-text"><h3>三重公共服務園區暨周邊景觀整備</h3><ol class="cx-numlist"><li><b>公共服務園區及周邊環境優化</b>圍牆改善、綠廊營造、移除不必要的公共設施、拓寬人行道</li><li><b>既有公園環境改善及空間活化</b>提升公園空間活化與自明性，打造青創、假日市集空間</li><li><b>北側綜合體育園區空間優化</b>園區與綠地系統整合串接、閒置公共空間活化利用</li></ol></div></div><div class="cx-figs cx-figs--crop" style="--n: 3"><figure><img src="assets/v3/sanchong-area-1.jpg" alt="三重公共服務園區周邊街道空拍" loading="lazy"><figcaption class="sm-cap">① 公共服務園區及周邊</figcaption></figure><figure><img src="assets/v3/sanchong-area-2.jpg" alt="既有公園空拍" loading="lazy"><figcaption class="sm-cap">② 既有公園</figcaption></figure><figure><img src="assets/v3/sanchong-area-3.jpg" alt="北側綜合體育園區空拍" loading="lazy"><figcaption class="sm-cap">③ 北側綜合體育園區</figcaption></figure></div>
+</section>
 <section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 40px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">分析成果</h2>
 <!-- 2026-12-09 依期末報告（20251126b 三重公共服務園區實地量測與CFD模擬分析）補充；「實測與模擬」兩張卡與「改善前後實測比對」從建築環境模擬頁搬來 -->
@@ -2690,6 +2808,11 @@ body{overflow-x:hidden}
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><img src="assets/v3/sanchong-ir-paving-photo.jpg" alt="硬鋪面現場照片" loading="lazy" style="width: 100%; height: auto; display: block"><img src="assets/v3/sanchong-ir-paving-thermal.jpg" alt="硬鋪面紅外線熱影像，顏色越紅表面溫度越高" loading="lazy" style="width: 100%; height: auto; display: block"></div><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">硬鋪面：日照處 54.5°C，陰影處 39.0°C</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><img src="assets/v3/sanchong-ir-grass-photo.jpg" alt="草地現場照片" loading="lazy" style="width: 100%; height: auto; display: block"><img src="assets/v3/sanchong-ir-grass-thermal.jpg" alt="草地紅外線熱影像，顏色越紅表面溫度越高" loading="lazy" style="width: 100%; height: auto; display: block"></div><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">草地：日照處 37.0°C，陰影處 34.5°C</figcaption></figure></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; color: #122729">體感溫度：生理等效溫度（PET）</h3><p style="font-size: 16px; line-height: 28px; color: #4a5d5f; text-wrap: pretty">影響熱舒適的因子包含風速、溫度、輻射（太陽與周邊牆面）、濕度，以及人的著衣量與活動量。生理等效溫度（PET）把這些複雜的戶外條件，換算成「人在典型室內會感受到的溫度」，讓不同設計方案可以用同一把尺<span style="white-space: nowrap">比較。</span></p></header>
+<ol class="cx-pet" aria-label="台灣地區 PET 熱感受分級"><li style="flex: 12; background: #5b7fb8"><b>寒冷</b><span>&lt; 16.4</span></li><li style="flex: 14; background: #86a8d4"><b>微冷</b><span>16.4</span></li><li style="flex: 9; background: #b7d3e6"><b>涼</b><span>22.5</span></li><li style="flex: 17; background: #a8cf8e"><b>舒適</b><span>25.4</span></li><li style="flex: 10; background: #f2d27a"><b>暖</b><span>31.2</span></li><li style="flex: 16; background: #ec9a5b"><b>微熱</b><span>34.0</span></li><li style="flex: 12; background: #d9614a"><b>炎熱</b><span>39.8</span></li></ol>
+<p class="cx-note">PET 熱感受分級與門檻（°C），參考 Lin, T.P.（2015）台灣地區戶外熱舒適研究。</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
 <header style="display: flex; flex-direction: column; gap: 8px"><h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; color: #122729">設計前 vs 完工後模擬</h3><p style="font-size: 16px; line-height: 28px; color: #4a5d5f; text-wrap: pretty">以盛行東風為條件，依設計前與完工後的鋪面與植栽配置分別模擬，比較風速、溫度與相對濕度的分布。移除花台與矮牆後，風廊更通暢，部分區域的<span style="white-space: nowrap">體感溫度可降低 5°C 以上。</span></p></header>
 <div style="display: flex; flex-direction: column; gap: 12px"><h4 style="font-size: 16px; line-height: 24px; font-weight: 500; color: #224c50">風速分布</h4><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/sanchong-sim-wind-before.jpg" alt="風速分布模擬－設計前" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">設計前</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/sanchong-sim-wind-after.jpg" alt="風速分布模擬－完工後" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">完工後</figcaption></figure></div></div>
 <div style="display: flex; flex-direction: column; gap: 12px"><h4 style="font-size: 16px; line-height: 24px; font-weight: 500; color: #224c50">溫度分布</h4><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/sanchong-sim-temp-before.jpg" alt="溫度分布模擬－設計前" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">設計前</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/sanchong-sim-temp-after.jpg" alt="溫度分布模擬－完工後" loading="lazy" style="width: 100%; height: auto; display: block"><figcaption style="font-size: 13px; line-height: 20px; color: #5f7274">完工後</figcaption></figure></div></div>
@@ -2697,6 +2820,8 @@ body{overflow-x:hidden}
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; background: #f2f7f8; border-radius: 6px; gap: 12px"><div><h4 style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">中山藝術公園</h4><p style="font-size: 14px; line-height: 22px; color: #4a5d5f">移除花台、順平鋪面，配合盛行東風創造風廊</p></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><div><p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 36px; line-height: 44px; font-weight: 300; color: #224c50">+50<span style="margin-left: 4px; font-size: 20px">%</span></p><p style="font-size: 14px; line-height: 22px; color: #4a5d5f">風速｜公園中央 0.81 → 1.19 m/s</p></div><div><p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 36px; line-height: 44px; font-weight: 300; color: #224c50">−0.7<span style="margin-left: 4px; font-size: 20px">°C</span></p><p style="font-size: 14px; line-height: 22px; color: #4a5d5f">體感溫度｜44.9 → 44.2°C</p></div></div></div>
 <div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; background: #f2f7f8; border-radius: 6px; gap: 12px"><div><h4 style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">聯合醫院南側</h4><p style="font-size: 14px; line-height: 22px; color: #4a5d5f">移除矮牆，減少風廊阻礙</p></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><div><p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 36px; line-height: 44px; font-weight: 300; color: #224c50">+80<span style="margin-left: 4px; font-size: 20px">%</span></p><p style="font-size: 14px; line-height: 22px; color: #4a5d5f">風速｜道路中央 0.55 → 0.98 m/s</p></div><div><p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 36px; line-height: 44px; font-weight: 300; color: #224c50">−0.7<span style="margin-left: 4px; font-size: 20px">°C</span></p><p style="font-size: 14px; line-height: 22px; color: #4a5d5f">體感溫度｜45.5 → 44.8°C</p></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; background: #f2f7f8; border-radius: 6px; gap: 12px"><div><h4 style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">三重區公所</h4><p style="font-size: 14px; line-height: 22px; color: #4a5d5f">移除花台、矮牆等擋風設施（公所西側停車空間）</p></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><div><p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 36px; line-height: 44px; font-weight: 300; color: #224c50">−1.0<span style="margin-left: 4px; font-size: 20px">°C</span></p><p style="font-size: 14px; line-height: 22px; color: #4a5d5f">體感溫度｜43.5 → 42.5°C</p></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; background: #f2f7f8; border-radius: 6px; gap: 12px"><div><h4 style="font-size: 16px; line-height: 24px; font-weight: 500; color: #122729">綜合體育園區北側</h4><p style="font-size: 14px; line-height: 22px; color: #4a5d5f">於活動與停等空間增植喬木</p></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"><div><p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 36px; line-height: 44px; font-weight: 300; color: #224c50">−8.4<span style="margin-left: 4px; font-size: 20px">°C</span></p><p style="font-size: 14px; line-height: 22px; color: #4a5d5f">體感溫度｜樹蔭區域 44.0 → 35.6°C</p></div></div></div>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 24px">
@@ -2737,6 +2862,10 @@ body{overflow-x:hidden}
 </div>
 </section>
 
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 40px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">後續植栽準則建議</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">把模擬與實測的發現，轉成可延續的設計原則</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">依模擬與實測結果，提出基地後續植栽準則的研擬方向，作為日後維護與新設景觀的參考。</p></header>
+<div class="cx-cards" style="--n: 3" data-ix-stagger><div class="rw-prog-col"><h3>風廊</h3><ul><li>圍牆周邊拆除，<span style="white-space: nowrap">讓人體尺度的氣流不再受阻</span></li><li>樹冠低點約 2.5 公尺，兼具導風並避免枝葉阻擋行人高度氣流</li><li>避免大喬木與灌木過近、過密，<span style="white-space: nowrap">形成組合式風障</span></li></ul></div><div class="rw-prog-col"><h3>綠化</h3><ul><li>總綠覆率維持或增加</li><li>在遮蔭面積不減的原則下疏植，移植一棵、<span style="white-space: nowrap">新植一棵</span></li><li>加大植穴或設置連續綠帶，<span style="white-space: nowrap">增加自然土壤與雨水貯留</span></li></ul></div><div class="rw-prog-col"><h3>透水</h3><ul><li>增加親水、噴霧、<span style="white-space: nowrap">水景等水域</span></li><li>以大面整合式草坡或長型花圃取代碎化綠地</li><li>提升基地保水，<span style="white-space: nowrap">減少暴雨尖峰逕流</span></li></ul></div><div class="rw-prog-col"><h3>日射</h3><ul><li>移除葉面積指數低的樹種，新植密葉、<span style="white-space: nowrap">開展型闊葉樹</span></li><li>因活動需求增設的鋪面，<span style="white-space: nowrap">盡可能有樹蔭覆蓋</span></li><li>活動廣場上方種樹，<span style="white-space: nowrap">避免無遮蔭的廣場</span></li></ul></div><div class="rw-prog-col"><h3>減排熱</h3><ul><li>增加闊葉樹與地表蓄水區，<span style="white-space: nowrap">提升都市尺度的蒸散降溫</span></li><li>選用葉面積較大的樹種，<span style="white-space: nowrap">提升單株蒸散效益</span></li><li>減少硬鋪面受直射日照，<span style="white-space: nowrap">減緩都市熱島</span></li></ul></div></div>
+</section>
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
 <nav class="cs-pager" aria-label="案例切換">
 <a href="#page-case-cpc" class="cs-pager-prev"><span>← 上一個案例</span>中油桃廠南門新建行政暨多功能綜合大樓</a>
@@ -2780,13 +2909,13 @@ body{overflow-x:hidden}
 </nav>
 </header>
 
-<!-- 案例頁（2026-11-30 新增）：台中大車站計畫。頁首沿用版型 A 置中標題 -->
+<!-- 案例頁（2026-11-30 新增；2026-12-11 依 20210526 台中轉運站 污染物分析充實） -->
 <section style="box-sizing: border-box; padding: 40px 120px 0; background: #ffffff; position: relative">
 <svg class="hs-path" width="285" height="120" viewBox="0 0 285 120" aria-hidden="true"><g fill="none" stroke="url(#hsLine)" stroke-width="1"><circle cx="335" cy="731.1" r="696.9"></circle></g><g class="hs-sun" style="--i: 0"><circle class="hs-glow" cx="67.4" cy="87.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="67.4" cy="87.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 1"><circle class="hs-glow" cx="138.0" cy="62.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="138.0" cy="62.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 2"><circle class="hs-glow" cx="210.8" cy="45.4" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="210.8" cy="45.4" r="5.5"></circle></g></svg>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 36px; border-bottom: 1px solid #d5dfe0">
 <h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 44px; line-height: 56px; font-weight: 300; letter-spacing: 0.06em; color: #122729; text-wrap: balance">台中大車站計畫</h1>
 <span aria-hidden="true" style="width: 48px; height: 1px; margin: 4px 0; background: #224c50"></span>
-<p style="font-size: 16px; line-height: 28px; color: #4a5d5f; max-width: 760px; text-wrap: balance">轉運中心的通風換氣效能分析與行車污染物擴散模擬。</p>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f; max-width: 760px; text-wrap: balance">轉運中心的風環境、光環境分析，與停車空間的通風換氣與污染物擴散模擬。</p>
 </div>
 </section>
 
@@ -2794,18 +2923,25 @@ body{overflow-x:hidden}
 <div class="cs-intro">
 <figure class="cs-hero"><img src="assets/works-card-taichung.jpg" alt="台中大車站計畫"></figure>
 <div class="cs-side">
-<dl class="cs-info"><dt>時間</dt><dd>2021</dd><dt>地點</dt><dd>台中</dd><dt>委託單位</dt><dd>吳嘉栩建築師事務所</dd><dt>服務項目</dt><dd>通風換氣效能分析、行車污染物模擬</dd></dl>
+<dl class="cs-info"><dt>時間</dt><dd>2021</dd><dt>地點</dt><dd>台中</dd><dt>委託單位</dt><dd>吳嘉栩建築師事務所</dd><dt>服務項目</dt><dd>風環境模擬、光環境模擬、通風換氣與污染物模擬</dd></dl>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
-<ul class="hc-list cs-points"><li>以 CFD 模擬基地周邊風環境，並分析地面層與 2 樓平台的照度分布</li><li>模擬 1F 大客車停靠區、B1 機車與 B2 汽車停車空間的風速與一氧化碳分布</li><li>地下室排風設計效益分析，避免污染物堆積</li><li>評估智慧感測器設置位置</li></ul>
+<ul class="hc-list cs-points"><li>以三階段 CFD 模擬基地周邊風環境，<span style="white-space: nowrap">保留都市風廊紋理</span></li><li>地面層與 2 樓平台活動區風速約 0.5～1.5 m/s，<span style="white-space: nowrap">大屋頂提供充足遮蔭</span></li><li>模擬 1 樓大客車停靠區、地下機車與汽車停車空間的風速與一氧化碳分布</li><li>全區一氧化碳低於室內空氣品質標準 9 ppm，<span style="white-space: nowrap">確認排風設計有效</span></li></ul>
 </div>
 </div>
 </div>
 </section>
-
-<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 40px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">分析成果</h2>
-<div class="cs-gallery"><figure class="cs-fig cs-fig--wide"><img src="assets/v3/terminal-pollutant.jpg" alt="大台中轉運中心地下室氣流模擬" loading="lazy"><figcaption>地下室排風氣流模擬</figcaption></figure></div>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">基地氣候分析</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">熱季長達七個月，以盛行北風作為模擬條件</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">以台中氣象站 2020 年逐時資料，搭配台中地區的標準氣象年（TMY3）分析：11 至 3 月為涼季，4 至 10 月為熱季，白天氣溫多高於 30°C。全年以北風為主，熱季白天平均 2.31 m/s，作為後續模擬的外部風環境。</p></header>
+<div class="cx-stats" style="--n: 3"><div class="rw-stat"><p class="rw-stat-num">4～10<small>月</small></p><p class="rw-stat-label">熱季，白天氣溫多高於 30°C</p></div><div class="rw-stat"><p class="rw-stat-num">2.31<small>m/s</small></p><p class="rw-stat-label">熱季白天北風平均風速（模擬設定值）</p></div><div class="rw-stat"><p class="rw-stat-num">980<small>萬</small></p><p class="rw-stat-label">模擬網格數：由廣域、街廓到建築周邊分三階段模擬</p></div></div>
+</section>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">風環境與光環境</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">保留都市風廊，讓地面層與平台舒適可用</p></header>
+<div class="rw-feature cx-flat cx-narrow" data-ix><figure class="rw-feature-fig"><img src="assets/v3/taichung-wind-site.jpg" alt="基地周邊離地 1.5 公尺風速分布：北側有一條深藍色的風廊" loading="lazy"><figcaption class="sm-cap">基地周邊風速分布（離地 1.5 m）</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">戶外風場</p><h3>保留都市風廊，活動區維持舒適風速</h3><div class="rw-stat"><p class="rw-stat-num">0.5～1.5<small>m/s</small></p><p class="rw-stat-label">地面層與 2 樓平台主要活動區風速</p></div><p>基地北側有一條風速約 3.3 m/s 的都市風廊。本案南北向配置，西側保留都市風廊的紋理，東側形成風速較低的區域；地面層與 2 樓平台的主要活動區風速約 0.5～1.5 m/s，<span style="white-space: nowrap">是舒適的行人風場。</span></p><img class="cx-hlegend-img" src="assets/v3/taichung-wind-legend.png" alt="風速色階：0 至 3.0 m/s" loading="lazy"></div></div><div class="cx-figs" style="--n: 2"><figure><img src="assets/v3/taichung-wind-ground.jpg" alt="地面層風場分布" loading="lazy"><figcaption class="sm-cap">風場分布｜地面層</figcaption></figure><figure><img src="assets/v3/taichung-wind-2f.jpg" alt="2 樓平台風場分布" loading="lazy"><figcaption class="sm-cap">風場分布｜2 樓平台</figcaption></figure></div><div class="rw-feature cx-rev" data-ix><figure class="rw-feature-fig"><img src="assets/v3/taichung-light-ground.png" alt="夏至地面層照度分布：大屋頂下方照度明顯降低" loading="lazy"><figcaption class="sm-cap">夏至採光模擬｜地面層</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">光環境</p><h3>大屋頂遮蔭，戶外照度降到四分之一以下</h3><div class="rw-stat"><p class="rw-stat-num">2,500～5,000<small>lux</small></p><p class="rw-stat-label">夏至 9:00～15:00 地面層與 2 樓平台照度</p></div><p>以夏至 9:00、12:00、15:00 模擬離地 1.5 m（行人目視高度）的照度。完全無遮蔽的戶外約 20,000 lux，本案地面層與 2 樓平台都有足夠的遮蔭，照度降至約 2,500～5,000 lux，並可看出透光帶的採光效果。</p><div class="cx-hlegend"><span>照度（lux）</span><i style="background: linear-gradient(90deg, #4389f8,#20cbd7,#3ef48c,#a3fd3d,#e5d638,#fc962b,#e4480c)"></i><span class="rw-solar-scale"><em>0</em><em>10,000</em></span></div></div></div>
+</section>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">通風換氣與污染物</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">確認停車空間的一氧化碳不會堆積</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">交通工具排放的廢氣中，一氧化碳（CO）對人體健康影響最大。以盛行北風為外部條件，模擬 1 樓大客車停靠區、地下 1 樓機車與地下 2 樓汽車停車空間的風速與一氧化碳分布。</p></header>
+<div class="cx-stats" style="--n: 3"><div class="rw-stat"><p class="rw-stat-num">0.3<small>ppm</small></p><p class="rw-stat-label">1 樓大客車停靠區一氧化碳最大值（以下）</p></div><div class="rw-stat"><p class="rw-stat-num">7.1<small>ppm</small></p><p class="rw-stat-label">地下 1 樓機車停車最大值（平均約 1.4）</p></div><div class="rw-stat"><p class="rw-stat-num">2.3<small>ppm</small></p><p class="rw-stat-label">地下 2 樓汽車停車最大值（平均約 1.9）</p></div></div><div class="cx-block cx-flat" data-ix><div class="cx-block-head"><p class="sm-case-tag">模擬設定</p><h3>以法規排放標準與排風量計算污染源</h3><p>車道設為污染物排放位置，假設車輛進出平均行駛 500 公尺、車位每小時輪換一次，並依移動污染源排放標準計算排放量；排風量依建築技術規則每平方公尺 30 m³/hr 外氣計算，每層設置 6 台軸流風機（每台 50,000 CMH）。全區一氧化碳均低於室內空氣品質標準 9 ppm（8 小時值）。</p></div><div class="cx-figs" style="--n: 1"><figure><img src="assets/v3/taichung-section-wind.jpg" alt="1 樓大客車停靠區剖面風速分布" loading="lazy"><figcaption class="sm-cap">1 樓大客車停靠區｜剖面風速</figcaption></figure><figure><img src="assets/v3/taichung-section-co.jpg" alt="1 樓大客車停靠區剖面一氧化碳分布" loading="lazy"><figcaption class="sm-cap">1 樓大客車停靠區｜剖面一氧化碳</figcaption></figure></div><div class="cx-figs" style="--n: 2"><figure><img src="assets/v3/taichung-b1-wind.jpg" alt="地下室平面風速分布" loading="lazy"><figcaption class="sm-cap">地下室｜平面風速（0～1.0 m/s）</figcaption></figure><figure><img src="assets/v3/taichung-b1-co.jpg" alt="地下室平面一氧化碳分布" loading="lazy"><figcaption class="sm-cap">地下室｜平面一氧化碳（0～9.0 ppm）</figcaption></figure></div></div>
 </section>
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
@@ -2851,7 +2987,7 @@ body{overflow-x:hidden}
 </nav>
 </header>
 
-<!-- 案例頁（2026-12-04 新增）：澎湖北海遊客中心競圖。資料與圖出自 案例簡報/@202611_…整合版.pptx 第 121、122 頁 -->
+<!-- 案例頁（2026-12-04 新增；2026-12-11 依整合版 121–125 頁充實） -->
 <section style="box-sizing: border-box; padding: 40px 120px 0; background: #ffffff; position: relative">
 <svg class="hs-path" width="285" height="120" viewBox="0 0 285 120" aria-hidden="true"><g fill="none" stroke="url(#hsLine)" stroke-width="1"><circle cx="335" cy="731.1" r="696.9"></circle></g><g class="hs-sun" style="--i: 0"><circle class="hs-glow" cx="67.4" cy="87.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="67.4" cy="87.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 1"><circle class="hs-glow" cx="138.0" cy="62.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="138.0" cy="62.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 2"><circle class="hs-glow" cx="210.8" cy="45.4" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="210.8" cy="45.4" r="5.5"></circle></g></svg>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 36px; border-bottom: 1px solid #d5dfe0">
@@ -2868,20 +3004,102 @@ body{overflow-x:hidden}
 <dl class="cs-info"><dt>時間</dt><dd>2020</dd><dt>地點</dt><dd>澎湖</dd><dt>委託單位</dt><dd>潘冀聯合建築師事務所</dd><dt>服務項目</dt><dd>風環境模擬、室內通風</dd><dt>獲獎</dt><dd>2020 英國 WAN Awards 銀獎</dd></dl>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
-<ul class="hc-list cs-points"><li>分析澎湖全年與各季節風況，提出應對強風的設計策略</li><li>模擬基地周邊風場，營造舒適的戶外活動廣場</li><li>塔樓傾斜設計，引導氣流、提升室內換氣效益</li></ul>
+<ul class="hc-list cs-points"><li>分析澎湖全年與各季節風況，<span style="white-space: nowrap">提出應對強風的設計策略</span></li><li>模擬基地周邊風場，<span style="white-space: nowrap">營造舒適的戶外活動廣場</span></li><li>塔樓傾斜設計，引導氣流、<span style="white-space: nowrap">提升室內換氣效益</span></li></ul>
 </div>
 </div>
 </div>
 </section>
-
-<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 40px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">分析成果</h2>
-<div class="cs-gallery"><figure class="cs-fig cs-fig--wide"><img src="assets/case-penghu-windrose.jpg" alt="澎湖全年與冷季、熱季、涼季風花圖，以北北東風為主" loading="lazy"><figcaption>基地氣候分析：全年與各季節風花圖</figcaption></figure><figure class="cs-fig"><img src="assets/case-penghu.jpg" alt="塔樓剖面風速、室內平面風速與基地周邊風場模擬結果，附風速色階" loading="lazy"><figcaption>風環境模擬：塔樓剖面、室內平面與基地周邊風速分布</figcaption></figure><figure class="cs-fig"><img src="assets/case-penghu-tower.jpg" alt="塔樓傾斜設計示意：氣流由室內經塔樓向上排出" loading="lazy"><figcaption>塔樓傾斜設計，引導氣流提升室內換氣</figcaption></figure></div>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">基地氣候分析</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">澎湖強風：先擋風，再借風</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">澎湖全年以北北東風為主，冷季風速尤其強勁。分析全年與各季節的風況，作為戶外廣場擋風與室內通風設計的依據。</p></header>
+<div class="cx-stats" style="--n: 3"><div class="rw-stat"><p class="rw-stat-num">5.43<small>m/s</small></p><p class="rw-stat-label">全年北北東風平均風速</p></div><div class="rw-stat"><p class="rw-stat-num">7.93<small>m/s</small></p><p class="rw-stat-label">冷季（1～3 月）白天最大風速（前 10% 平均）</p></div><div class="rw-stat"><p class="rw-stat-num">3.62<small>m/s</small></p><p class="rw-stat-label">熱季（4～9 月）南風平均風速</p></div></div><div class="cx-figs" style="--n: 1"><figure><img src="assets/v3/../case-penghu-windrose.jpg" alt="澎湖全年與冷季、熱季、涼季風花圖，以北北東風為主" loading="lazy"><figcaption class="sm-cap">全年與各季節風花圖：冷季 1～3 月、熱季 4～9 月、涼季 10～12 月（白天 6:00～19:00）</figcaption></figure></div>
+</section>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">設計分析</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">營造舒適的戶外廣場，並提升室內換氣</p></header>
+<div class="rw-feature cx-flat" data-ix><figure class="rw-feature-fig"><img src="assets/v3/../case-penghu.jpg" alt="塔樓剖面風速、室內平面風速與基地周邊風場模擬結果，附風速色階" loading="lazy"><figcaption class="sm-cap">風環境模擬：塔樓剖面、室內平面與基地周邊風速分布</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">風環境模擬</p><h3>量體與地景擋下強風，廣場維持舒適</h3><p>模擬盛行北北東風下的基地周邊風場：建築量體與地景配置擋下冷季強風，在背風側營造可停留的戶外活動廣場；室內平面則檢視各空間的風速分布。</p></div></div><div class="rw-feature cx-rev" data-ix><figure class="rw-feature-fig"><img src="assets/v3/../case-penghu-tower.jpg" alt="塔樓傾斜設計示意：氣流由室內經塔樓向上排出" loading="lazy"><figcaption class="sm-cap">塔樓傾斜設計，引導氣流提升室內換氣</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">塔樓設計</p><h3>傾斜塔樓，把風變成換氣的動力</h3><p>塔樓朝向盛行風傾斜，利用強風在塔頂形成的負壓，把室內空氣向上抽出，<span style="white-space: nowrap">提升室內換氣效益。</span></p></div></div><div class="cx-block" data-ix><div class="cx-block-head"><p class="sm-case-tag">設計構想</p><h3>雙層隔熱屋頂與面海廣場</h3><p>屋頂採雙層隔熱設計，降低日射熱進入室內；入口廣場面向海岸展開，<span style="white-space: nowrap">兼顧遊客停留與活動需求。</span></p></div><div class="cx-figs" style="--n: 2"><figure><img src="assets/v3/penghu-section.jpg" alt="遊客中心 A-A 剖面：雙層隔熱屋頂、候船空間與地下停車" loading="lazy"><figcaption class="sm-cap">剖面：雙層隔熱屋頂（圖：潘冀聯合建築師事務所）</figcaption></figure><figure><img src="assets/v3/penghu-entrance.jpg" alt="遊客中心入口廣場效果圖" loading="lazy"><figcaption class="sm-cap">入口廣場（圖：潘冀聯合建築師事務所）</figcaption></figure></div></div>
 </section>
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
 <nav class="cs-pager" aria-label="案例切換">
 <a href="#page-case-planwind" class="cs-pager-prev"><span>← 上一個案例</span>平面風速分析（案名待補）</a>
+<a href="#page-works" class="cs-pager-all">所有實績</a>
+<a href="#page-case-chiayi" class="cs-pager-next"><span>下一個案例 →</span>嘉義市圖書館競圖</a>
+</nav>
+</section>
+
+<!-- 頁尾 -->
+<footer class="on-night" style="box-sizing: border-box; padding: 32px 120px 18px; background: #1b4347; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px">
+<p style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 28px; font-weight: 300; letter-spacing: 0.3em; color: #f2f7f8">昊辰永續設計</p>
+<p style="font-family: 'Geist Mono', 'Noto Sans TC', ui-monospace, monospace; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.24em; color: #b7b7b7">HAOCHEN SUSTAINABLE DESIGN CONSULTANT</p>
+</div>
+<div style="grid-column: 6 / span 4; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 20px; color: #b7b7b7">
+<p>台北市萬華區西寧南路105號9樓之5</p>
+<p>TEL：<a href="tel:0222920890" style="color: #b7b7b7">02-22920890</a></p>
+<p>MAIL：<a href="mailto:haochensd@gmail.com" style="color: #b7b7b7">haochensd@gmail.com</a></p>
+</div>
+<div style="grid-column: 10 / span 3; justify-self: end; align-self: start; position: relative; top: -4px; display: flex; align-items: center; gap: 16px"><img src="assets/v3/line-qr-hsieh.png" alt="LINE QR Code，掃描後可加謝昀昊為好友" style="width: 80px; height: 80px; box-sizing: border-box; padding: 5px; background: #ffffff; border-radius: 4px; display: block; flex: none"><div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 20px; color: #b7b7b7"><p style="color: #f2f7f8; font-weight: 500">LINE 聯絡</p><p>謝昀昊 Freddy</p></div></div>
+</div>
+<div style="padding-top: 14px; border-top: 1px solid rgba(183, 183, 183, 0.3); font-size: 11px; line-height: 16px; color: #b7b7b7">© 2026 昊辰永續設計顧問有限公司</div>
+</footer>
+
+</div>
+</div>
+<div class="page" id="page-case-chiayi" data-page="case-chiayi" hidden>
+<div style="width: 1440px; background: #ffffff; font-family: 'Geist', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif; color: #122729">
+<!-- 導覽列 -->
+<header class="site-header" style="height: 56px; box-sizing: border-box; padding: 0 120px 0 40px; display: flex; align-items: center; justify-content: space-between">
+<a href="#page-home" aria-label="昊辰永續設計 首頁" style="display: flex; align-items: center"><img src="assets/logo-teal-header.png" alt="昊辰永續設計 HAOCHEN SUSTAINABLE DESIGN CONSULTANT" style="height: 33px; width: 142px; display: block"></a>
+<nav class="page-nav" aria-label="主選單" style="display: flex; align-items: center; gap: 36px">
+<a href="#page-about" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">關於我們</a>
+<a href="#page-simulation" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">建築環境模擬</a>
+<a href="#page-carbon" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">碳足跡與減碳</a>
+<a href="#page-certification" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">標章認證</a>
+<a href="#page-works" aria-current="page" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 500; color: #224c50; letter-spacing: 0.04em">顧問實績</a>
+<a href="#page-qa" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">問題Q&amp;A</a>
+<a href="#page-contact" style="padding: 4px 0 6px; font-size: 15px; line-height: 22px; font-weight: 400; color: #4a5d5f; letter-spacing: 0.04em">聯絡我們</a>
+</nav>
+</header>
+
+<!-- 案例頁（2026-12-11 新增）：嘉義市圖書館競圖，依 20260129 嘉義市圖書館-昊辰頁面 -->
+<section style="box-sizing: border-box; padding: 40px 120px 0; background: #ffffff; position: relative">
+<svg class="hs-path" width="285" height="120" viewBox="0 0 285 120" aria-hidden="true"><g fill="none" stroke="url(#hsLine)" stroke-width="1"><circle cx="335" cy="731.1" r="696.9"></circle></g><g class="hs-sun" style="--i: 0"><circle class="hs-glow" cx="67.4" cy="87.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="67.4" cy="87.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 1"><circle class="hs-glow" cx="138.0" cy="62.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="138.0" cy="62.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 2"><circle class="hs-glow" cx="210.8" cy="45.4" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="210.8" cy="45.4" r="5.5"></circle></g></svg>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 36px; border-bottom: 1px solid #d5dfe0">
+<h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 44px; line-height: 56px; font-weight: 300; letter-spacing: 0.06em; color: #122729; text-wrap: balance">嘉義市圖書館競圖</h1>
+<span aria-hidden="true" style="width: 48px; height: 1px; margin: 4px 0; background: #224c50"></span>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f; max-width: 760px; text-wrap: balance">以設計模型串接碳足跡、能源與環境模擬，量化永續設計的每一步。</p>
+</div>
+</section>
+
+<section style="box-sizing: border-box; padding: 64px 120px 96px; background: #ffffff">
+<div class="cs-intro">
+<figure class="cs-hero"><img src="assets/v3/chiayi-hero.jpg" alt="嘉義市圖書館競圖方案模型：CLT 木構造大屋頂與南北兩棟量體"></figure>
+<div class="cs-side">
+<dl class="cs-info"><dt>時間</dt><dd>2026.01</dd><dt>地點</dt><dd>嘉義</dd><dt>委託單位</dt><dd>仲觀聯合建築師事務所</dd><dt>服務項目</dt><dd>碳足跡評估、能源模擬、風環境與熱舒適、光環境模擬</dd></dl>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
+<ul class="hc-list cs-points"><li>設計模型串接碳足跡、能源與風場模擬，<span style="white-space: nowrap">形成永續設計的決策平台</span></li><li>目標：綠建築鑽石級、低蘊含碳 1+ 級、建築能效 1+ 級、<span style="white-space: nowrap">智慧建築銅級</span></li><li>CLT 木構造屋頂遮陽，半戶外空間太陽輻射減少約 80% 以上</li><li>木構造與植栽固碳，可中和約 41% 的蘊含碳排放</li></ul>
+</div>
+</div>
+</div>
+</section>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">永續目標</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">從設計模型出發，串接蘊含碳、營運碳與舒適度</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">依建築設計模型分別建立碳足跡、風場與能源模擬模型，在設計初期掌握全生命週期碳排、通風潛力、日照得熱與用能結構，提前辨識問題並提出優化策略，<span style="white-space: nowrap">減少完工後的調整。</span></p></header>
+<div class="cx-stats" style="--n: 4"><div class="rw-stat"><p class="rw-stat-num">鑽石級</p><p class="rw-stat-label">綠建築標章（預估 67.91 分）</p></div><div class="rw-stat"><p class="rw-stat-num">1+ 級</p><p class="rw-stat-label">低蘊含碳建築（減碳 30.61%）</p></div><div class="rw-stat"><p class="rw-stat-num">1+ 級</p><p class="rw-stat-label">建築能效標示（節能率 40.58%）</p></div><div class="rw-stat"><p class="rw-stat-num">銅級</p><p class="rw-stat-label">智慧建築標章</p></div></div><ol class="cx-steps" data-ix-stagger><li><b>模型資訊整理</b><span>由設計模型轉換風場、能源與碳足跡分析模型</span></li><li><b>分析資料蒐集</b><span>氣象、建材碳排係數、空間機能與使用時程</span></li><li><b>跨領域評估平台</b><span>參數化平台串接碳排、能耗與舒適度計算</span></li><li><b>分析結果回饋</b><span>量化各策略效益，回饋設計調整</span></li></ol>
+</section>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">碳足跡評估</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">全生命週期減碳，並以木構造固碳</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">以低蘊含碳建築（LEBR）手冊為基礎，將模型細分為主結構、隔間牆、地坪等構件，串接建材碳排資料庫估算蘊含碳；再結合能源模擬與建築能效評估，量化建築全生命週期的減碳貢獻。</p></header>
+<div class="cx-carbon" data-ix><div class="cx-carbon-head"><p class="sm-case-tag">全生命週期碳足跡</p><p class="cx-carbon-total">33,308.9<small>tCO₂e</small></p></div>
+<ul class="cx-bars"><li><span>建材生產</span><i style="width: 12.6%"></i><b>4,200.4</b></li><li><span>營建施工</span><i style="width: 0.6%"></i><b>64.2</b></li><li><span>日常使用</span><i style="width: 84.2%"></i><b>28,038.0<small>（467.3 × 60 年）</small></b></li><li><span>更新修繕</span><i style="width: 2.2%"></i><b>727.7</b></li><li><span>拆除廢棄</span><i style="width: 0.8%"></i><b>278.5</b></li></ul><p class="cx-note">單位：tCO₂e；日常使用以 60 年計。</p></div><div class="cx-stats" style="--n: 3"><div class="rw-stat"><p class="rw-stat-num">−30.61<small>%</small></p><p class="rw-stat-label">蘊含碳：5,270.8 tCO₂e，較基準案（7,596.3）減碳 2,325.5 tCO₂e</p></div><div class="rw-stat"><p class="rw-stat-num">−319.1<small>t</small></p><p class="rw-stat-label">營運碳：每年減碳量（節能率 40.58%）</p></div><div class="rw-stat"><p class="rw-stat-num">41<small>%</small></p><p class="rw-stat-label">木構造與植栽固碳約 2,158 tCO₂e，可中和的蘊含碳比例</p></div></div>
+</section>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">環境模擬</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">遮陽、採光與通風，一起為閱讀環境把關</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">嘉義市屬亞熱帶氣候，5 至 10 月為主要熱季，白天氣溫多在 28～32°C，夜間降溫有限、濕度偏高。設計因此特別加強遮蔭、<span style="white-space: nowrap">降溫與通風導引。</span></p></header>
+<div class="cx-block cx-flat" data-ix><div class="cx-block-head"><p class="sm-case-tag">遮陽與採光</p><h3>大屋頂遮陽，同時引入充足的自然光</h3><p>CLT 木構造大屋頂讓半戶外活動空間的太陽輻射量減少約 80% 以上，也替下層室內形成類似雙層屋頂的熱緩衝。北棟南側各樓層大面開窗、逐層退縮，搭配天窗，扣除視聽區等不需採光的空間，約 70% 以上的面積在多數使用時段僅靠自然光即可達到 300 lux。</p></div><div class="cx-figs" style="--n: 2"><figure><img src="assets/v3/chiayi-radiation.jpg" alt="建築外殼全年太陽輻射量：大屋頂承受大部分日射" loading="lazy"><figcaption class="sm-cap">建築外殼太陽輻射</figcaption><div class="cx-hlegend"><span>全年日射量（kWh/m²）</span><i style="background: linear-gradient(90deg, #4c6ca9,#7495ca,#a5c2e9,#c6d7c2,#f4dc51,#f1a41b,#ea7803,#ea4a00,#d81500)"></i><span class="rw-solar-scale"><em>0</em><em>1,500</em></span></div></figure><figure><img src="assets/v3/chiayi-daylight.jpg" alt="各樓層自然採光潛力：多數閱覽空間僅靠自然光即可達 300 lux" loading="lazy"><figcaption class="sm-cap">建築自然採光潛力</figcaption><div class="cx-hlegend"><span>自然採光時數比例（照度 &gt; 300 lux）</span><i style="background: linear-gradient(90deg, #191919,#373737,#555555,#737373,#4fcc0a,#77d82b,#9fe44d,#c4f174,#eaecf0)"></i><span class="rw-solar-scale"><em>0%</em><em>100%</em></span></div></figure></div></div><div class="cx-cards" style="--n: 2" data-ix-stagger><div class="rw-prog-col"><h3>館藏維護</h3><ul><li>一般閱覽區、館藏圖書區與樂器儲藏分區控制溫濕度</li><li>書架區避免日光直射，<span style="white-space: nowrap">延長書籍使用壽命</span></li><li>書架不直接貼鄰外牆，<span style="white-space: nowrap">降低高濕微氣候與霉菌風險</span></li></ul></div><div class="rw-prog-col"><h3>閱讀與眩光</h3><ul><li>主要閱讀區朝北，<span style="white-space: nowrap">搭配開窗與室內反射率控制</span></li><li>降低直射日光與高亮度對比造成的眩光</li><li>建議照度：藏書區 50～70、閱讀區 200～300、活動區 300～650 lux</li></ul></div></div><div class="rw-feature" data-ix><figure class="rw-feature-fig"><div class="cx-withlegend"><img src="assets/v3/chiayi-wind-plan.jpg" alt="地面層風速分布：透空的地面層形成連續的通風廊道" loading="lazy"><img class="cx-vlegend" src="assets/v3/chiayi-wind-legend.png" alt="風速色階：0 至 2.50 m/s" loading="lazy"></div><figcaption class="sm-cap">地面層風速分布</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">通風</p><h3>與風同行，讓路給風走</h3><p>地面層以透空設計形成連續的微型通風廊道，夏季白天引入盛行西風（約 2.5 m/s）、夜間順應南風（約 1.5 m/s），讓全區風速分布均勻、減少氣流死角，同時改善熱負荷與污染物排除。</p></div></div><div class="rw-feature cx-rev" data-ix><figure class="rw-feature-fig"><div class="cx-withlegend"><img src="assets/v3/chiayi-temp-plan.jpg" alt="地面層空氣溫度分布" loading="lazy"><img class="cx-vlegend" src="assets/v3/chiayi-temp-legend.png" alt="溫度色階：29.5 至 32.5°C" loading="lazy"></div><figcaption class="sm-cap">地面層溫度分布</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">降溫</p><h3>植栽、水體與鋪面，協同降溫</h3><p>全區增加喬木，以樹冠遮蔭與蒸散作用削減日間輻射熱；東側背風處設置滯洪池，在風速較低的區域以水體調節微氣候，並搭配透水、亮色鋪面，<span style="white-space: nowrap">降低地表蓄熱。</span></p></div></div>
+</section>
+
+<section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
+<nav class="cs-pager" aria-label="案例切換">
+<a href="#page-case-penghu" class="cs-pager-prev"><span>← 上一個案例</span>澎湖北海遊客中心競圖</a>
 <a href="#page-works" class="cs-pager-all">所有實績</a>
 <a href="#page-case-railway" class="cs-pager-next"><span>下一個案例 →</span>台南鐵路地下化｜綠園道</a>
 </nav>
@@ -2952,7 +3170,7 @@ body{overflow-x:hidden}
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
 <nav class="cs-pager" aria-label="案例切換">
-<a href="#page-case-tcbank" class="cs-pager-prev"><span>← 上一個案例</span>台中商銀</a>
+<a href="#page-case-tcbank" class="cs-pager-prev"><span>← 上一個案例</span>上海商銀</a>
 <a href="#page-works" class="cs-pager-all">所有實績</a>
 <a href="#page-case-penghu" class="cs-pager-next"><span>下一個案例 →</span>澎湖北海遊客中心競圖</a>
 </nav>
@@ -3094,7 +3312,7 @@ body{overflow-x:hidden}
 <nav class="cs-pager" aria-label="案例切換">
 <a href="#page-case-shalun" class="cs-pager-prev"><span>← 上一個案例</span>沙崙智慧綠能循環住宅</a>
 <a href="#page-works" class="cs-pager-all">所有實績</a>
-<a href="#page-case-tcbank" class="cs-pager-next"><span>下一個案例 →</span>台中商銀</a>
+<a href="#page-case-tcbank" class="cs-pager-next"><span>下一個案例 →</span>上海商銀</a>
 </nav>
 </section>
 
@@ -3133,31 +3351,42 @@ body{overflow-x:hidden}
 </nav>
 </header>
 
-<!-- 案例頁（2026-11-30 新增）：台中商銀。頁首沿用版型 A 置中標題 -->
+<!-- 案例頁（2026-11-30 新增「台中商銀」；2026-12-11 更名上海商銀，依 20220823 結案報告、整合版 137–143 頁充實） -->
 <section style="box-sizing: border-box; padding: 40px 120px 0; background: #ffffff; position: relative">
 <svg class="hs-path" width="285" height="120" viewBox="0 0 285 120" aria-hidden="true"><g fill="none" stroke="url(#hsLine)" stroke-width="1"><circle cx="335" cy="731.1" r="696.9"></circle></g><g class="hs-sun" style="--i: 0"><circle class="hs-glow" cx="67.4" cy="87.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="67.4" cy="87.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 1"><circle class="hs-glow" cx="138.0" cy="62.6" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="138.0" cy="62.6" r="5.5"></circle></g><g class="hs-sun" style="--i: 2"><circle class="hs-glow" cx="210.8" cy="45.4" r="20" fill="url(#hsGlow)"></circle><circle class="hs-core" cx="210.8" cy="45.4" r="5.5"></circle></g></svg>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding-bottom: 36px; border-bottom: 1px solid #d5dfe0">
-<h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 44px; line-height: 56px; font-weight: 300; letter-spacing: 0.06em; color: #122729; text-wrap: balance">台中商銀</h1>
+<h1 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 44px; line-height: 56px; font-weight: 300; letter-spacing: 0.06em; color: #122729; text-wrap: balance">上海商銀</h1>
 <span aria-hidden="true" style="width: 48px; height: 1px; margin: 4px 0; background: #224c50"></span>
+<p style="font-size: 16px; line-height: 28px; color: #4a5d5f; max-width: 760px; text-wrap: balance">全棟玻璃帷幕的總行大樓：以能源、光環境與風環境模擬，協助選定帷幕玻璃與內循環系統。</p>
 </div>
 </section>
 
 <section style="box-sizing: border-box; padding: 64px 120px 96px; background: #ffffff">
 <div class="cs-intro">
-<figure class="cs-hero"><div class="v3-ph" style="aspect-ratio: 3 / 2">待補圖片｜案例照片或模擬圖</div></figure>
+<figure class="cs-hero"><img src="assets/v3/scsb-hero.jpg" alt="上海商業儲蓄銀行總行大樓外觀"></figure>
 <div class="cs-side">
-<dl class="cs-info"><dt>時間</dt><dd><span class="cs-pending">待補</span></dd><dt>地點</dt><dd><span class="cs-pending">待補</span></dd><dt>委託單位</dt><dd><span class="cs-pending">待補</span></dd><dt>服務項目</dt><dd><span class="cs-pending">待補</span></dd></dl>
+<dl class="cs-info"><dt>時間</dt><dd>2019</dd><dt>地點</dt><dd>台北</dd><dt>委託單位</dt><dd>潘冀聯合建築師事務所</dd><dt>服務項目</dt><dd>能源模擬、光環境模擬、風環境模擬</dd></dl>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案重點</h2>
-<div class="v3-ph" style="min-height: 120px">待補｜案例說明與成果數據</div>
+<ul class="hc-list cs-points"><li>比較四種帷幕玻璃的耗能、採光與眩光，<span style="white-space: nowrap">建議標準層採用網膜玻璃</span></li><li>50% 網膜玻璃較 Low-E 玻璃減少約 14% 外殼空調耗電</li><li>14～16 樓內循環帷幕：外殼空調耗電降低 17.1%，增加成本僅占總工程費 0.3%</li><li>外側鋼構降低屋頂平台風速，並提供帷幕設計所需的表面風壓</li></ul>
 </div>
 </div>
 </div>
 </section>
-
-<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 40px">
-<h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">分析成果</h2>
-<div class="cs-gallery"><div class="v3-ph cs-fig cs-fig--wide" style="aspect-ratio: 3 / 1">待補圖片｜分析成果圖</div></div>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">能源模擬</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">帷幕玻璃怎麼選：耗能、採光與眩光一起看</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">總行大樓為全棟玻璃帷幕，玻璃的選擇同時影響空調耗能、室內採光與眩光。以 EnergyPlus 與 DIVA 分別模擬四種玻璃，並評估 14～16 樓內循環帷幕的效益，<span style="white-space: nowrap">量化每一個選項的差異。</span></p></header>
+<div class="rw-feature cx-flat" data-ix><figure class="rw-feature-fig"><div class="cx-withlegend"><img src="assets/v3/scsb-radiation.jpg" alt="建築全年表面日射量（東北側視角）：屋頂與南側較高" loading="lazy"><img class="cx-vlegend" src="assets/v3/scsb-radiation-legend.jpg" alt="全年日射量色階（kWh/m²）" loading="lazy"></div><figcaption class="sm-cap">建築全年表面日射量（東北側視角）</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">基地條件</p><h3>東西狹長、北側日射低，先天條件不錯</h3><p>基地東西狹長，北側全年日射量約 300 kWh/m²，南側約 700 kWh/m²，且南側低樓層受鄰棟遮蔽。由於全棟為玻璃帷幕，仍建議選用日射取得率（SHGC）較低的玻璃，<span style="white-space: nowrap">降低全年耗能。</span></p></div></div><div class="cx-block" data-ix><div class="cx-block-head"><p class="sm-case-tag">玻璃比較</p><h3>四種玻璃的耗能、採光與眩光</h3></div><div class="cx-table-wrap"><table class="cx-table">
+<thead><tr><th scope="col">玻璃</th><th scope="col">U 值<small>W/m²K</small></th><th scope="col">日射取得率<small>SHGC</small></th><th scope="col">可見光穿透率</th><th scope="col">外殼空調耗電</th><th scope="col">自然採光<small>sDA</small></th><th scope="col">日照過量<small>ASE</small></th><th scope="col">眩光指數<small>UGR</small></th></tr></thead>
+<tbody><tr class=""><th scope="row">超白玻璃<small>（1～3 樓）</small></th><td>5.28</td><td>0.81</td><td>88.1%</td><td>—</td><td>35.6%</td><td>12.8%</td><td>30.20</td></tr><tr class=""><th scope="row">Low-E 玻璃</th><td>1.81</td><td>0.43</td><td>54.1%</td><td>基準</td><td>28.6%</td><td>11.1%</td><td>27.35</td></tr><tr class="is-pick"><th scope="row">網膜玻璃 50%</th><td>1.64</td><td>0.27</td><td>36.9%</td><td>−14%</td><td>23.6%</td><td>9.6%</td><td>24.68</td></tr><tr class="is-pick"><th scope="row">網膜玻璃 30%</th><td>1.79</td><td>0.22</td><td>19.1%</td><td>−16%</td><td>14.5%</td><td>5.2%</td><td>20.10</td></tr></tbody></table>
+<p class="cx-note">sDA、ASE 為 10 樓標準層全年模擬；UGR 為秋分下午 3 點、西側辦公室視角，辦公室標準為 UGR &lt; 25（CNS 12112）。標示列為建議採用。</p></div></div><div class="cx-stats" style="--n: 3"><div class="rw-stat"><p class="rw-stat-num">−14<small>%</small></p><p class="rw-stat-label">50% 網膜玻璃較 Low-E 玻璃減少外殼空調耗電</p></div><div class="rw-stat"><p class="rw-stat-num">−45.8<small>%</small></p><p class="rw-stat-label">換用高效率 LED 燈具（20 → 9.68 W/m²）的照明耗電</p></div><div class="rw-stat"><p class="rw-stat-num">1～2<small>%</small></p><p class="rw-stat-label">日光控制可節省的照明耗能（室內進深大，效益有限）</p></div></div><div class="rw-feature cx-rev cx-narrow" data-ix><figure class="rw-feature-fig"><img src="assets/v3/scsb-curtain-wall.jpg" alt="內循環帷幕構造示意：外層網膜玻璃、內層清玻璃，空調回風引入兩層之間的空腔" loading="lazy"><figcaption class="sm-cap">內循環帷幕構造（圖：潘冀聯合建築師事務所）</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">內循環帷幕</p><h3>雙層帷幕＋空調回風，替外殼多一層緩衝</h3><div class="rw-stats cx-stats-inline"><div class="rw-stat"><p class="rw-stat-num">−17.1<small>%</small></p><p class="rw-stat-label">14～16 樓外殼空調耗電</p></div><div class="rw-stat"><p class="rw-stat-num">0.3<small>%</small></p><p class="rw-stat-label">增加成本占總工程費</p></div></div><p>14 至 16 樓採內循環帷幕：外層 50% 網膜膠合玻璃、內層清玻璃，把室內空調回風抽入兩層之間的空腔，調節空腔溫度，緩衝外界劇烈的氣候。外殼空調耗電由每年 15,469 降至 12,820 kWh，增加成本約 500 萬元。</p></div></div>
+</section>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">光環境模擬</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">自然採光與眩光：兼顧明亮與舒適</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">以全年自然採光（sDA）與日照過量（ASE）檢視可用的採光範圍，再以眩光指數（UGR）檢查座位是否刺眼。</p></header>
+<div class="cx-block cx-flat" data-ix><div class="cx-block-head"><p class="sm-case-tag">自然採光</p><h3>玻璃只改變靠窗的外周區</h3><p>比較 10 樓標準層：50% 網膜玻璃引入較多自然採光，僅西南側與東側陽台旁的少部分區域可能有眩光；30% 網膜玻璃眩光更少，但自然採光也隨之降低。中央座位區離窗較遠，無論哪種玻璃都需仰賴人工照明。</p></div><div class="cx-figs" style="--n: 2"><figure><img src="assets/v3/scsb-da-50.jpg" alt="10 樓自然採光分布：50% 網膜玻璃，sDA 23.6%、ASE 9.6%" loading="lazy"><figcaption class="sm-cap">50% 網膜玻璃｜sDA 23.6%、ASE 9.6%</figcaption></figure><figure><img src="assets/v3/scsb-da-30.jpg" alt="10 樓自然採光分布：30% 網膜玻璃，sDA 14.5%、ASE 5.2%" loading="lazy"><figcaption class="sm-cap">30% 網膜玻璃｜sDA 14.5%、ASE 5.2%</figcaption></figure></div><div class="cx-hlegend"><span>全年自然採光時數比例（照度 &gt; 300 lux）</span><i style="background: linear-gradient(90deg, #354d7c,#7291c8,#9fbdec,#c5d4b3,#eae667,#f1cb34,#e8950f,#e36500,#e33e00)"></i><span class="rw-solar-scale"><em>0%</em><em>100%</em></span><span class="cx-ase"><i></i>日照過量：照度 &gt; 1000 lux 超過 250 小時</span></div></div><div class="cx-block" data-ix><div class="cx-block-head"><p class="sm-case-tag">眩光</p><h3>網膜玻璃讓眩光指數降到標準以下</h3><p>模擬秋分下午 3 點、西側辦公室中央視角的亮度分布：超白與 Low-E 玻璃的眩光指數超過 25，50% 與 30% 網膜玻璃則都符合辦公室 UGR &lt; 25 的標準。</p></div><div class="cx-figs" style="--n: 4"><figure><img src="assets/v3/scsb-glare-clear.jpg" alt="超白玻璃的視角亮度分布，UGR 30.20" loading="lazy"><figcaption class="sm-cap">超白玻璃｜UGR 30.20</figcaption></figure><figure><img src="assets/v3/scsb-glare-lowe.jpg" alt="Low-E 玻璃的視角亮度分布，UGR 27.35" loading="lazy"><figcaption class="sm-cap">Low-E 玻璃｜UGR 27.35</figcaption></figure><figure><img src="assets/v3/scsb-glare-fabric50.jpg" alt="50% 網膜玻璃的視角亮度分布，UGR 24.68" loading="lazy"><figcaption class="sm-cap">50% 網膜玻璃｜UGR 24.68</figcaption></figure><figure><img src="assets/v3/scsb-glare-fabric30.jpg" alt="30% 網膜玻璃的視角亮度分布，UGR 20.10" loading="lazy"><figcaption class="sm-cap">30% 網膜玻璃｜UGR 20.10</figcaption></figure></div></div>
+</section>
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">風環境模擬</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">行人舒適，也替帷幕結構把關</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">以台北氣象站資料分析，基地不論熱季或涼季，盛行風向都是正東風，以全年東風 3.53 m/s 進行 CFD 模擬。</p></header>
+<div class="rw-feature cx-flat" data-ix><figure class="rw-feature-fig"><div class="cx-withlegend"><img src="assets/v3/scsb-wind-site.png" alt="基地周邊離地 1.5 公尺風速分布" loading="lazy"><img class="cx-vlegend" src="assets/v3/scsb-wind-legend.png" alt="風速色階：0 至 3.0 m/s" loading="lazy"></div><figcaption class="sm-cap">基地周邊風場（離地 1.5 m）</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">戶外風場</p><h3>開放空間沒有高樓風直擊行人</h3><p>建築東南側開放空間與一樓走廊，人行高度風速多在 0.4～1.2 m/s，接近電風扇吹送的舒適風速，沒有高樓風直擊行人的問題。</p></div></div><div class="rw-feature cx-rev" data-ix><figure class="rw-feature-fig"><div class="cx-withlegend"><img src="assets/v3/scsb-wind-14f.png" alt="14 樓屋頂平台周邊風速分布" loading="lazy"><img class="cx-vlegend" src="assets/v3/scsb-wind-legend.png" alt="風速色階：0 至 3.0 m/s" loading="lazy"></div><figcaption class="sm-cap">14 樓屋頂平台風場</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">屋頂平台</p><h3>外側鋼構，替陽台與屋頂平台擋風</h3><div class="rw-stat"><p class="rw-stat-num">0.89<small>m/s</small></p><p class="rw-stat-label">14 樓屋頂平台平均風速</p></div><p>迎風面的外側鋼構可降低陽台與屋頂平台的風速：屋頂平台多降至 2 m/s 以下，僅迎風角隅略大（最大約 2.47 m/s）；6 樓、10 樓陽台最大風速約 1.1～1.3 m/s。</p></div></div><div class="rw-feature" data-ix><figure class="rw-feature-fig"><div class="cx-withlegend"><img src="assets/v3/scsb-pressure.png" alt="建築表面風壓分布（東北側視角）" loading="lazy"><img class="cx-vlegend" src="assets/v3/scsb-pressure-legend.png" alt="表面風壓色階：−1500 至 1500 Pa" loading="lazy"></div><figcaption class="sm-cap">建築表面風壓（東北側視角）</figcaption></figure><div class="rw-feature-text"><p class="sm-case-tag">表面風壓</p><h3>提供帷幕結構設計所需的風壓</h3><div class="rw-stats cx-stats-inline"><div class="rw-stat"><p class="rw-stat-num">2,116<small>Pa</small></p><p class="rw-stat-label">最大正風壓（迎風面）</p></div><div class="rw-stat"><p class="rw-stat-num">−3,421<small>Pa</small></p><p class="rw-stat-label">最大負風壓（側風面）</p></div></div><p>以台北五十年回歸期的 10 分鐘平均風速（正東風 42.5 m/s）模擬建築表面風壓。最大風壓多出現在高樓層角隅，提醒帷幕結構加強抗壓與抗拉。</p></div></div>
 </section>
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
@@ -4145,7 +4374,7 @@ body{overflow-x:hidden}
 <script>
 // 首頁、關於我們互動（2026-12-09）：捲到畫面時加上 is-in（浮現／展開／依序出現），動畫結束後加上 ix-done（之後滑過效果不再延遲）
 (function () {
-  var targets = document.querySelectorAll("#page-home [data-ix], #page-home [data-ix-stagger], #page-about [data-ix], #page-about [data-ix-stagger], #page-case-railway [data-ix], #page-case-railway [data-ix-stagger]");
+  var targets = document.querySelectorAll("#page-home [data-ix], #page-home [data-ix-stagger], #page-about [data-ix], #page-about [data-ix-stagger], [id^='page-case-'] [data-ix], [id^='page-case-'] [data-ix-stagger]");
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // 群組內的子項依序出現：每個間隔 0.1 秒，最多延遲 0.7 秒（實績卡片數量多）
   Array.prototype.forEach.call(targets, function (el) {
