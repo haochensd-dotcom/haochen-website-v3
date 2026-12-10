@@ -468,11 +468,20 @@
   // 每 1.5 秒檢查「目前這一區」用到的檔案有沒有被修改；畫布在背景時不檢查
   if (isServed) {
     var signatures = {};
+    var canvasSignature = null;   // 畫布本身（總覽.html）的版本：分區設定被修改時，整頁自動重新整理
     setInterval(function () {
       if (document.hidden || !current) return;
       // 先確認預覽伺服器還在（伺服器停掉時，圖片和網頁都會載入失敗）
       fetch(location.pathname, { method: "HEAD", cache: "no-store" }).then(function (res) {
         if (serverDown && res.ok) { serverDown = false; showSection(current); }
+        if (!res.ok) return;
+        var signature = res.headers.get("last-modified") + "|" + res.headers.get("content-length");
+        if (canvasSignature && signature !== canvasSignature) {
+          saveState();          // 記住目前分區與位置，重新整理後回到同一處
+          location.reload();
+          return;
+        }
+        canvasSignature = signature;
       }).catch(function () {
         if (!serverDown) { serverDown = true; setStatus(); }
       });
