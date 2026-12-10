@@ -749,16 +749,16 @@ body{overflow-x:hidden}
 .rw-climate > header{grid-column:1 / span 4}
 .rw-climate-text{grid-column:6 / span 7;display:flex;flex-direction:column;gap:16px}
 /* 空中廊道設計：左透視、右剖面效果圖（尺寸與分區標註用網頁文字疊在圖上） */
-.rw-design{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px;align-items:end}
+.rw-design{display:grid;grid-template-columns:minmax(0,1209fr) minmax(0,2159fr);gap:24px;align-items:start}
 .rw-design figure{margin:0;display:flex;flex-direction:column;gap:8px}
 .rw-design img{display:block;width:100%;height:auto}
 .rw-design-view img{aspect-ratio:1400 / 1158;object-fit:cover}
-.rw-dims{position:relative;height:58px;margin-bottom:6px}
+.rw-dims{position:absolute;left:0;right:0;top:1.5%;height:48px;z-index:1}
 .rw-dim{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;border-left:1px solid #224c50;border-right:1px solid #224c50;box-sizing:border-box}
 .rw-dim + .rw-dim{border-left:0}
-.rw-dim::after{content:"";position:absolute;left:0;right:0;top:29px;height:1px;background:#224c50}
-.rw-dim b{font-size:14px;line-height:22px;font-weight:500;color:#122729;white-space:nowrap}
-.rw-dim em{font-style:normal;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:14px;line-height:22px;color:#224c50;white-space:nowrap;padding-top:6px}
+.rw-dim::after{content:"";position:absolute;left:0;right:0;top:24px;height:1px;background:#224c50}
+.rw-dim b{font-size:14px;line-height:22px;font-weight:500;color:#122729;white-space:nowrap;text-shadow:0 0 4px #ffffff,0 0 8px #ffffff}
+.rw-dim em{font-style:normal;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:14px;line-height:22px;color:#224c50;white-space:nowrap;padding-top:2px;text-shadow:0 0 4px #ffffff,0 0 8px #ffffff}
 .rw-elevated{position:relative}
 .rw-ground{position:absolute;bottom:0;transform:translateX(-50%);padding:0 6px;font-size:13px;line-height:20px;font-weight:500;color:#f2f7f8;white-space:nowrap;height:4.6%;display:flex;align-items:center}
 .rw-vline{position:absolute;width:0;border-left:2px dashed #ffffff;filter:drop-shadow(0 0 1px rgba(18,39,41,.6))}
@@ -2247,20 +2247,19 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<section style="box-sizing: border-box; padding: 80px 120px; background: #f2f7f8">
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 80px; border-top: 1px solid #d5dfe0; background: #ffffff">
 <div class="rw-climate">
 <header style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">台南的氣候條件</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">四季如夏，熱舒適是設計的首要課題</p></header>
 <div class="rw-climate-text"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">台南四季如夏，熱舒適是都市尺度景觀設計中最重要的一環。在景觀設計階段先行導入都市風廊、微氣候調節與<span style="white-space: nowrap">動線遮蔭</span>等設計思考，除了提升使用者的體驗與健康舒適，也與空間的<span style="white-space: nowrap">使用率息息相關。</span></p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">台南的熱季約為 4 至 10 月，白天氣溫常達 30°C 以上；風向全年以北風為主，熱季白天則<span style="white-space: nowrap">風向分散</span>、平均風速約 2.87 m/s，<span style="white-space: nowrap">遮蔭與風廊</span>的設計因此格外重要。</p></div>
 </div>
 </section>
 
-<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
 <header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">設計分析</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">空中廊道：創造舒適動線與連續遮蔭</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">空中廊道是串聯遺構展示的連通設施，也是人行、自行車專用的連續性遮蔭設施。以下以環境模擬檢視空橋與廊道為步行動線帶來的舒適效益。</p></header>
 <div class="rw-design" data-ix>
 <figure class="rw-design-view"><img src="assets/v3/railway-skywalk-perspective.jpg" alt="空中廊道透視：上層為人行與自行車道，頂棚與植生網提供遮蔭，下方為綠帶與步道" loading="lazy"><figcaption class="sm-cap">空橋與周邊綠帶</figcaption></figure>
 <figure class="rw-design-section">
-<div class="rw-dims" aria-hidden="true"><span class="rw-dim" style="left: 29.14%; width: 17.08%"><b>高架自行車道</b><em>3.5 公尺</em></span><span class="rw-dim" style="left: 46.22%; width: 10.07%"><b>高架人行道</b><em>2.5 公尺</em></span><span class="rw-dim" style="left: 56.29%; width: 20.41%"><b>高架與鄰房間距</b><em>6 公尺</em></span></div>
-<div class="rw-elevated"><img src="assets/v3/railway-skywalk-elevated.jpg" alt="空中廊道剖面：高架自行車道 3.5 公尺、高架人行道 2.5 公尺，與鄰房保持 6 公尺間距；下方依序為彈性人本廊道、腳踏車道、植栽綠帶與園道外鄰房" loading="lazy"><span class="rw-ground" style="left: 25.87%">彈性人本廊道</span><span class="rw-ground" style="left: 55.58%">腳踏車道</span><span class="rw-ground" style="left: 66.67%">植栽綠帶</span><span class="rw-ground" style="left: 90.97%">園道外鄰房</span><span class="rw-vline" style="left: 55.68%; top: 41.82%; height: 53.42%"></span><span class="rw-vlabel" style="left: 56.6%; top: 64%">6 公尺</span><span class="rw-callout" style="left: 77%; top: 56%">與鄰房維持<br><b>6 × 6 公尺</b>淨空</span></div>
+<div class="rw-elevated"><div class="rw-dims" aria-hidden="true"><span class="rw-dim" style="left: 29.14%; width: 17.08%"><b>高架自行車道</b><em>3.5 公尺</em></span><span class="rw-dim" style="left: 46.22%; width: 10.07%"><b>高架人行道</b><em>2.5 公尺</em></span><span class="rw-dim" style="left: 56.29%; width: 20.41%"><b>高架與鄰房間距</b><em>6 公尺</em></span></div><img src="assets/v3/railway-skywalk-elevated.jpg" alt="空中廊道剖面：高架自行車道 3.5 公尺、高架人行道 2.5 公尺，與鄰房保持 6 公尺間距；下方依序為彈性人本廊道、腳踏車道、植栽綠帶與園道外鄰房" loading="lazy"><span class="rw-ground" style="left: 25.87%">彈性人本廊道</span><span class="rw-ground" style="left: 55.58%">腳踏車道</span><span class="rw-ground" style="left: 66.67%">植栽綠帶</span><span class="rw-ground" style="left: 90.97%">園道外鄰房</span><span class="rw-vline" style="left: 55.68%; top: 41.82%; height: 53.42%"></span><span class="rw-vlabel" style="left: 56.6%; top: 64%">6 公尺</span><span class="rw-callout" style="left: 77%; top: 56%">與鄰房維持<br><b>6 × 6 公尺</b>淨空</span></div>
 <figcaption class="sm-cap">遺構展示連通設施｜連續性遮蔭設施｜人行、自行車專用</figcaption>
 </figure>
 </div>
