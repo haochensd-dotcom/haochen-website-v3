@@ -696,6 +696,53 @@ body{overflow-x:hidden}
 .team-card .team-name{transition:color .3s ease}
 .team-card:hover .team-name{color:#224c50}
 </style>
+<style>
+/* 首頁服務項目（2026-12-10 套用提案 A＋C）：三張服務卡＋服務導入時機時間軸 */
+.svc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.svc-card{display:flex;flex-direction:column;background:#ffffff;border:1px solid #d5dfe0;border-radius:6px;overflow:hidden;color:#122729}
+.svc-img{display:block;aspect-ratio:16/10;overflow:hidden;background:#ffffff}
+.svc-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.svc-card:hover .svc-img img,.svc-card:focus-visible .svc-img img{transform:scale(1.04)}
+.svc-body{flex:1;display:flex;flex-direction:column;gap:8px;padding:24px 28px 28px;border-top:1px solid #e6eeef}
+.svc-no{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:13px;line-height:20px;letter-spacing:.08em;color:#41787d}
+.svc-title{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:22px;line-height:32px;font-weight:500;color:#122729}
+.svc-lead{font-size:14px;line-height:22px;color:#4a5d5f;text-wrap:pretty}
+.svc-list{list-style:none;margin:8px 0 0;padding:12px 0 0;border-top:1px solid #e6eeef;display:flex;flex-direction:column;gap:6px}
+.svc-list li{position:relative;padding-left:16px;font-size:14px;line-height:22px;color:#122729}
+.svc-list li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:1px;background:#41787d}
+.svc-more{margin-top:auto;padding-top:16px;font-size:14px;line-height:22px;font-weight:500;color:#224c50}
+.svc-more span{display:inline-block;transition:transform .3s ease}
+.svc-card:hover .svc-more span{transform:translateX(4px)}
+/* 時間軸 */
+.svc-flow{margin-top:16px;padding:32px 32px 16px;background:#ffffff;border:1px solid #d5dfe0;border-radius:6px;display:flex;flex-direction:column;gap:24px}
+.svc-flow-head{display:flex;align-items:baseline;gap:16px}
+.svc-flow-head h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:22px;line-height:32px;font-weight:500;color:#122729}
+.svc-flow-head p{font-size:16px;line-height:28px;font-weight:500;color:#224c50}
+.svc-tl{display:flex;flex-direction:column}
+.svc-row{display:grid;grid-template-columns:200px repeat(5,minmax(0,1fr));align-items:stretch;border-top:1px solid #e6eeef;transition:background-color .3s ease}
+.svc-row--head{border-top:0}
+.svc-ph{display:flex;align-items:center;gap:8px;padding:0 12px 14px;font-size:15px;line-height:22px;font-weight:500;color:#122729}
+.svc-ph span{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;font-weight:400;color:#41787d}
+/* 每列：左側服務名稱（圓點）與右側色條在同一水平線（距列頂 29px），各階段工作內容寫在色條下方 */
+.svc-nb,.nb{white-space:nowrap}
+.svc-label{display:flex;align-items:flex-start;gap:10px;padding:18px 12px 18px 8px;font-size:15px;line-height:22px;font-weight:500;color:#122729}
+.svc-label i{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--k)}
+.svc-label:hover{color:#224c50}
+.svc-cell{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:44px 12px 18px}
+.svc-bar{position:absolute;left:0;right:0;top:27px;height:4px;background:var(--k);transform-origin:left;transition:transform .6s ease,height .3s ease,top .3s ease;transition-delay:calc(var(--r) * .25s + var(--c) * .2s + .2s)}
+.svc-cell p{font-size:14px;line-height:22px;color:#4a5d5f;text-wrap:pretty;transition:opacity .5s ease,color .3s ease;transition-delay:calc(var(--r) * .25s + var(--c) * .2s + .4s)}
+.svc-ms{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:1px solid var(--k);border-radius:999px;font-size:12px;line-height:18px;color:#224c50;transition:opacity .5s ease;transition-delay:calc(var(--r) * .25s + var(--c) * .2s + .5s)}
+.svc-ms::before{content:"";width:6px;height:6px;background:var(--k);transform:rotate(45deg)}
+.ix-on .svc-flow:not(.is-in) .svc-bar{transform:scaleX(0)}
+.ix-on .svc-flow:not(.is-in) .svc-cell p,.ix-on .svc-flow:not(.is-in) .svc-ms{opacity:0}
+.svc-flow.ix-done .svc-bar,.svc-flow.ix-done .svc-cell p,.svc-flow.ix-done .svc-ms{transition-delay:0s}
+/* 互相標亮：滑過服務卡或時間軸某一列 → 該列底色變淡青、色條加粗、文字加深；對應的服務卡框線變青（其他不變淡） */
+.svc[data-hl="sim"] .svc-row[data-svc="sim"],.svc[data-hl="carbon"] .svc-row[data-svc="carbon"],.svc[data-hl="cert"] .svc-row[data-svc="cert"]{background:#f2f7f8}
+.svc[data-hl="sim"] .svc-row[data-svc="sim"] .svc-bar,.svc[data-hl="carbon"] .svc-row[data-svc="carbon"] .svc-bar,.svc[data-hl="cert"] .svc-row[data-svc="cert"] .svc-bar{height:6px;top:26px}
+.svc[data-hl="sim"] .svc-row[data-svc="sim"] .svc-cell p,.svc[data-hl="carbon"] .svc-row[data-svc="carbon"] .svc-cell p,.svc[data-hl="cert"] .svc-row[data-svc="cert"] .svc-cell p{color:#122729}
+.svc[data-hl="sim"] .svc-card[data-svc="sim"],.svc[data-hl="carbon"] .svc-card[data-svc="carbon"],.svc[data-hl="cert"] .svc-card[data-svc="cert"]{border-color:#73a0a5 !important}
+@media (prefers-reduced-motion: reduce){.svc-bar,.svc-cell p,.svc-ms{transition:none}}
+</style>
 </head>
 <body>
 <div id="site">
@@ -793,38 +840,25 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<!-- 服務項目 -->
-<section id="services" style="box-sizing: border-box; padding: 96px 120px 0; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
+<!-- 服務項目（2026-12-10 套用提案 A＋C）：上＝三張服務卡（做什麼），下＝服務導入時機時間軸（什麼時候找我們） -->
+<section id="services" class="svc" style="box-sizing: border-box; padding: 96px 120px 0; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
 <header data-ix style="display: flex; flex-direction: column; gap: 8px">
 <h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 32px; line-height: 44px; font-weight: 500; letter-spacing: 0.04em; color: #122729">服務項目</h2>
 <p style="margin-top: 8px; font-size: 18px; line-height: 32px; color: #4a5d5f">我們提供從設計前期的環境模擬輔助設計決策、碳足跡全生命週期評估，到確立方案後協助取得相關標章認證的全流程服務。</p>
 </header>
-<div class="ix-services" data-ix-stagger data-ix-lift style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
-<a href="#page-simulation" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px; overflow: hidden; color: #122729">
-<!--v3:card--><img src="assets/v3/service-simulation.jpg" alt="環境模擬與性能分析：嘉義圖書館競圖風速與溫度分布" loading="lazy" style="width: 100%; height: auto; display: block">
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">建築環境模擬</h3>
-<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">都市風環境、建築微氣候、人體舒適與健康</p>
+<div class="svc-cards" data-ix-stagger data-ix-lift>
+<a class="svc-card" href="#page-simulation" data-svc="sim"><span class="svc-img"><img src="assets/sim-compare-analysis.jpg" alt="建築模型上的日照軌跡與風場模擬結果" loading="lazy"></span><span class="svc-body"><span class="svc-no">01</span><span class="svc-title">建築環境模擬</span><span class="svc-lead">以模擬與實測，把看不見的風、光、熱轉成設計可用的數據</span><ul class="svc-list"><li>基地環境分析</li><li>太陽日射與熱環境</li><li>自然採光與光環境</li><li>風環境與人體熱舒適</li></ul><span class="svc-more">了解更多 <span aria-hidden="true">→</span></span></span></a>
+<a class="svc-card" href="#page-carbon" data-svc="carbon"><span class="svc-img"><img src="assets/v3/eewh-v2-co2.jpg" alt="建築結構與建材示意插圖" loading="lazy"></span><span class="svc-body"><span class="svc-no">02</span><span class="svc-title">碳足跡與節能減碳</span><span class="svc-lead">從建材生產到拆除廢棄，量化建築一生的碳排放</span><ul class="svc-list"><li>LCA 全生命週期碳足跡評估</li><li>LEBR 低碳建築標示</li><li>BERS 建築能效標示</li><li>能源模擬與節能分析</li></ul><span class="svc-more">了解更多 <span aria-hidden="true">→</span></span></span></a>
+<a class="svc-card" href="#page-certification" data-svc="cert"><span class="svc-img"><img src="assets/v3/eewh-v2-greenery.jpg" alt="綠化建築與街道示意插圖" loading="lazy"></span><span class="svc-body"><span class="svc-no">03</span><span class="svc-title">永續標章與建築認證</span><span class="svc-lead">協助建築團隊從規範檢討到送審，取得合適的<span class="nb">標章等級</span></span><ul class="svc-list"><li>綠建築標章 EEWH</li><li>智慧建築標章</li><li>建築能效標示 BERS</li><li>低碳建築標示 LEBR</li></ul><span class="svc-more">了解更多 <span aria-hidden="true">→</span></span></span></a>
 </div>
-</a>
-<a href="#page-carbon" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px; overflow: hidden; color: #122729">
-<!--v3:card--><img src="assets/v3/service-carbon.jpg" alt="碳足跡與節能減碳：蘊含碳排與營運碳排、上海商銀能源模擬" loading="lazy" style="width: 100%; height: auto; display: block">
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">碳足跡與節能減碳</h3>
-<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">能源模擬、節能策略優化、低碳循環建材輔導</p>
-</div>
-</a>
-<a href="#page-certification" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid #d5dfe0; border-radius: 6px; overflow: hidden; color: #122729">
-<!--v3:card--><img src="assets/v3/service-certification.jpg" alt="永續標章與建築認證：各類評估手冊" loading="lazy" style="width: 100%; height: auto; display: block">
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 20px; line-height: 30px; font-weight: 500; color: #122729">永續標章與建築認證</h3>
-<p style="font-size: 14px; line-height: 22px; color: #4a5d5f">綠建築、智慧建築、低蘊含碳、建築能效</p>
-</div>
-</a>
+<div class="svc-flow" data-ix>
+<div class="svc-flow-head"><h3>服務導入時機</h3><p>越早導入，越能以合理成本達標</p></div>
+<div class="svc-tl"><div class="svc-row svc-row--head"><div></div><div class="svc-ph"><span>01</span>規劃構想</div><div class="svc-ph"><span>02</span>基本設計</div><div class="svc-ph"><span>03</span>細部設計・建照</div><div class="svc-ph"><span>04</span>施工</div><div class="svc-ph"><span>05</span>竣工・使照</div></div>
+<div class="svc-row" data-svc="sim" style="--k: #224c50; --r: 0"><a class="svc-label" href="#page-simulation"><i></i>建築環境模擬</a><div class="svc-cell" style="--c: 0"><span class="svc-bar"></span><p><span class="nb">基地氣候與環境分析</span></p></div><div class="svc-cell" style="--c: 1"><span class="svc-bar"></span><p><span class="nb">風、光、熱方案</span><span class="nb">模擬與比較</span></p></div><div class="svc-cell" style="--c: 2"><span class="svc-bar"></span><p><span class="nb">設計深化檢討</span></p></div><div class="svc-cell svc-cell--empty"></div><div class="svc-cell" style="--c: 4"><span class="svc-bar"></span><p><span class="nb">現場實測驗證</span></p></div></div>
+<div class="svc-row" data-svc="carbon" style="--k: #41787d; --r: 1"><a class="svc-label" href="#page-carbon"><i></i>碳足跡與節能減碳</a><div class="svc-cell" style="--c: 0"><span class="svc-bar"></span><p><span class="nb">碳排與能效初估</span>、<span class="nb">設定目標等級</span></p></div><div class="svc-cell" style="--c: 1"><span class="svc-bar"></span><p><span class="nb">能源模擬與外殼方案比較</span>、<span class="nb">等級試算</span></p></div><div class="svc-cell" style="--c: 2"><span class="svc-bar"></span><p><span class="nb">計算書製作與送審</span></p><span class="svc-ms">候選證書</span></div><div class="svc-cell" style="--c: 3"><span class="svc-bar"></span><p><span class="nb">低碳建材與工法文件管理</span></p></div><div class="svc-cell" style="--c: 4"><span class="svc-bar"></span><p><span class="nb">正式標章與標示申請</span></p><span class="svc-ms">正式標示</span></div></div>
+<div class="svc-row" data-svc="cert" style="--k: #73a0a5; --r: 2"><a class="svc-label" href="#page-certification"><i></i>永續標章與建築認證</a><div class="svc-cell" style="--c: 0; grid-column: span 2"><span class="svc-bar"></span><p><span class="nb">指標試算與性能模擬</span>、<span class="nb">訂定目標等級</span></p></div><div class="svc-cell" style="--c: 2"><span class="svc-bar"></span><p><span class="nb">計算書與圖說送審</span></p><span class="svc-ms">候選證書</span></div><div class="svc-cell" style="--c: 3"><span class="svc-bar"></span><p><span class="nb">施工查核</span></p></div><div class="svc-cell" style="--c: 4"><span class="svc-bar"></span><p><span class="nb">完工認證</span></p><span class="svc-ms">正式標章</span></div></div></div>
 </div>
 </section>
-
-
 
 <!-- 數據成果 -->
 <section id="results" style="min-height: 580px; box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 48px">
@@ -3996,6 +4030,20 @@ body{overflow-x:hidden}
     });
   }, { rootMargin: "0px 0px -12% 0px" });
   Array.prototype.forEach.call(targets, function (el) { observer.observe(el); });
+})();
+</script>
+<script>
+// 首頁服務項目（2026-12-10 套用提案 A＋C）：滑過（或鍵盤聚焦）服務卡／時間軸某一列時，標亮同一項服務的卡片與時間軸列
+(function () {
+  var section = document.querySelector("#page-home .svc");
+  if (!section) return;
+  function highlight(key) { section.dataset.hl = key || ""; }
+  Array.prototype.forEach.call(section.querySelectorAll(".svc-card[data-svc], .svc-row[data-svc]"), function (el) {
+    el.addEventListener("mouseenter", function () { highlight(el.dataset.svc); });
+    el.addEventListener("mouseleave", function () { highlight(""); });
+    el.addEventListener("focusin", function () { highlight(el.dataset.svc); });
+    el.addEventListener("focusout", function () { highlight(""); });
+  });
 })();
 </script>
 </body>
