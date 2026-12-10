@@ -744,42 +744,29 @@ body{overflow-x:hidden}
 @media (prefers-reduced-motion: reduce){.svc-bar,.svc-cell p,.svc-ms{transition:none}}
 </style>
 <style>
-/* 台南鐵路地下化｜綠園道案例頁（2026-12-10 第二版）：氣候條件（靜態）、後續工作清單、現階段分析 */
+/* 台南鐵路地下化｜綠園道案例頁（2026-12-10 第三版）：氣候條件（文字）、設計分析、專案進程 */
 .rw-climate{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
-.rw-climate > div{grid-column:1 / span 5}
-.rw-climate > figure{grid-column:6 / span 7}
-/* 後續工作：上方標題＋數量摘要，下方依類別分組的清單 */
-.rw-todo-top{display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
-.rw-summary{list-style:none;margin:0;padding:0;display:flex;gap:12px;flex:none}
-.rw-summary li{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:92px;padding:14px 12px;background:#ffffff;border:1px solid #d5dfe0;border-radius:6px}
-.rw-summary b{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:30px;line-height:38px;font-weight:300;color:#224c50}
-.rw-summary span{font-size:13px;line-height:20px;color:#5f7274}
-.rw-summary .rw-summary-total{background:#224c50;border-color:#224c50}
-.rw-summary .rw-summary-total b,.rw-summary .rw-summary-total span{color:#f2f7f8}
-.rw-todo{display:flex;flex-direction:column;background:#ffffff;border-radius:6px;padding:8px 32px 16px}
-.rw-group{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:32px;padding:24px 0;border-top:1px solid #e6eeef}
-.rw-group:first-child{border-top:0}
-.rw-group-head{display:flex;flex-direction:column;gap:4px;padding-top:12px}
-.rw-group-head h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:22px;line-height:32px;font-weight:500;color:#122729}
-.rw-group-head span{font-size:13px;line-height:20px;color:#41787d}
-.rw-todo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;grid-column:2}
-.rw-todo-item{display:grid;grid-template-columns:22px 36px minmax(0,1fr) 300px;column-gap:12px;align-items:start;padding:14px 16px;border-radius:6px;transition:background-color .3s ease,opacity .7s ease,transform .7s ease}
-.rw-todo-item:hover{background:#f2f7f8}
-.rw-check{width:16px;height:16px;box-sizing:border-box;margin-top:5px;border:1.5px solid #73a0a5;border-radius:4px}
-.rw-todo-no{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:13px;line-height:26px;color:#41787d}
-.rw-todo-text{display:flex;flex-direction:column;gap:2px}
-.rw-todo-text h4{margin:0;font-size:17px;line-height:26px;font-weight:500;color:#122729}
-.rw-todo-text p{font-size:14px;line-height:23px;color:#4a5d5f;text-wrap:pretty}
-.rw-todo-goal{position:relative;margin:0;padding-top:2px;padding-left:18px;font-size:14px;line-height:23px;color:#224c50;text-wrap:pretty}
-.rw-todo-goal::before{content:"→";position:absolute;left:0;top:2px;color:#73a0a5}
-.rw-spots{grid-column:2;display:flex;flex-direction:column;gap:10px;padding:8px 16px 4px 86px}
-.rw-spots > p{font-size:14px;line-height:22px;font-weight:500;color:#122729}
-.rw-spots ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.rw-spots li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;background:#f2f7f8;border-radius:6px}
-.rw-spots b{font-size:14px;line-height:22px;font-weight:500;color:#122729}
-.rw-spots span{font-size:12px;line-height:18px;color:#41787d}
-/* 現階段分析 */
-.rw-feature{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.rw-climate > header{grid-column:1 / span 4}
+.rw-climate-text{grid-column:6 / span 7;display:flex;flex-direction:column;gap:16px}
+/* 空中廊道設計：左透視、右剖面效果圖（尺寸與分區標註用網頁文字疊在圖上） */
+.rw-design{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px;align-items:end}
+.rw-design figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.rw-design img{display:block;width:100%;height:auto}
+.rw-design-view img{aspect-ratio:1400 / 1158;object-fit:cover}
+.rw-dims{position:relative;height:58px;margin-bottom:6px}
+.rw-dim{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;border-left:1px solid #224c50;border-right:1px solid #224c50;box-sizing:border-box}
+.rw-dim + .rw-dim{border-left:0}
+.rw-dim::after{content:"";position:absolute;left:0;right:0;top:29px;height:1px;background:#224c50}
+.rw-dim b{font-size:14px;line-height:22px;font-weight:500;color:#122729;white-space:nowrap}
+.rw-dim em{font-style:normal;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:14px;line-height:22px;color:#224c50;white-space:nowrap;padding-top:6px}
+.rw-elevated{position:relative}
+.rw-ground{position:absolute;bottom:0;transform:translateX(-50%);padding:0 6px;font-size:13px;line-height:20px;font-weight:500;color:#f2f7f8;white-space:nowrap;height:4.6%;display:flex;align-items:center}
+.rw-vline{position:absolute;width:0;border-left:2px dashed #ffffff;filter:drop-shadow(0 0 1px rgba(18,39,41,.6))}
+.rw-vlabel{position:absolute;transform:translateY(-50%);padding:2px 6px;background:rgba(255,255,255,.9);border-radius:3px;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:12px;line-height:16px;color:#122729;white-space:nowrap}
+.rw-callout{position:absolute;transform:translate(-50%,-50%);padding:6px 10px;background:rgba(255,255,255,.92);border-radius:4px;font-size:12px;line-height:18px;color:#4a5d5f;text-align:center;box-shadow:0 1px 4px rgba(18,39,41,.15)}
+.rw-callout b{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-weight:500;color:#c8553d}
+/* 共用：圖＋說明列、數字 */
+.rw-feature{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;padding-top:64px;border-top:1px solid #d5dfe0}
 .rw-feature-fig{margin:0;display:flex;flex-direction:column;gap:8px}
 .rw-feature-fig img{display:block;width:100%;height:auto}
 .rw-feature > .rw-feature-fig{grid-column:1 / span 7}
@@ -791,28 +778,56 @@ body{overflow-x:hidden}
 .rw-stat-num{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:40px;line-height:48px;font-weight:300;color:#224c50}
 .rw-stat-num small{margin:0 3px;font-size:20px}
 .rw-stat-label{font-size:14px;line-height:22px;color:#4a5d5f}
-.rw-feature--wide{display:flex;flex-direction:column;gap:24px;padding-top:56px;border-top:1px solid #d5dfe0}
-.rw-feature-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
-.rw-feature-head > .rw-feature-text{grid-column:1 / span 6}
-.rw-stats{grid-column:8 / span 5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .rw-marked{position:relative}
-.rw-mark{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:3px 8px 3px 4px;background:rgba(255,255,255,.92);border-radius:999px;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:13px;line-height:18px;color:#122729;white-space:nowrap;box-shadow:0 1px 4px rgba(18,39,41,.18)}
+.rw-marked img{display:block;width:100%;height:auto}
+.rw-mark{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:3px 9px 3px 4px;background:rgba(255,255,255,.92);border-radius:999px;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-size:13px;line-height:18px;color:#122729;white-space:nowrap;box-shadow:0 1px 4px rgba(18,39,41,.18)}
 .rw-mark i{width:10px;height:10px;border-radius:50%;background:#c8553d;box-shadow:0 0 0 3px rgba(200,85,61,.25)}
-.rw-pet{display:flex;flex-direction:column;gap:20px;padding-top:56px;border-top:1px solid #d5dfe0}
-.rw-pet-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.rw-mark--cool i{background:#4a78a8;box-shadow:0 0 0 3px rgba(74,120,168,.25)}
+/* 空中廊道遮蔭：前後兩張並排 */
+.rw-shade{display:flex;flex-direction:column;gap:28px;padding-top:64px;border-top:1px solid #d5dfe0}
+.rw-shade-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.rw-shade-head > .rw-feature-text{grid-column:1 / span 6}
+.rw-stats{grid-column:8 / span 5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.rw-shade-pair{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:16px;align-items:start}
+.rw-shade-card{margin:0;display:flex;flex-direction:column;gap:14px}
+.rw-shade-card img{border-radius:4px}
+.rw-shade-card figcaption{display:flex;flex-direction:column;gap:4px;text-align:left}
+.rw-shade-card figcaption b{font-size:18px;line-height:28px;font-weight:500;color:#122729}
+.rw-shade-card figcaption > span:last-child{font-size:14px;line-height:23px;color:#4a5d5f;text-wrap:pretty}
+.rw-shade-tag{align-self:flex-start;padding:2px 10px;border:1px solid #c8553d;border-radius:999px;font-size:12px;line-height:18px;color:#c8553d}
+.rw-shade-tag--after{border-color:#224c50;color:#224c50}
+.rw-shade-arrow{align-self:center;margin-top:-60px;width:40px;height:40px;border-radius:50%;background:#224c50;color:#f2f7f8;font-size:18px;line-height:40px;text-align:center}
+.rw-shade-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-top:4px}
+.rw-shade-foot > p{font-size:13px;line-height:20px;color:#5f7274;text-align:right}
+.rw-solar-legend{display:flex;flex-direction:column;gap:4px;width:320px;font-size:12px;line-height:18px;color:#5f7274}
+.rw-solar-legend img{display:block;width:100%;height:10px;border-radius:2px}
+.rw-solar-scale{display:flex;justify-content:space-between;font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace}
+.rw-solar-scale em{font-style:normal}
+/* 綠帶 PET 兩張並排 */
+.rw-pet{display:flex;flex-direction:column;gap:20px;padding-top:64px;border-top:1px solid #d5dfe0}
+.rw-pet-head{max-width:840px;display:flex;flex-direction:column;gap:8px}
 .rw-pet-head h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:24px;line-height:36px;font-weight:500;color:#122729}
-.rw-pet-head p{margin-top:6px;font-size:15px;line-height:27px;color:#4a5d5f}
+.rw-pet-head p:not(.sm-case-tag){margin-top:6px;font-size:15px;line-height:27px;color:#4a5d5f;text-wrap:pretty}
 .rw-pet-head p b{font-family:'Geist Mono','Noto Sans TC',ui-monospace,monospace;font-weight:500;color:#224c50}
-.rw-pet-legend{display:block;width:64px;height:auto;margin-bottom:28px}
 .rw-pet-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 64px;gap:24px;align-items:center}
 .rw-pet-pair figure{margin:0;display:flex;flex-direction:column;gap:8px}
 .rw-pet-pair img{display:block;width:100%;height:auto}
+.rw-pet-legend{display:block;width:64px;height:auto;margin-bottom:28px}
 .rw-pet-note{font-size:13px;line-height:20px;color:#5f7274}
-.rw-more{display:flex;flex-direction:column;gap:20px;padding-top:56px;border-top:1px solid #d5dfe0}
-.rw-more h3{font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:30px;font-weight:500;color:#122729}
-.rw-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.rw-more-grid figure{margin:0;display:flex;flex-direction:column;gap:8px}
-.rw-more-grid img{display:block;width:100%;aspect-ratio:1600 / 900;object-fit:contain;background:#ffffff}
+/* 專案進程：三欄（特色／已完成／後續） */
+.rw-prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.rw-prog-col{display:flex;flex-direction:column;gap:16px;padding:28px;background:#ffffff;border-radius:6px;border-top:3px solid #73a0a5}
+.rw-prog-col--done{border-top-color:#224c50}
+.rw-prog-col--next{border-top-color:#009999}
+.rw-prog-col h3{display:flex;align-items:center;gap:10px;font-family:'Geist','Noto Serif TC','PMingLiU',serif;font-size:20px;line-height:30px;font-weight:500;color:#122729}
+.rw-prog-icon{flex:none;width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:1.5px solid #73a0a5;position:relative}
+.rw-prog-col--feature .rw-prog-icon::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#73a0a5}
+.rw-prog-col--done .rw-prog-icon{background:#224c50;border-color:#224c50}
+.rw-prog-col--done .rw-prog-icon::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border-right:2px solid #f2f7f8;border-bottom:2px solid #f2f7f8;transform:rotate(45deg)}
+.rw-prog-col--next .rw-prog-icon{border-color:#009999;border-style:dashed}
+.rw-prog-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rw-prog-col li{position:relative;padding-left:16px;font-size:15px;line-height:25px;color:#4a5d5f;text-wrap:pretty}
+.rw-prog-col li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:#41787d}
 </style>
 </head>
 <body>
@@ -2232,50 +2247,54 @@ body{overflow-x:hidden}
 </div>
 </section>
 
-<section style="box-sizing: border-box; margin: 0 120px; padding: 64px 0 96px; border-top: 1px solid #d5dfe0; background: #ffffff; display: flex; flex-direction: column; gap: 32px">
-<header style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">台南的氣候條件</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">四季如夏，熱舒適是設計的首要課題</p></header>
+<section style="box-sizing: border-box; padding: 80px 120px; background: #f2f7f8">
 <div class="rw-climate">
-<div style="display: flex; flex-direction: column; gap: 16px"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">台南四季如夏，熱舒適是都市尺度景觀設計中最重要的一環。在景觀設計階段先行導入都市風廊、微氣候調節與<span style="white-space: nowrap">動線遮蔭</span>等設計思考，除了提升使用者的體驗與健康舒適，也與空間的<span style="white-space: nowrap">使用率</span>息息相關。</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">全年逐時溫度顯示，4 至 11 月為熱季；風向全年以北風為主，熱季白天則風向分散、平均風速約 2.87 m/s，<span style="white-space: nowrap">遮蔭與風廊</span>的設計因此格外重要。</p></div>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/v3/railway-temp-heatmap.png" alt="台南全年逐時溫度圖：4 至 11 月為熱季，5 至 10 月白天氣溫多在 30°C 以上" loading="lazy" style="display: block; width: 100%; height: auto"><figcaption class="sm-cap">台南全年逐時溫度</figcaption></figure>
+<header style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">台南的氣候條件</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">四季如夏，熱舒適是設計的首要課題</p></header>
+<div class="rw-climate-text"><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">台南四季如夏，熱舒適是都市尺度景觀設計中最重要的一環。在景觀設計階段先行導入都市風廊、微氣候調節與<span style="white-space: nowrap">動線遮蔭</span>等設計思考，除了提升使用者的體驗與健康舒適，也與空間的<span style="white-space: nowrap">使用率息息相關。</span></p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">台南的熱季約為 4 至 10 月，白天氣溫常達 30°C 以上；風向全年以北風為主，熱季白天則<span style="white-space: nowrap">風向分散</span>、平均風速約 2.87 m/s，<span style="white-space: nowrap">遮蔭與風廊</span>的設計因此格外重要。</p></div>
 </div>
 </section>
 
-<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 32px">
-<div class="rw-todo-top">
-<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">後續工作項目</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">持續進行中：模擬、量測與設計協作</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">本案目前仍在設計階段，以下為後續將進行的工作，並於完工後二次實測，驗證設計成效。</p></header>
-<ul class="rw-summary" data-ix><li class="rw-summary-total"><b>8</b><span>項後續工作</span></li><li><b>4</b><span>模擬分析</span></li><li><b>3</b><span>實地量測</span></li><li><b>1</b><span>設計優化</span></li></ul>
+<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 64px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">設計分析</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">空中廊道：創造舒適動線與連續遮蔭</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">空中廊道是串聯遺構展示的連通設施，也是人行、自行車專用的連續性遮蔭設施。以下以環境模擬檢視空橋與廊道為步行動線帶來的舒適效益。</p></header>
+<div class="rw-design" data-ix>
+<figure class="rw-design-view"><img src="assets/v3/railway-skywalk-perspective.jpg" alt="空中廊道透視：上層為人行與自行車道，頂棚與植生網提供遮蔭，下方為綠帶與步道" loading="lazy"><figcaption class="sm-cap">空橋與周邊綠帶</figcaption></figure>
+<figure class="rw-design-section">
+<div class="rw-dims" aria-hidden="true"><span class="rw-dim" style="left: 29.14%; width: 17.08%"><b>高架自行車道</b><em>3.5 公尺</em></span><span class="rw-dim" style="left: 46.22%; width: 10.07%"><b>高架人行道</b><em>2.5 公尺</em></span><span class="rw-dim" style="left: 56.29%; width: 20.41%"><b>高架與鄰房間距</b><em>6 公尺</em></span></div>
+<div class="rw-elevated"><img src="assets/v3/railway-skywalk-elevated.jpg" alt="空中廊道剖面：高架自行車道 3.5 公尺、高架人行道 2.5 公尺，與鄰房保持 6 公尺間距；下方依序為彈性人本廊道、腳踏車道、植栽綠帶與園道外鄰房" loading="lazy"><span class="rw-ground" style="left: 25.87%">彈性人本廊道</span><span class="rw-ground" style="left: 55.58%">腳踏車道</span><span class="rw-ground" style="left: 66.67%">植栽綠帶</span><span class="rw-ground" style="left: 90.97%">園道外鄰房</span><span class="rw-vline" style="left: 55.68%; top: 41.82%; height: 53.42%"></span><span class="rw-vlabel" style="left: 56.6%; top: 64%">6 公尺</span><span class="rw-callout" style="left: 77%; top: 56%">與鄰房維持<br><b>6 × 6 公尺</b>淨空</span></div>
+<figcaption class="sm-cap">遺構展示連通設施｜連續性遮蔭設施｜人行、自行車專用</figcaption>
+</figure>
 </div>
-<div class="rw-todo" data-ix><div class="rw-group"><div class="rw-group-head"><h3>模擬分析</h3><span>風環境、熱舒適｜4 項</span></div><ul class="rw-todo-list" data-ix-stagger><li class="rw-todo-item"><span class="rw-check" aria-hidden="true"></span><span class="rw-todo-no">01</span><div class="rw-todo-text"><h4>現場勘查</h4><p>確認植栽蒸散降溫效益、熱源位置、空調排熱、鋪面性質等模擬設定參數</p></div><p class="rw-todo-goal">檢視並修正本案的模擬設定</p></li><li class="rw-todo-item"><span class="rw-check" aria-hidden="true"></span><span class="rw-todo-no">02</span><div class="rw-todo-text"><h4>CFD 全區模擬（現況／未來）</h4><p>針對沿線全區與<span style="white-space: nowrap">代表性節點</span>，進行設計前後的模擬</p></div><p class="rw-todo-goal">確認風速、溫度與熱舒適的優化效益</p></li><li class="rw-todo-item"><span class="rw-check" aria-hidden="true"></span><span class="rw-todo-no">03</span><div class="rw-todo-text"><h4>舒適化策略模擬</h4><p>模擬風道、遮蔭、綠化、水體、鋪面、噴霧的配置對熱舒適的改善幅度</p></div><p class="rw-todo-goal">提高活動場域落在<span style="white-space: nowrap">「舒適區域」</span>的比例</p></li><li class="rw-todo-item"><span class="rw-check" aria-hidden="true"></span><span class="rw-todo-no">04</span><div class="rw-todo-text"><h4>模擬結果可視化</h4><p>四季風環境模擬後疊圖分析；炎熱與寒冷時段的舒適風速區間不同，分別分析後找出最佳配置</p></div><p class="rw-todo-goal">確保模擬結果具全年代表性</p></li></ul></div><div class="rw-group"><div class="rw-group-head"><h3>實地量測</h3><span>前測、後測｜3 項</span></div><ul class="rw-todo-list" data-ix-stagger><li class="rw-todo-item"><span class="rw-check" aria-hidden="true"></span><span class="rw-todo-no">05</span><div class="rw-todo-text"><h4>前測：模擬與實測比對</h4><p>各重點區域的模擬與實測結果比對檢討</p></div><p class="rw-todo-goal">提升模擬可信度</p></li><li class="rw-todo-item"><span class="rw-check" aria-hidden="true"></span><span class="rw-todo-no">06</span><div class="rw-todo-text"><h4>前測：重點場域現地量測</h4><p>至少 5 個亮點路段量測風速、溫濕度與<span style="white-space: nowrap">輻射熱</span></p></div><p class="rw-todo-goal">作為展示設計成效的基準</p></li><li class="rw-todo-item"><span class="rw-check" aria-hidden="true"></span><span class="rw-todo-no">07</span><div class="rw-todo-text"><h4>後測：完工後二次實測</h4><p>與施工前及模擬結果進行比對</p></div><p class="rw-todo-goal">驗證設計成效</p></li></ul><div class="rw-spots"><p>預計量測的重點場域</p><ul><li><b>成大校區與台南公園周邊</b><span>高綠覆</span></li><li><b>空橋與橋下活動廣場</b><span>動線與活動</span></li><li><b>國小校門與校園開口</b><span>通學安全與舒適</span></li><li><b>東門圓環中央區</b><span>都市交會熱點</span></li></ul></div></div><div class="rw-group"><div class="rw-group-head"><h3>設計優化</h3><span>設計協作｜1 項</span></div><ul class="rw-todo-list" data-ix-stagger><li class="rw-todo-item"><span class="rw-check" aria-hidden="true"></span><span class="rw-todo-no">08</span><div class="rw-todo-text"><h4>設計端協作會議</h4><p>對廣場、綠蔭、鋪面、水體、噴霧等設計，提供舒適性回饋與配置建議</p></div><p class="rw-todo-goal">調整活動場域位置，提高熱季舒適度</p></li></ul></div></div>
-</section>
-
-<section style="box-sizing: border-box; padding: 96px 120px; background: #ffffff; display: flex; flex-direction: column; gap: 56px">
-<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">現階段分析</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">空橋與空中廊道，創造涼爽的步行動線</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">以下為設計階段的初步模擬結果，後續將依現場勘查與量測結果修正模擬設定，並隨設計調整持續更新。</p></header>
 <div class="rw-feature" data-ix>
 <figure class="rw-feature-fig"><div class="rw-marked"><img src="assets/v3/railway-skywalk-section.jpg" alt="空橋剖面空氣溫度分布：空橋上約 30.4°C，地面人行道約 31.5°C" loading="lazy"><span class="rw-mark" style="left: 61.9%; top: 59.2%"><i></i>30.4°C</span><span class="rw-mark" style="left: 81.8%; top: 85.4%"><i></i>31.5°C</span></div><figcaption class="sm-cap">空橋剖面空氣溫度分布</figcaption></figure>
 <div class="rw-feature-text">
 <p class="sm-case-tag">空橋設計</p>
 <h3>抬升步行動線，遠離地面熱源</h3>
 <div class="rw-stat"><p class="rw-stat-num">−1.1<small>°C</small></p><p class="rw-stat-label">空橋上方較地面人行道降溫</p></div>
-<p>步道與腳踏車道空橋設於離地約 5 公尺處，提供良好視野、減少人車爭道，並避免夏季柏油地面吸熱升溫與車輛排熱直接影響行人。</p>
+<p>步道與腳踏車道空橋抬升至地面之上，提供良好視野、減少人車爭道，並避免夏季柏油地面吸熱升溫與車輛排熱直接影響行人。</p>
 <p>空橋抬升後，地面層量體遮蔽與車流擾動等阻風因子減少，上方風速隨之提升，再加上遮陽設計與周邊綠化降溫，空橋上約 30.4°C，較地面人行道（約 31.5°C）低約 1.1°C。</p>
 </div>
 </div>
-<div class="rw-feature rw-feature--wide" data-ix>
-<div class="rw-feature-head">
+<div class="rw-shade" data-ix>
+<div class="rw-shade-head">
 <div class="rw-feature-text">
-<p class="sm-case-tag">空中廊道</p>
-<h3>連續面狀遮蔭，取代點狀遮蔭</h3>
-<p>喬木與遺構展示空間的屋頂只能提供點狀遮蔭，行人在路徑中途仍受陽光曝曬；空中廊道則為下方步道提供<span style="white-space: nowrap">連續的面狀遮蔭</span>，提升舒適度與市民、旅客的活動意願。</p>
+<p class="sm-case-tag">空中廊道遮蔭</p>
+<h3>從點狀遮蔭，到連續的面狀遮蔭</h3>
+<p>比較台南熱季（4～10 月）的地表太陽輻射累計值：空中廊道為下方步道帶來<span style="white-space: nowrap">連續的遮蔭，</span>行人不再於路徑中途受陽光曝曬。</p>
 </div>
 <div class="rw-stats">
-<div class="rw-stat"><p class="rw-stat-num">−76<small>%</small></p><p class="rw-stat-label">廊道下方熱季太陽輻射累計</p></div>
-<div class="rw-stat"><p class="rw-stat-num">45.4<small>→</small>34.0<small>°C</small></p><p class="rw-stat-label">體感溫度（PET），降低 11.4°C</p></div>
+<div class="rw-stat"><p class="rw-stat-num">−76<small>%</small></p><p class="rw-stat-label">廊道下方太陽輻射累計</p></div>
+<div class="rw-stat"><p class="rw-stat-num">−11.4<small>°C</small></p><p class="rw-stat-label">體感溫度（PET）</p></div>
 </div>
 </div>
-<figure class="rw-feature-fig"><img src="assets/v3/tainan-skywalk.png" alt="空中廊道前後比較：熱季地表太陽輻射累計值，下方降低 76%，體感溫度由 45.4 度降至 34.0 度" loading="lazy" style="mix-blend-mode: multiply"><figcaption class="sm-cap">空中廊道設置前後的熱季地表太陽輻射累計值（PET 以溫度 33°C、相對濕度 60%、地面風速 1.5 m/s 估算）</figcaption></figure>
+<div class="rw-shade-pair">
+<figure class="rw-shade-card"><div class="rw-marked"><img src="assets/v3/railway-shade-before.jpg" alt="未設空中廊道：喬木與展示空間屋頂僅形成點狀陰影，步道大多受日射" loading="lazy"><span class="rw-mark rw-mark--hot" style="left: 68.4%; top: 81.7%"><i></i>PET 45.4°C</span></div><figcaption><span class="rw-shade-tag">設置前</span><b>無效點狀遮蔭</b><span>喬木與遺構展示空間屋頂僅提供點狀遮蔭，路徑中途受陽光曝曬，降低使用者參觀意願。</span></figcaption></figure>
+<span class="rw-shade-arrow" aria-hidden="true">→</span>
+<figure class="rw-shade-card"><div class="rw-marked"><img src="assets/v3/railway-shade-after.jpg" alt="設置空中廊道：廊道下方形成連續的面狀陰影" loading="lazy"><span class="rw-mark rw-mark--cool" style="left: 66.4%; top: 81.7%"><i></i>PET 34.0°C</span></div><figcaption><span class="rw-shade-tag rw-shade-tag--after">設置後</span><b>創造舒適動線</b><span>空中廊道下方形成連續的面狀遮蔭，提升人體舒適度，增加市民與旅客的<span style="white-space: nowrap">活動頻率。</span></span></figcaption></figure>
+</div>
+<div class="rw-shade-foot"><div class="rw-solar-legend"><span>熱季地表太陽輻射累計值（kWh/m²）</span><img src="assets/v3/railway-solar-legend.png" alt="色條：藍色 100、紅色 1000 kWh/m²"><span class="rw-solar-scale"><em>100</em><em>1000</em></span></div><p>體感溫度以近期氣候條件估算：溫度 33°C、相對濕度 60%、地面風速 1.5 m/s。</p></div>
 </div>
 <div class="rw-pet" data-ix>
-<div class="rw-pet-head"><div><h3>綠帶風廊＋連續遮蔭</h3><p>綠帶設計於重點位置與活動場域加強綠化並保留風廊，局部區域體感溫度降低 <b>2.5～3.0°C</b>。</p></div></div>
+<div class="rw-pet-head"><div><p class="sm-case-tag">綠帶風廊</p><h3>綠帶風廊＋連續遮蔭，舒適的步行體驗</h3><p>園道北段（長榮路－和緯路）規劃為三校共構的全綠帶城市公園。綠帶設計於重點位置與活動場域加強綠化並保留風廊，局部區域體感溫度降低 <b>2.5～3.0°C</b>；遮蔭下方與烈日曝曬處的體感溫度差異可達 <b>7°C</b> 以上。</p></div></div>
 <div class="rw-pet-pair">
 <figure><img src="assets/v3/railway-pet-competition.jpg" alt="競圖園道方案的生理等效溫度（PET）分布" loading="lazy"><figcaption class="sm-cap">競圖園道方案</figcaption></figure>
 <figure><img src="assets/v3/railway-pet-greenbelt.jpg" alt="綠園道綠帶設計的生理等效溫度（PET）分布" loading="lazy"><figcaption class="sm-cap">綠園道綠帶設計</figcaption></figure>
@@ -2283,14 +2302,11 @@ body{overflow-x:hidden}
 </div>
 <p class="rw-pet-note">生理等效溫度（PET）分布。綠帶設計假定喬木數量為競圖方案的 1.5 倍，確切位置待進一步調整。</p>
 </div>
-<div class="rw-more" data-ix>
-<h3>其他基地環境分析</h3>
-<div class="rw-more-grid">
-<figure><img src="assets/v3/railway-wind-speed.jpg" alt="園道周邊風速分布模擬" loading="lazy"><figcaption class="sm-cap">風速分布｜植栽配置搭配既有風廊</figcaption></figure>
-<figure><img src="assets/v3/railway-air-temp.jpg" alt="園道周邊空氣溫度分布模擬" loading="lazy"><figcaption class="sm-cap">空氣溫度分布｜重點綠化與水體設計</figcaption></figure>
-<figure><img src="assets/v3/railway-radiation.jpg" alt="熱季太陽輻射總量分布" loading="lazy"><figcaption class="sm-cap">熱季太陽輻射總量（5～9 月）｜檢討遮蔭需求</figcaption></figure>
-</div>
-</div>
+</section>
+
+<section style="box-sizing: border-box; padding: 96px 120px; background: #f2f7f8; display: flex; flex-direction: column; gap: 40px">
+<header data-ix style="display: flex; flex-direction: column; gap: 8px; max-width: 760px"><h2 style="font-family: 'Geist', 'Noto Serif TC', 'PMingLiU', serif; font-size: 28px; line-height: 40px; font-weight: 500; letter-spacing: 0.04em; color: #122729">專案進程</h2><p style="margin-bottom: 16px; font-size: 16px; line-height: 28px; font-weight: 500; color: #224c50">持續進行中：從設計分析到完工驗證</p><p style="font-size: 16px; line-height: 30px; color: #4a5d5f; text-wrap: pretty">本案仍在設計階段。昊辰以環境模擬與實地量測，陪同設計團隊從方案評估一路走到完工驗證。</p></header>
+<div class="rw-prog" data-ix-stagger><div class="rw-prog-col rw-prog-col--feature"><h3><span class="rw-prog-icon" aria-hidden="true"></span>專案特色</h3><ul><li>鐵路地下化後的帶狀綠園道，北段規劃為三校共構的全綠帶城市公園</li><li>人行、自行車專用的空中廊道，兼具遺構展示連通與連續遮蔭</li><li>以綠帶與風廊調節都市微氣候，打造涼爽的步行環境</li></ul></div><div class="rw-prog-col rw-prog-col--done"><h3><span class="rw-prog-icon" aria-hidden="true"></span>已完成的分析</h3><ul><li>台南氣候與四季風環境分析</li><li>全區風速、空氣溫度與熱季太陽輻射模擬</li><li>空中廊道遮蔭與空橋剖面溫度分析</li><li>綠帶設計方案的體感溫度（PET）比較</li></ul></div><div class="rw-prog-col rw-prog-col--next"><h3><span class="rw-prog-icon" aria-hidden="true"></span>後續分析</h3><ul><li>沿線全區與重要節點的設計前後 CFD 模擬</li><li>遮蔭、綠化、水體、鋪面與噴霧等策略的熱舒適評估</li><li>四季風環境疊圖分析，確保全年舒適</li><li>空橋、街角廣場、校園入口、東門圓環等重點場域實地量測</li><li>完工後二次實測，驗證設計成效</li></ul></div></div>
 </section>
 
 <section style="box-sizing: border-box; padding: 0 120px; background: #ffffff">
